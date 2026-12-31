@@ -1,23 +1,10 @@
+use super::invalid::invalid;
+use super::parse_time::parse_time;
+use super::AttributeKind;
 use crate::attributes::{AttributeError, DecimalValue};
-use chrono::{DateTime, NaiveDate, NaiveTime, SecondsFormat, Utc};
+use chrono::{DateTime, NaiveDate, SecondsFormat, Utc};
 use serde_json::Value;
-use std::fmt;
 use std::str::FromStr;
-
-/// Built-in cast types for registered attributes.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum AttributeKind {
-    Json,
-    String,
-    Integer,
-    Float,
-    Boolean,
-    Date,
-    Time,
-    DateTime,
-    Decimal,
-    Binary,
-}
 
 impl AttributeKind {
     pub(crate) fn cast(self, attribute: &str, value: Value) -> Result<Value, AttributeError> {
@@ -130,36 +117,4 @@ impl AttributeKind {
 
         Ok(cast)
     }
-}
-
-fn invalid(attribute: &str, expected: AttributeKind, value: Value) -> AttributeError {
-    AttributeError::InvalidValue {
-        attribute: attribute.to_owned(),
-        expected,
-        value,
-    }
-}
-
-impl fmt::Display for AttributeKind {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let name = match self {
-            Self::Json => "JSON",
-            Self::String => "string",
-            Self::Integer => "integer",
-            Self::Float => "float",
-            Self::Boolean => "boolean",
-            Self::Date => "date",
-            Self::Time => "time",
-            Self::DateTime => "datetime",
-            Self::Decimal => "decimal",
-            Self::Binary => "binary",
-        };
-        formatter.write_str(name)
-    }
-}
-
-fn parse_time(value: &str) -> Option<NaiveTime> {
-    ["%H:%M:%S%.f", "%H:%M:%S", "%H:%M"]
-        .iter()
-        .find_map(|format| NaiveTime::parse_from_str(value, format).ok())
 }
