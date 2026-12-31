@@ -15,6 +15,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     contact.set_age(28)?;
     assert_eq!(contact.email().as_deref(), Some("ayu@example.test"));
     assert_eq!(contact.age(), Some(28));
+    assert_eq!(contact.attribute_names(), vec!["age", "email"]);
     println!("{} is {}", contact.email().unwrap(), contact.age().unwrap());
     Ok(())
 }

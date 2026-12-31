@@ -97,7 +97,7 @@ Jalankan demonstrasi lengkap dengan `cargo run --example attribute_schema`.
 - `origin_for` / `was_user_provided` membaca asal nilai; `validate_schema` memeriksa key yang tidak terdaftar dan nilai yang tidak cocok dengan caster.
 - `has_user_provided_default` memeriksa apakah nilai awal berasal dari factory aplikasi; `was_user_provided` tetap hanya true untuk assignment pengguna.
 - `inherit_schema` menyalin definisi attribute dan normalizer dari schema induk. Pemanggilannya eksplisit karena Rust tidak punya pewarisan class dinamis.
-- `AttributeAccess` menyediakan akses model dan mass assignment berbasis nama key.
+- `AttributeAccess` menyediakan akses model dan mass assignment berbasis nama key, termasuk `attribute_names()` yang mengembalikan nama schema terurut.
 - `declare_attribute_accessors!` menghasilkan getter/setter bertipe statis yang memakai casting `AttributeSet`; jalankan `cargo run --example attribute_accessors`.
 - `declare_model_attributes!` menggabungkan schema, `Default`, `AttributeAccess`, dan accessor bertipe dalam deklarasi yang sama.
 - `declare_attribute_aliases!` menghasilkan alias accessor statis yang meneruskan ke getter/setter utama; jalankan `cargo run --example attribute_aliases`.
