@@ -1,5 +1,5 @@
 use active_model_rs::{
-    assign_parameters, AttributeAccess, AttributeAssignmentError, AttributeKind,
+    assign_parameters, ActiveModelApi, AttributeAccess, AttributeAssignmentError, AttributeKind,
     AttributeParameters, AttributeSet,
 };
 use serde_json::{json, Map, Value};
@@ -43,9 +43,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Err(AttributeAssignmentError::ForbiddenAttributes)
     );
     assert_eq!(profile.read_attribute("admin"), Some(&json!(false)));
+    assert!(matches!(
+        Profile::from_parameters(&unsafe_parameters),
+        Err(AttributeAssignmentError::ForbiddenAttributes)
+    ));
 
     let permitted = AttributeParameters::unpermitted(submitted).permit(["display_name"]);
-    assign_parameters(&mut profile, &permitted)?;
+    profile = Profile::from_parameters(&permitted)?;
     assert_eq!(profile.read_attribute("display_name"), Some(&json!("Ayu")));
     assert_eq!(profile.read_attribute("admin"), Some(&json!(false)));
     println!("Assigned safe attributes: {:?}", profile.attributes.inner());
