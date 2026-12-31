@@ -2,8 +2,12 @@
 name = "active_model_derive"
 version = "0.1.0"
 edition = "2021"
-description = "Procedural derive macro for active_model crate"
+description = "Procedural derive macro for the active_model crate"
 license = "MIT"
+repository = "https://github.com/damarkuncoro/active_model"
+readme = "README.md"
+keywords = ["activemodel", "derive", "validation", "macro", "rails"]
+categories = ["development-tools::procedural-macros", "data-structures"]
 
 [lib]
 proc-macro = true
