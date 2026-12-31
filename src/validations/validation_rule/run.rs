@@ -46,17 +46,14 @@ impl<T> ValidationRule<T> {
             return None;
         }
         let error_kind = &errors.inner()[start].kind;
-        let translated_template = self
-            .catalog
-            .as_ref()
-            .and_then(|(locale, catalog)| {
-                catalog.message_for(
-                    locale,
-                    self.model_key.as_deref(),
-                    &self.attribute,
-                    error_kind,
-                )
-            });
+        let translated_template = self.catalog.as_ref().and_then(|(locale, catalog)| {
+            catalog.message_for(
+                locale,
+                self.model_key.as_deref(),
+                &self.attribute,
+                error_kind,
+            )
+        });
         if let Some(template) = self.options.message.as_deref().or(translated_template) {
             let translated_attribute = self
                 .catalog

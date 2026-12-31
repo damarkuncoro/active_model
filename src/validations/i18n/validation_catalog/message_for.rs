@@ -18,11 +18,10 @@ impl ValidationCatalog {
             )) {
                 return Some(message);
             }
-            if let Some(message) = self.model_messages.get(&(
-                locale.to_owned(),
-                model_key.to_owned(),
-                kind.to_owned(),
-            )) {
+            if let Some(message) =
+                self.model_messages
+                    .get(&(locale.to_owned(), model_key.to_owned(), kind.to_owned()))
+            {
                 return Some(message);
             }
         }

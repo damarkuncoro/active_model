@@ -18,6 +18,7 @@ cargo run --example validation_options
 - Untuk model yang mengimplementasikan `AttributeAccess`, `ValidationRule::with_registered_attribute` membaca nilai dan status nil/blank dari key `AttributeSet` secara otomatis.
 - `ValidationRule::message` mendukung `%{attribute}`, `%{translated_attribute_name}`, `%{value}`, `%{count}`, dan token tambahan yang diberikan lewat `.interpolate(name, value)`; `%{value}` menggunakan formatter dari accessor state.
 - `ValidationRule::with_catalog(locale, catalog)` menerapkan fallback pesan berdasarkan locale dan `kind` error. `ValidationCatalog::with_builtin_messages()` menyediakan template bahasa Inggris dan Indonesia; attribute name dapat diterjemahkan dengan `insert_attribute_name`. Pesan eksplisit dari `.message(...)` tetap diprioritaskan.
+- `ValidationRule::with_model_key` mengaktifkan pesan khusus attribute/model dari katalog; fallback berjalan dari pesan attribute, pesan model, lalu pesan locale umum.
 - `Errors::full_messages_in` dan `full_messages_for_in` menggunakan nama atribut dari `ValidationCatalog`, lalu kembali ke humanize bawaan jika terjemahan tidak tersedia.
 - `ValidationCatalog::insert_model_attribute_name` dan `Errors::full_messages_in_model` menambahkan lookup nama atribut yang diprioritaskan berdasarkan key model.
 - `ValidationRule::strict(true)` menandai kegagalan sebagai strict. `ValidationSet::validate_strict` mengembalikan `StrictValidationError` pada kegagalan strict pertama. `validate` biasa tetap menambahkan error dan melanjutkan.

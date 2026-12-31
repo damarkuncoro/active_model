@@ -51,23 +51,20 @@ impl Conversion for EmailContact {
 impl Validate for EmailContact {
     fn validate(&self, errors: &mut active_model_rs::Errors) {
         let mut catalog = ValidationCatalog::with_builtin_messages();
-        catalog.insert_model_message(
-            "en",
-            "email_contact",
-            "blank",
-            "must be provided",
-        );
+        catalog.insert_model_message("en", "email_contact", "blank", "must be provided");
         let mut rules = ValidationSet::new();
         for attribute in ["name", "email", "message"] {
-            rules.add(ValidationRule::with_registered_attribute(
-                attribute,
-                move |contact: &EmailContact, errors| {
-                    let value = contact.read_attribute(attribute).unwrap_or(&Value::Null);
-                    active_model_rs::validate_presence(attribute, value, errors, None);
-                },
-            )
-            .with_catalog("en", catalog.clone())
-            .with_model_key("email_contact"));
+            rules.add(
+                ValidationRule::with_registered_attribute(
+                    attribute,
+                    move |contact: &EmailContact, errors| {
+                        let value = contact.read_attribute(attribute).unwrap_or(&Value::Null);
+                        active_model_rs::validate_presence(attribute, value, errors, None);
+                    },
+                )
+                .with_catalog("en", catalog.clone())
+                .with_model_key("email_contact"),
+            );
         }
         rules.validate(self, None, errors);
     }
@@ -105,6 +102,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     );
 
     let mut catalog = ValidationCatalog::with_builtin_messages();
+    catalog.insert_model_message("en", "email_contact", "blank", "must be provided");
     catalog.insert_model_attribute_name("en", "email_contact", "email", "Email address");
     println!(
         "Human name: {}",
@@ -117,9 +115,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .deliver()
         .expect_err("empty contact must not be delivered");
     assert_eq!(errors.len(), 3);
-    println!(
-        "Empty contact errors: {:?}",
-        errors.full_messages_in_model("en", "email_contact", &catalog)
-    );
+    let localized = errors.full_messages_in_model("en", "email_contact", &catalog);
+    assert_eq!(localized[1], "Email address must be provided");
+    println!("Empty contact errors: {localized:?}");
     Ok(())
 }
