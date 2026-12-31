@@ -10,4 +10,14 @@ fn main() {
     let person = ModelName::with_inflections("Person", "person", "people");
     assert_eq!(person.route_key, "people");
     println!("Irregular plural route: {}", person.route_key);
+
+    let series = ModelName::with_inflections("Series", "series", "series");
+    assert_eq!(series.route_key, "series_index");
+    assert_eq!(series.singular_route_key, "series");
+    println!("Uncountable route: {}", series.route_key);
+
+    let http_status = ModelName::new("HTTPStatus");
+    assert_eq!(http_status.singular, "http_status");
+    assert_eq!(http_status.human, "Http status");
+    println!("Acronym name: {}", http_status.singular);
 }

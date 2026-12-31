@@ -12,7 +12,12 @@ pub struct ModelName {
     pub i18n_key: String,
 }
 
+mod to_human_case;
+mod to_snake_case;
 mod with_inflections;
+
+use to_human_case::to_human_case;
+use to_snake_case::to_snake_case;
 
 impl ModelName {
     pub fn new(name: &str) -> Self {
@@ -38,32 +43,6 @@ impl ModelName {
             route_key: plural.clone(),
             singular_route_key: snake.clone(),
             i18n_key: snake,
-        }
-    }
-}
-
-fn to_snake_case(s: &str) -> String {
-    let mut result = String::new();
-    for (index, character) in s.chars().enumerate() {
-        if character.is_uppercase() {
-            if index > 0 {
-                result.push('_');
-            }
-            result.push(character.to_ascii_lowercase());
-        } else {
-            result.push(character);
-        }
-    }
-    result
-}
-
-fn to_human_case(s: &str) -> String {
-    let snake = to_snake_case(s);
-    let mut chars = snake.chars();
-    match chars.next() {
-        None => String::new(),
-        Some(first) => {
-            first.to_uppercase().collect::<String>() + chars.as_str().replace('_', " ").as_str()
         }
     }
 }

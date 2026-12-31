@@ -9,7 +9,11 @@ impl ModelName {
         model.element = singular.to_owned();
         model.collection = plural.to_owned();
         model.param_key = singular.to_owned();
-        model.route_key = plural.to_owned();
+        model.route_key = if singular == plural {
+            format!("{plural}_index")
+        } else {
+            plural.to_owned()
+        };
         model.singular_route_key = singular.to_owned();
         model.i18n_key = singular.to_owned();
         model

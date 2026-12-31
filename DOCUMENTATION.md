@@ -134,8 +134,8 @@ fn main() {
 
 | API | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
 |---|---|---|---|---|---|---|
-| `ModelName::new` | Membuat nama singular, plural, human, route, dan key | Mengikuti konvensi nama model | Implementor model | Saat mendefinisikan `ActiveModelName` | `naming::ModelName` | Mengubah nama tipe ke snake case dan aturan plural sederhana |
-| `ModelName::with_inflections` | Membuat nama dengan singular/plural khusus | Mendukung infleksi domain atau kata tak beraturan | Implementor model | Saat aturan otomatis tidak cocok | `naming::ModelName` | Berikan nama tipe, singular, dan plural eksplisit |
+| `ModelName::new` | Membuat nama singular, plural, human, route, dan key | Mengikuti konvensi nama model | Implementor model | Saat mendefinisikan `ActiveModelName` | `naming::ModelName` | Mengubah nama tipe ke snake case, mempertahankan batas acronym, dan memakai aturan plural sederhana |
+| `ModelName::with_inflections` | Membuat nama dengan singular/plural khusus | Mendukung infleksi domain, kata tak beraturan, dan kata uncountable | Implementor model | Saat aturan otomatis tidak cocok | `naming::ModelName` | Berikan nama tipe, singular, dan plural eksplisit; nilai singular/plural sama mendapat `route_key` bersuffix `_index` |
 | `ActiveModelName::model_name` | Menghubungkan tipe dengan `ModelName` | Menyediakan nama model pada trait | Implementor model | Saat memakai `ActiveModel` | `naming::ActiveModelName` | Kembalikan `ModelName` dari method statis |
 | `Conversion::to_key` | Menyediakan key record opsional | Menentukan identitas model | Implementor model | Saat menghasilkan param atau status persisted | `conversion::Conversion` | Kembalikan `Option<Vec<String>>` |
 | `Conversion::to_model` | Mengembalikan representasi model objek itu sendiri | Mendukung helper yang meminta model interface | Pemakai model | Saat meneruskan objek sebagai model | `conversion::Conversion` | Default method meminjam `self` |
