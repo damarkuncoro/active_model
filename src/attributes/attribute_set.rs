@@ -28,6 +28,7 @@ mod attribute_names;
 mod attribute_previous_change;
 mod attribute_previously_was;
 mod attribute_was;
+mod attributes;
 mod cast_and_normalize;
 mod cast_value;
 mod changed_values;

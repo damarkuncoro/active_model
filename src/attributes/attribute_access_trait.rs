@@ -1,10 +1,15 @@
 use crate::attributes::{AttributeError, AttributeSet};
 use serde_json::Value;
+use std::collections::HashMap;
 
 /// Name-based access contract for models that own an `AttributeSet`.
 pub trait AttributeAccess {
     fn attribute_set(&self) -> &AttributeSet;
     fn attribute_set_mut(&mut self) -> &mut AttributeSet;
+
+    fn attributes(&self) -> &HashMap<String, Value> {
+        self.attribute_set().attributes()
+    }
 
     fn read_attribute(&self, name: &str) -> Option<&Value> {
         self.attribute_set().get(name)

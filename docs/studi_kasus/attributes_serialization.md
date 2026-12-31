@@ -105,6 +105,7 @@ Jalankan demonstrasi lengkap dengan `cargo run --example attribute_schema`.
 - `AttributeSet::normalize_with` mendaftarkan normalizer yang diterapkan saat typed assignment. Hubungkan ke validasi dengan mengimplementasikan `Callbacks::normalize_attributes` dan memanggil `normalize_registered_attributes`.
 - `AttributeSet::normalize_attribute` menerapkan normalizer pada nilai tersimpan yang sudah ada.
 - `AttributeSet::set`, `get`, `remove`, dan `inner` mengelola map nilai JSON secara langsung.
+- `AttributeSet::attributes` dan `AttributeAccess::attributes` menyediakan akses map bernama seperti `ActiveModel::Attributes#attributes`.
 - `AttributeSet` mengimplementasikan `Dirty` untuk melihat perubahan per key, menerapkan baseline, atau restore.
 - `changes`, `changed_values`, `attribute_was`, dan `attribute_change` membaca nilai awal dan perubahan saat ini; `previous_changes` menyimpan perubahan dari `changes_applied` terakhir.
 - `attribute_changed_from_to`, `attribute_previous_change`, dan `attribute_previously_was` memeriksa transisi saat ini dan commit sebelumnya.

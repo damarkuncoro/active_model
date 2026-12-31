@@ -82,6 +82,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let errors = user.validate_with_callbacks(None);
     assert!(errors.is_empty());
     assert_eq!(user.read_attribute("name"), Some(&json!("Ada Lovelace")));
+    assert_eq!(user.attributes().get("name"), Some(&json!("Ada Lovelace")));
     assert_eq!(
         user.attributes.changes().get("name"),
         Some(&(json!(""), json!("Ada Lovelace")))
