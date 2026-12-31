@@ -93,6 +93,7 @@ Jalankan demonstrasi lengkap dengan `cargo run --example attribute_schema`.
 
 - `AttributeSet::register`, `register_with_default`, `register_type`, `register_custom`, `register_custom_with_default`, `assign`, dan `assign_attributes` mengelola definisi serta casting typed attribute.
 - `AttributeSet::register_required` menandai key wajib dan non-null; `validate_schema` sekarang melaporkan field wajib yang masih null beserta nilai yang melanggar caster.
+- `register_custom_with_user_default` memberi factory default yang sama untuk custom type dan menandai origin `UserProvidedDefault`.
 - `origin_for` / `was_user_provided` membaca asal nilai; `validate_schema` memeriksa key yang tidak terdaftar dan nilai yang tidak cocok dengan caster.
 - `has_user_provided_default` memeriksa apakah nilai awal berasal dari factory aplikasi; `was_user_provided` tetap hanya true untuk assignment pengguna.
 - `inherit_schema` menyalin definisi attribute dan normalizer dari schema induk. Pemanggilannya eksplisit karena Rust tidak punya pewarisan class dinamis.

@@ -15,10 +15,7 @@ impl AttributeSet {
     {
         let key = key.into();
         self.register_with_default(key.clone(), kind, default)?;
-        self.origins
-            .insert(key.clone(), AttributeOrigin::UserProvidedDefault);
-        self.original_origins
-            .insert(key, AttributeOrigin::UserProvidedDefault);
+        self.mark_default_origin(&key, AttributeOrigin::UserProvidedDefault);
         Ok(())
     }
 }

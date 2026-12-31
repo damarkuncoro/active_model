@@ -32,6 +32,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     attributes.register_with_default("request_id", AttributeKind::String, || {
         json!(format!("req-{}", std::process::id()))
     })?;
+    attributes.register_custom_with_user_default("retry_limit", "positive_integer", || json!(8))?;
+    assert!(attributes.has_user_provided_default("retry_limit"));
+    assert!(!attributes.was_user_provided("retry_limit"));
 
     // Normalize string values when they are assigned.
     attributes.normalize_with("email", false, |value| {
