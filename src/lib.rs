@@ -101,6 +101,40 @@ macro_rules! declare_attribute_aliases {
         }
     };
 }
+
+/// Declares an `AttributeSet` schema plus model accessors in one place.
+///
+/// The model type must be a struct with an `attributes: AttributeSet` field.
+#[macro_export]
+macro_rules! declare_model_attributes {
+    ($model:ty, { $($attribute:ident : $value_type:ty => $getter:ident, $setter:ident, $kind:expr, $default:expr;)* }) => {
+        impl ::std::default::Default for $model {
+            fn default() -> Self {
+                let mut attributes = $crate::AttributeSet::new();
+                $(
+                    attributes
+                        .register(stringify!($attribute), $kind, $default)
+                        .expect("declared model attribute schema must be valid");
+                )*
+                Self { attributes }
+            }
+        }
+
+        impl $crate::AttributeAccess for $model {
+            fn attribute_set(&self) -> &$crate::AttributeSet {
+                &self.attributes
+            }
+
+            fn attribute_set_mut(&mut self) -> &mut $crate::AttributeSet {
+                &mut self.attributes
+            }
+        }
+
+        $crate::declare_attribute_accessors!($model, {
+            $($attribute: $value_type => $getter, $setter;)*
+        });
+    };
+}
 pub use validations::{
     cast_numeric_string, validate_absence, validate_acceptance, validate_acceptance_values,
     validate_checkbox_acceptance, validate_comparison, validate_comparison_with_model,

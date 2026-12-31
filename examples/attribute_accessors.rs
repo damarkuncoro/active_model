@@ -1,35 +1,12 @@
-use active_model_rs::{AttributeAccess, AttributeKind, AttributeSet};
+use active_model_rs::AttributeSet;
 
 struct Contact {
     attributes: AttributeSet,
 }
 
-impl Default for Contact {
-    fn default() -> Self {
-        let mut attributes = AttributeSet::new();
-        attributes
-            .register("email", AttributeKind::String, None)
-            .expect("schema is valid");
-        attributes
-            .register("age", AttributeKind::Integer, None)
-            .expect("schema is valid");
-        Self { attributes }
-    }
-}
-
-impl AttributeAccess for Contact {
-    fn attribute_set(&self) -> &AttributeSet {
-        &self.attributes
-    }
-
-    fn attribute_set_mut(&mut self) -> &mut AttributeSet {
-        &mut self.attributes
-    }
-}
-
-active_model_rs::declare_attribute_accessors!(Contact, {
-    email: String => email, set_email;
-    age: i64 => age, set_age;
+active_model_rs::declare_model_attributes!(Contact, {
+    email: String => email, set_email, active_model_rs::AttributeKind::String, None;
+    age: i64 => age, set_age, active_model_rs::AttributeKind::Integer, None;
 });
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {

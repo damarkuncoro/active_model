@@ -120,7 +120,7 @@ Contoh runnable tersedia per modul:
 | `dirty` | AttributeTracker dan dirty tracking per key | `cargo run --example dirty` |
 | `attributes` | Casting, normalisasi, defaults, restore, dan commit | `cargo run --example attributes` |
 | `attribute_schema` | AttributeAccess, default factory, asal nilai, schema turunan, dan normalisasi pada validation lifecycle | `cargo run --example attribute_schema` |
-| `attribute_accessors` | Getter/setter bertipe dari macro schema attribute | `cargo run --example attribute_accessors` |
+| `attribute_accessors` | Deklarasi schema, Default, AttributeAccess, serta getter/setter bertipe | `cargo run --example attribute_accessors` |
 | `attribute_aliases` | Alias getter/setter seperti `alias_attribute` | `cargo run --example attribute_aliases` |
 | `mass_assignment_protection` | Menolak mass assignment yang belum di-whitelist | `cargo run --example mass_assignment_protection` |
 | `active_model_api` / `active_model_api_edge_cases` | Inisialisasi map, slice, values_at, dan kegagalan key tidak terdaftar | `cargo run --example active_model_api_edge_cases` |
