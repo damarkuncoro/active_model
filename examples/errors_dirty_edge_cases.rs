@@ -23,6 +23,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some((json!("Draft"), json!("Published")))
     );
     assert!(attributes.attribute_changed_from_to("title", &json!("Draft"), &json!("Published")));
+    assert!(attributes.attribute_changed(
+        "title",
+        Some(&json!("Draft")),
+        Some(&json!("Published"))
+    ));
+    assert!(attributes.attribute_changed("title", None, Some(&json!("Published"))));
+    assert!(!attributes.attribute_changed("title", Some(&json!("Draft")), Some(&json!("Final"))));
     assert_eq!(attributes.changed_values()["title"], json!("Draft"));
     attributes.restore_attribute("title");
     assert_eq!(attributes.get("title"), Some(&json!("Draft")));
