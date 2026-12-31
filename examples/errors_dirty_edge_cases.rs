@@ -49,6 +49,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some(&json!("Saved"))
     ));
     assert!(!attributes.attribute_previously_changed("title", None, Some(&json!("Published"))));
+
+    attributes.attribute_will_change("title")?;
+    attributes.set("title", json!("Edited in place"));
+    assert_eq!(
+        attributes.attribute_change("title"),
+        Some((json!("Saved"), json!("Edited in place")))
+    );
     println!("Error details and per-attribute dirty operations succeeded");
     Ok(())
 }
