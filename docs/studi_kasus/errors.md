@@ -32,6 +32,12 @@ fn main() {
     assert_eq!(errors.details()["name"][0].options["count"], json!(3));
     errors.delete("email");
     assert!(!errors.added("email", "invalid"));
+    errors.add("email", "invalid", "is invalid");
+    errors.add("email", "blank", "can't be blank");
+    errors.delete_kind("email", "invalid");
+    assert!(errors.added("email", "blank"));
+    assert_eq!(errors.messages_for("email"), vec!["can't be blank"]);
+    assert!(errors.group_by_attribute().contains_key("email"));
 }
 ```
 
@@ -43,6 +49,7 @@ fn main() {
 - `where_kind` dan `added` mencari jenis error tertentu; `attribute_names` memberi daftar field bermasalah.
 - `full_messages` dan `full_messages_for` membentuk pesan siap tampil.
 - `delete` menghapus error untuk satu attribute dan mengembalikan error yang dihapus.
+- `delete_kind` hanya menghapus satu kind pada attribute; kind lain tetap tersimpan. `messages_for` dan `group_by_attribute` menyediakan bentuk pesan yang ringkas.
 - `to_hash` dan `inner` memberi akses ke semua error.
 - `clear`, `len`, dan `is_empty` membantu mengelola koleksi.
 - `cargo run --example errors_dirty_edge_cases` menunjukkan metadata error dan operasi Dirty per atribut.

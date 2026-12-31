@@ -79,13 +79,14 @@ fn main() {
 ## Main modules
 
 - `validations`: presence, absence, acceptance, length, numericality, format, inclusion, exclusion, confirmation, and comparison helpers.
-- `errors`: collect errors, query by attribute, render full messages, or convert to a hash.
+- `errors`: collect errors, attach structured options, import nested errors, query by attribute, render localized full messages, or convert to a hash.
 - `dirty`: `AttributeTracker<T>` tracks one value; `AttributeSet` tracks changes per key. For model structs, implement the `Dirty` trait yourself.
 - `naming`: `ModelName` builds naming fields from a type name; implement `ActiveModelName` to associate it with a model.
 - `conversion`: implement `Conversion` to provide a model key; default methods derive `to_param` and partial paths.
-- `serialization`: `ActiveModelSerializer` adds JSON helpers to any Serde `Serialize` type.
-- `attributes`: `AttributeSet` with built-in JSON, string, integer, float, boolean, date, time, datetime, decimal, and binary types; custom registered types; typed assignment; defaults; normalizers; and per-key dirty tracking.
+- `serialization`: JSON and XML serializers for Serde types, with field selection and nested JSON/XML include options.
+- `attributes`: `AttributeSet` with built-in JSON, string, integer, float, boolean, date, time, datetime, decimal, and binary types; custom registered types; typed accessors; mass assignment protection; defaults; normalizers; and per-key dirty tracking.
 - `callbacks`: callback hooks that models can implement and invoke explicitly.
+- `secure_password`: BCrypt digest creation, authentication, confirmation, challenge, and password-length validation.
 
 `ActiveModel::validate_and_save` validates and marks dirty changes as applied when validation succeeds. It does not persist data; persistence belongs to the application or its database layer.
 
@@ -119,10 +120,17 @@ Contoh runnable tersedia per modul:
 | `dirty` | AttributeTracker dan dirty tracking per key | `cargo run --example dirty` |
 | `attributes` | Casting, normalisasi, defaults, restore, dan commit | `cargo run --example attributes` |
 | `attribute_schema` | AttributeAccess, default factory, asal nilai, schema turunan, dan normalisasi pada validation lifecycle | `cargo run --example attribute_schema` |
+| `attribute_accessors` | Getter/setter bertipe dari macro schema attribute | `cargo run --example attribute_accessors` |
+| `mass_assignment_protection` | Menolak mass assignment yang belum di-whitelist | `cargo run --example mass_assignment_protection` |
+| `active_model_api` / `active_model_api_edge_cases` | Inisialisasi map, slice, values_at, dan kegagalan key tidak terdaftar | `cargo run --example active_model_api_edge_cases` |
+| `errors_dirty_edge_cases` | Metadata error dan Dirty API per attribute | `cargo run --example errors_dirty_edge_cases` |
+| `secure_password` / `secure_password_edge_cases` | BCrypt, autentikasi, dan validasi edge case | `cargo run --example secure_password_edge_cases` |
 | `naming` | ModelName dan infleksi dasar | `cargo run --example naming` |
 | `conversion` | Key, param, dan partial path | `cargo run --example conversion` |
 | `model` | Trait composition dan lifecycle ActiveModel | `cargo run --example model` |
 | `serialization` | JSON Serde helper | `cargo run --example serialization` |
+| `nested_serialization` | Nested JSON association dan filtering array rekursif | `cargo run --example nested_serialization` |
+| `xml_serialization` | XML escaping, type markers, filter field, nested include/method | `cargo run --example xml_serialization` |
 | `callbacks` | Callback trait yang dipanggil secara eksplisit | `cargo run --example callbacks` |
 
 ## License

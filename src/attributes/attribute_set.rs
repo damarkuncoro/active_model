@@ -23,7 +23,10 @@ pub struct AttributeSet {
 mod assign;
 mod assign_attributes;
 mod attribute_change;
+mod attribute_changed_from_to;
 mod attribute_names;
+mod attribute_previous_change;
+mod attribute_previously_was;
 mod attribute_was;
 mod cast_and_normalize;
 mod cast_value;

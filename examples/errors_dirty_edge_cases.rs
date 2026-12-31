@@ -21,6 +21,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         attributes.attribute_change("title"),
         Some((json!("Draft"), json!("Published")))
     );
+    assert!(attributes.attribute_changed_from_to("title", &json!("Draft"), &json!("Published")));
     assert_eq!(attributes.changed_values()["title"], json!("Draft"));
     attributes.restore_attribute("title");
     assert_eq!(attributes.get("title"), Some(&json!("Draft")));
@@ -33,6 +34,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     assert_eq!(
         attributes.previous_changes()["title"],
         (json!("Final"), json!("Saved"))
+    );
+    assert_eq!(
+        attributes.attribute_previous_change("title"),
+        Some(&(json!("Final"), json!("Saved")))
+    );
+    assert_eq!(
+        attributes.attribute_previously_was("title"),
+        Some(&json!("Final"))
     );
     println!("Error details and per-attribute dirty operations succeeded");
     Ok(())
