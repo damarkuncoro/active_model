@@ -21,4 +21,4 @@ pub use naming::{ActiveModelName, ModelName};
 pub use validations::Validate;
 
 #[cfg(feature = "derive")]
-pub use active_model_derive::*;
+pub use active_model_rs::*;

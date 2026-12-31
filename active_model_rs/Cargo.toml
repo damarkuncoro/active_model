@@ -1,5 +1,5 @@
 [package]
-name = "active_model_derive"
+name = "active_model_rs"
 version = "0.1.0"
 edition = "2021"
 description = "Procedural derive macro for the active_model crate"

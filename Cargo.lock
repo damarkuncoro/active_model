@@ -6,14 +6,14 @@ version = 4
 name = "active_model"
 version = "0.1.0"
 dependencies = [
- "active_model_derive",
+ "active_model_rs",
  "regex",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "active_model_derive"
+name = "active_model_rs"
 version = "0.1.0"
 dependencies = [
  "proc-macro2",
