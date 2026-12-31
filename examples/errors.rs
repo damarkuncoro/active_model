@@ -1,4 +1,6 @@
 use active_model_rs::{Error, Errors};
+use serde_json::json;
+use std::collections::HashMap;
 
 fn main() {
     let mut errors = Errors::new();
@@ -14,6 +16,21 @@ fn main() {
 
     errors.add("email", "invalid", "is invalid");
     errors.add("email", "blank", "can't be blank");
+    errors.add_with_options(
+        "email",
+        "too_short",
+        "is too short",
+        HashMap::from([(String::from("count"), json!(3))]),
+    );
+    let count = HashMap::from([(String::from("count"), json!(3))]);
+    assert_eq!(
+        errors
+            .where_options("email", Some("too_short"), &count)
+            .len(),
+        1
+    );
+    assert!(errors.added_with_options("email", "too_short", &count));
+    assert!(errors.include_attribute("email"));
     println!(
         "Removed one kind: {:?}",
         errors.delete_kind("email", "invalid")

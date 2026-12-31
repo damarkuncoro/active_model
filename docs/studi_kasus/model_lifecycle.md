@@ -52,8 +52,9 @@ fn main() {
 
 ## API utama
 
-- `ActiveModelName::model_name` menyediakan nama model.
+- `ActiveModelName::model_name` menyediakan nama model; `ModelName::with_inflections` menerima singular/plural eksplisit untuk kata tak beraturan seperti `person` / `people`.
 - `Conversion::to_key` menentukan identitas; default `to_param` menggabungkan key.
+- `Conversion::to_model` mengembalikan referensi ke objek yang sama, seperti `ActiveModel::Conversion#to_model`.
 - `persisted` dan `is_new_record` menyimpulkan status dari ada/tidaknya key.
 - `validate_and_save` memvalidasi dan memanggil `changes_applied` jika valid.
 

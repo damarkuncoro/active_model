@@ -33,7 +33,7 @@ pub use attributes::{
     AttributeError, AttributeKind, AttributeOrigin, AttributeParameters, AttributeSet,
     AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue, SliceAttributes, ValuesAt,
 };
-pub use callbacks::Callbacks;
+pub use callbacks::{CallbackChain, Callbacks};
 pub use conversion::Conversion;
 pub use dirty::{AttributeTracker, Dirty};
 pub use error::{Error, ErrorDetail};
@@ -75,6 +75,27 @@ macro_rules! declare_attribute_accessors {
                         stringify!($attribute),
                         $crate::serde_json::Value::from(value),
                     )
+                }
+            )*
+        }
+    };
+}
+
+/// Generates static alias getters/setters that delegate to declared accessors.
+#[macro_export]
+macro_rules! declare_attribute_aliases {
+    ($model:ty, { $($alias:ident : $value_type:ty => $alias_getter:ident, $alias_setter:ident = $getter:ident, $setter:ident;)* }) => {
+        impl $model {
+            $(
+                pub fn $alias_getter(&self) -> Option<$value_type> {
+                    self.$getter()
+                }
+
+                pub fn $alias_setter(
+                    &mut self,
+                    value: $value_type,
+                ) -> Result<(), $crate::AttributeError> {
+                    self.$setter(value)
                 }
             )*
         }

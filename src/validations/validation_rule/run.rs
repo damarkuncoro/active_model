@@ -49,7 +49,14 @@ impl<T> ValidationRule<T> {
         let translated_template = self
             .catalog
             .as_ref()
-            .and_then(|(locale, catalog)| catalog.message(locale, error_kind));
+            .and_then(|(locale, catalog)| {
+                catalog.message_for(
+                    locale,
+                    self.model_key.as_deref(),
+                    &self.attribute,
+                    error_kind,
+                )
+            });
         if let Some(template) = self.options.message.as_deref().or(translated_template) {
             let translated_attribute = self
                 .catalog

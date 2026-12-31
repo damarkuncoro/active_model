@@ -3,7 +3,7 @@ pub use crate::attributes::{
     AttributeSet, AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue,
     SliceAttributes, ValuesAt,
 };
-pub use crate::callbacks::Callbacks;
+pub use crate::callbacks::{CallbackChain, Callbacks};
 pub use crate::conversion::Conversion;
 pub use crate::dirty::{AttributeTracker, Dirty};
 pub use crate::error::{Error, ErrorDetail};

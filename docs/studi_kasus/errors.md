@@ -50,6 +50,7 @@ fn main() {
 - `full_messages` dan `full_messages_for` membentuk pesan siap tampil.
 - `delete` menghapus error untuk satu attribute dan mengembalikan error yang dihapus.
 - `delete_kind` hanya menghapus satu kind pada attribute; kind lain tetap tersimpan. `messages_for` dan `group_by_attribute` menyediakan bentuk pesan yang ringkas.
+- `where_options` mencari error memakai attribute, kind opsional, dan subset metadata; `added_with_options` memeriksa kecocokan tersebut, sedangkan `include_attribute` menguji keberadaan error pada field.
 - `to_hash` dan `inner` memberi akses ke semua error.
 - `clear`, `len`, dan `is_empty` membantu mengelola koleksi.
 - `cargo run --example errors_dirty_edge_cases` menunjukkan metadata error dan operasi Dirty per atribut.

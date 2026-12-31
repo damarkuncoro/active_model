@@ -1,6 +1,11 @@
 use crate::naming::ModelName;
 
 pub trait Conversion {
+    /// Returns the object itself as its model representation.
+    fn to_model(&self) -> &Self {
+        self
+    }
+
     fn to_param(&self) -> Option<String> {
         self.to_key().map(|k| k.join("-"))
     }

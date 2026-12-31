@@ -11,12 +11,27 @@
 ```bash
 cargo run --example active_model_api
 cargo run --example active_model_api_edge_cases
+cargo run --example active_model_api_guide
 ```
 
 `ActiveModelApi::from_attributes(None)` mengembalikan model default. Jika map diberikan, semua key di-assign lewat `AttributeAccess::assign_attributes`; model yang memakai `AttributeSet` mendapatkan casting dan assignment atomik dari schema.
 
 `slice_attributes` menghasilkan map owned yang hanya berisi key yang ada. `values_at` mempertahankan urutan permintaan dan memberi `None` untuk key yang tidak ada. Ini padanan eksplisit Rust untuk `ActiveModel::Access`; Rust tidak memanggil method field secara dinamis.
 
-`declare_attribute_accessors!` dapat membuat method getter/setter bertipe saat compile time; contohnya ada di `cargo run --example attribute_accessors`.
+`declare_attribute_accessors!` dapat membuat method getter/setter bertipe saat compile time; `declare_attribute_aliases!` dapat membuat alias getter/setter. Contohnya ada di `cargo run --example attribute_accessors` dan `cargo run --example attribute_aliases`.
 
 Contoh edge case menunjukkan inisialisasi tanpa parameter, key yang hilang, dan kegagalan assignment untuk key di luar schema.
+
+## Studi kasus mengikuti Rails guide
+
+Rails menggunakan `EmailContact` untuk memperlihatkan assignment, `to_model`, naming, translation, dan validasi dalam satu objek ([Active Model Basics: API](https://guides.rubyonrails.org/active_model_basics.html#api)). Padanan Rust ada pada `examples/active_model_api_guide.rs`:
+
+- `ActiveModelApi::from_attributes` mengisi tiga field dari map input.
+- `declare_attribute_accessors!` membuat getter/setter statis untuk `name`, `email`, dan `message`.
+- `Conversion::to_model` mengembalikan referensi ke objek yang sama.
+- `ActiveModelName` memberi model name `EmailContact`.
+- `ValidationCatalog::human_attribute_name_for_model` memakai nama atribut model-scoped, dengan fallback nama locale global lalu humanize.
+- `Validate` meloloskan contact lengkap dan menghasilkan tiga full message untuk contact kosong.
+- `deliver` mengantrekan pesan hanya saat valid; input kosong mengembalikan tiga error dan tidak diteruskan.
+
+Padanan ini mencakup kontrak model Rust. Integrasi `form_with` dan rendering Action View tetap berada di sisi Rails karena crate Rust tidak menjadi objek Action Pack.

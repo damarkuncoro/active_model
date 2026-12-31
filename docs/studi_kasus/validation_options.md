@@ -19,6 +19,7 @@ cargo run --example validation_options
 - `ValidationRule::message` mendukung `%{attribute}`, `%{translated_attribute_name}`, `%{value}`, `%{count}`, dan token tambahan yang diberikan lewat `.interpolate(name, value)`; `%{value}` menggunakan formatter dari accessor state.
 - `ValidationRule::with_catalog(locale, catalog)` menerapkan fallback pesan berdasarkan locale dan `kind` error. `ValidationCatalog::with_builtin_messages()` menyediakan template bahasa Inggris dan Indonesia; attribute name dapat diterjemahkan dengan `insert_attribute_name`. Pesan eksplisit dari `.message(...)` tetap diprioritaskan.
 - `Errors::full_messages_in` dan `full_messages_for_in` menggunakan nama atribut dari `ValidationCatalog`, lalu kembali ke humanize bawaan jika terjemahan tidak tersedia.
+- `ValidationCatalog::insert_model_attribute_name` dan `Errors::full_messages_in_model` menambahkan lookup nama atribut yang diprioritaskan berdasarkan key model.
 - `ValidationRule::strict(true)` menandai kegagalan sebagai strict. `ValidationSet::validate_strict` mengembalikan `StrictValidationError` pada kegagalan strict pertama. `validate` biasa tetap menambahkan error dan melanjutkan.
 - `DynamicComparisonOptions` menghitung setiap target dari model pada saat validasi melalui closure.
 - `cast_numeric_string` dan `validate_numeric_string` mengurai input string sebagai angka sebelum numericality rules; string kosong atau tidak valid menghasilkan `not_a_number`.

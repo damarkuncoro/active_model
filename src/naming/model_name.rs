@@ -12,6 +12,8 @@ pub struct ModelName {
     pub i18n_key: String,
 }
 
+mod with_inflections;
+
 impl ModelName {
     pub fn new(name: &str) -> Self {
         let snake = to_snake_case(name);

@@ -5,11 +5,21 @@ use std::collections::HashMap;
 pub struct ValidationCatalog {
     pub(super) messages: HashMap<(String, String), String>,
     pub(super) attributes: HashMap<(String, String), String>,
+    pub(super) model_attributes: HashMap<(String, String, String), String>,
+    pub(super) model_messages: HashMap<(String, String, String), String>,
+    pub(super) attribute_messages: HashMap<(String, String, String, String), String>,
 }
 
 mod attribute_name;
+mod human_attribute_name;
+mod human_attribute_name_for_model;
 mod insert_attribute_name;
 mod insert_message;
+mod insert_model_attribute_name;
 mod message;
+mod insert_model_message;
+mod insert_attribute_message;
+mod message_for;
+mod model_attribute_name;
 mod new;
 mod with_builtin_messages;

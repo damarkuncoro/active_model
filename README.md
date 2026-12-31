@@ -121,8 +121,10 @@ Contoh runnable tersedia per modul:
 | `attributes` | Casting, normalisasi, defaults, restore, dan commit | `cargo run --example attributes` |
 | `attribute_schema` | AttributeAccess, default factory, asal nilai, schema turunan, dan normalisasi pada validation lifecycle | `cargo run --example attribute_schema` |
 | `attribute_accessors` | Getter/setter bertipe dari macro schema attribute | `cargo run --example attribute_accessors` |
+| `attribute_aliases` | Alias getter/setter seperti `alias_attribute` | `cargo run --example attribute_aliases` |
 | `mass_assignment_protection` | Menolak mass assignment yang belum di-whitelist | `cargo run --example mass_assignment_protection` |
 | `active_model_api` / `active_model_api_edge_cases` | Inisialisasi map, slice, values_at, dan kegagalan key tidak terdaftar | `cargo run --example active_model_api_edge_cases` |
+| `active_model_api_guide` | Alur EmailContact: assignment, to_model, naming, translation, validasi | `cargo run --example active_model_api_guide` |
 | `errors_dirty_edge_cases` | Metadata error dan Dirty API per attribute | `cargo run --example errors_dirty_edge_cases` |
 | `secure_password` / `secure_password_edge_cases` | BCrypt, autentikasi, dan validasi edge case | `cargo run --example secure_password_edge_cases` |
 | `naming` | ModelName dan infleksi dasar | `cargo run --example naming` |
@@ -132,6 +134,7 @@ Contoh runnable tersedia per modul:
 | `nested_serialization` | Nested JSON association dan filtering array rekursif | `cargo run --example nested_serialization` |
 | `xml_serialization` | XML escaping, type markers, filter field, nested include/method | `cargo run --example xml_serialization` |
 | `callbacks` | Callback trait yang dipanggil secara eksplisit | `cargo run --example callbacks` |
+| `lifecycle_callbacks` | Callback event before/around/after dan abort chain | `cargo run --example lifecycle_callbacks` |
 
 ## License
 

@@ -19,6 +19,7 @@ pub struct ValidationRule<T> {
     value_display: Option<ValueDisplay<T>>,
     options: ValidationOptions,
     catalog: Option<(String, Arc<ValidationCatalog>)>,
+    model_key: Option<String>,
     validator: Validator<T>,
 }
 
@@ -41,6 +42,7 @@ mod unless;
 mod validation_each;
 mod when;
 mod with_catalog;
+mod with_model_key;
 mod with_registered_attribute;
 mod with_value_state;
 
