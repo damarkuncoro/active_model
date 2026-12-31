@@ -41,11 +41,19 @@ fn main() -> Result<(), serde_json::Error> {
         root: Some("profile"),
         only: Some(&only),
         except: &[],
+        skip_types: false,
     })?;
     assert!(xml.contains("Ayu &amp; Friends"));
     assert!(xml.contains("<tags type=\"array\">"));
     assert!(xml.contains("<note nil=\"true\"/>"));
     println!("{xml}");
+    let without_types = profile.to_xml_with(XmlSerializationOptions {
+        root: Some("profile"),
+        only: Some(&only),
+        except: &[],
+        skip_types: true,
+    })?;
+    assert!(!without_types.contains("type=\""));
 
     let team = Team {
         members: vec![Member {

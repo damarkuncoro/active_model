@@ -6,6 +6,7 @@ pub struct XmlSerializationOptions<'a> {
     pub root: Option<&'a str>,
     pub only: Option<&'a [&'a str]>,
     pub except: &'a [&'a str],
+    pub skip_types: bool,
 }
 
 /// Recursive XML options for nested values and association arrays.
@@ -14,6 +15,7 @@ pub struct NestedXmlSerializationOptions<'a> {
     pub root: Option<&'a str>,
     pub only: Option<&'a [&'a str]>,
     pub except: &'a [&'a str],
+    pub skip_types: bool,
     pub include: &'a [(&'a str, NestedXmlSerializationOptions<'a>)],
     pub methods: &'a [(&'a str, serde_json::Value)],
 }
@@ -31,7 +33,7 @@ pub trait ActiveModelXmlSerializer: Serialize {
         filter_fields(&mut value, options);
         let root = sanitize_tag_name(options.root.unwrap_or("object"));
         let mut output = String::new();
-        write_element(&mut output, &root, &value);
+        write_element(&mut output, &root, &value, options.skip_types);
         Ok(output)
     }
 
@@ -43,7 +45,7 @@ pub trait ActiveModelXmlSerializer: Serialize {
         apply_nested_options(&mut value, options);
         let root = sanitize_tag_name(options.root.unwrap_or("object"));
         let mut output = String::new();
-        write_element(&mut output, &root, &value);
+        write_element(&mut output, &root, &value, options.skip_types);
         Ok(output)
     }
 }
