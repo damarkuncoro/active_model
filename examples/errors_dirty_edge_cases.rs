@@ -15,6 +15,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let mut attributes = AttributeSet::new();
     attributes.register("title", AttributeKind::String, Some(json!("Draft")))?;
+    attributes.register("status", AttributeKind::String, Some(json!("open")))?;
     attributes.assign("title", json!("Published"))?;
     assert_eq!(attributes.attribute_was("title"), Some(&json!("Draft")));
     assert_eq!(
@@ -27,7 +28,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     assert_eq!(attributes.get("title"), Some(&json!("Draft")));
 
     attributes.assign("title", json!("Final"))?;
-    attributes.clear_attribute_change("title");
+    attributes.assign("status", json!("closed"))?;
+    attributes.clear_attribute_changes(&["title", "status"]);
     assert!(attributes.changes().is_empty());
     attributes.assign("title", json!("Saved"))?;
     attributes.changes_applied();
@@ -50,7 +52,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     ));
     assert!(!attributes.attribute_previously_changed("title", None, Some(&json!("Published"))));
 
-    attributes.attribute_will_change("title")?;
     attributes.set("title", json!("Edited in place"));
     assert_eq!(
         attributes.attribute_change("title"),

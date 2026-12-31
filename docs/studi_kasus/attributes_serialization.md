@@ -110,8 +110,7 @@ Jalankan demonstrasi lengkap dengan `cargo run --example attribute_schema`.
 - `changes`, `changed_values`, `attribute_was`, dan `attribute_change` membaca nilai awal dan perubahan saat ini; `previous_changes` menyimpan perubahan dari `changes_applied` terakhir.
 - `attribute_changed_from_to`, `attribute_previous_change`, dan `attribute_previously_was` memeriksa transisi saat ini dan commit sebelumnya.
 - `attribute_previously_changed(name, from, to)` memeriksa perubahan commit terakhir dengan syarat `from` dan/atau `to` opsional, seperti opsi pada Rails `attribute_previously_changed?`.
-- `attribute_will_change(name)` menyimpan baseline sebelum perubahan langsung melalui `set`, mengikuti pola Rails `attribute_will_change!` untuk nilai yang berubah di luar assignment typed.
-- `restore_attribute` memulihkan satu key, `clear_attribute_change` menetapkan baseline satu key, dan `clear_changes_information` menghapus current serta previous change history.
+- `restore_attribute` memulihkan satu key, `clear_attribute_change` menetapkan baseline satu key, `clear_attribute_changes(&[...])` melakukan hal yang sama untuk beberapa key, dan `clear_changes_information` menghapus current serta previous change history.
 - `as_json` menghasilkan `serde_json::Value` untuk semua tipe yang mengimplementasikan Serde `Serialize`.
 - `to_json_string` menghasilkan string JSON.
 - `as_json_with` dan `to_json_string_with` dapat memilih field memakai `only`/`except` di object teratas.
