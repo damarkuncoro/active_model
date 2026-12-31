@@ -21,23 +21,29 @@ pub mod model;
 pub mod naming;
 /// Commonly used model traits.
 pub mod prelude;
+/// BCrypt-backed password storage and authentication helpers.
+pub mod secure_password;
 /// Serde-backed serialization helpers.
 pub mod serialization;
 /// Validation helpers and the `Validate` trait.
 pub mod validations;
 
 pub use attributes::{
-    AttributeAccess, AttributeDefinition, AttributeError, AttributeKind, AttributeOrigin,
-    AttributeSet, AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue,
+    assign_parameters, AttributeAccess, AttributeAssignmentError, AttributeDefinition,
+    AttributeError, AttributeKind, AttributeOrigin, AttributeParameters, AttributeSet,
+    AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue, SliceAttributes, ValuesAt,
 };
 pub use callbacks::Callbacks;
 pub use conversion::Conversion;
 pub use dirty::{AttributeTracker, Dirty};
-pub use error::Error;
-pub use errors::Errors;
-pub use model::ActiveModel;
+pub use error::{Error, ErrorDetail};
+pub use errors::{Errors, NestedError};
+pub use model::{ActiveModel, ActiveModelApi};
 pub use naming::{ActiveModelName, ModelName};
-pub use serialization::{ActiveModelSerializer, SerializationOptions};
+pub use secure_password::SecurePassword;
+pub use serialization::{
+    ActiveModelSerializer, ExtendedSerializationOptions, SerializationOptions,
+};
 pub use validations::{
     cast_numeric_string, validate_absence, validate_acceptance, validate_acceptance_values,
     validate_checkbox_acceptance, validate_comparison, validate_comparison_with_model,
@@ -54,7 +60,7 @@ pub use validations::{
     validation_each, AcceptanceValue, ComparisonOptions, ConfirmationAccess, ConfirmationAttribute,
     DynamicComparisonOptions, DynamicLengthOptions, DynamicNumericalityOptions, FormatOptions,
     HasLength, IsPresent, LengthOptions, NumericalValue, NumericalityOptions,
-    StrictValidationError, ToAcceptanceValue, Validate, ValidateWithCallbacks, ValidationOptions,
-    ValidationRule, ValidationSet, ValidationValueState, VirtualAcceptanceAccess,
-    VirtualAcceptanceAttribute,
+    StrictValidationError, ToAcceptanceValue, Validate, ValidateWithCallbacks, ValidationCatalog,
+    ValidationOptions, ValidationRule, ValidationSet, ValidationValueState,
+    VirtualAcceptanceAccess, VirtualAcceptanceAttribute,
 };

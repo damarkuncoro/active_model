@@ -1,4 +1,5 @@
 use crate::errors::Errors;
+use crate::validations::ValidationCatalog;
 use crate::validations::{ValidationOptions, ValidationValueState};
 use std::sync::Arc;
 
@@ -17,6 +18,7 @@ pub struct ValidationRule<T> {
     value_state: Option<ValueState<T>>,
     value_display: Option<ValueDisplay<T>>,
     options: ValidationOptions,
+    catalog: Option<(String, Arc<ValidationCatalog>)>,
     validator: Validator<T>,
 }
 
@@ -38,6 +40,7 @@ mod strict;
 mod unless;
 mod validation_each;
 mod when;
+mod with_catalog;
 mod with_registered_attribute;
 mod with_value_state;
 

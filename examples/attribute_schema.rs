@@ -1,5 +1,5 @@
 use active_model_rs::{
-    AttributeAccess, AttributeKind, AttributeSet, Callbacks, Errors, Validate,
+    AttributeAccess, AttributeKind, AttributeSet, Callbacks, Dirty, Errors, Validate,
     ValidateWithCallbacks,
 };
 use serde_json::{json, Value};
@@ -63,6 +63,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     assert_eq!(admin_schema.attribute_names(), vec!["name", "role"]);
     assert!(admin_schema.validate_schema().is_ok());
 
+    let mut constrained_schema = AttributeSet::new();
+    constrained_schema.register_required("email", AttributeKind::String, None)?;
+    assert!(constrained_schema.validate_schema().is_err());
+    constrained_schema.assign("email", json!("ada@example.test"))?;
+    assert!(constrained_schema.validate_schema().is_ok());
+
     let mut user = User::new()?;
     user.assign_attributes(&serde_json::Map::from_iter([
         (String::from("name"), json!("  Ada Lovelace  ")),
@@ -71,6 +77,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let errors = user.validate_with_callbacks(None);
     assert!(errors.is_empty());
     assert_eq!(user.read_attribute("name"), Some(&json!("Ada Lovelace")));
+    assert_eq!(
+        user.attributes.changes().get("name"),
+        Some(&(json!(""), json!("Ada Lovelace")))
+    );
+    user.attributes.changes_applied();
+    assert_eq!(
+        user.attributes.previous_changes().get("name"),
+        Some(&(json!(""), json!("Ada Lovelace")))
+    );
+    user.attributes.clear_changes_information();
+    assert!(user.attributes.previous_changes().is_empty());
 
     // Direct map writes are detectable as schema violations.
     user.attributes.set("unknown", json!(true));

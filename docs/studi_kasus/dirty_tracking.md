@@ -30,6 +30,9 @@ fn main() {
 - `is_changed` dan `change` membaca status perubahan.
 - `changes_applied` menetapkan nilai saat ini sebagai nilai awal baru.
 - `restore` mengembalikan nilai saat ini ke nilai awal.
+- `AttributeSet::changes`, `changed_values`, `attribute_was`, dan `attribute_change` menyediakan nilai perubahan per attribute.
+- `AttributeSet::changes_applied` menyimpan snapshot pada `previous_changes`; `clear_changes_information` membersihkan snapshot tersebut.
+- `restore_attribute` dan `clear_attribute_change` bekerja pada satu attribute tanpa memengaruhi key lain.
 - `Dirty` adalah kontrak tingkat model; implementasi model menentukan cara menggabungkan tracker beberapa field.
 
 `AttributeTracker` melacak satu nilai. Ia tidak otomatis menemukan perubahan field di struct.

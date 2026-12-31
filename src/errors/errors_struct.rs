@@ -6,14 +6,19 @@ pub struct Errors {
 }
 
 mod add;
+mod add_with_options;
 mod add_raw;
 mod added;
 mod attribute_names;
 mod clear;
 mod delete;
+mod details;
 mod full_messages;
 mod full_messages_for;
+mod full_messages_for_in;
+mod full_messages_in;
 mod get;
+mod import;
 mod inner;
 mod is_empty;
 mod len;

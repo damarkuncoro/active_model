@@ -13,3 +13,5 @@ Contoh runnable Cargo ada di [`examples/attributes.rs`](../../examples/attribute
 - [Melacak perubahan atribut](./dirty_tracking.md)
 - [Menyusun model, identitas, dan lifecycle](./model_lifecycle.md)
 - [AttributeSet dan serialisasi JSON](./attributes_serialization.md)
+- [SecurePassword](./secure_password.md)
+- [ActiveModel API](./active_model_api.md)

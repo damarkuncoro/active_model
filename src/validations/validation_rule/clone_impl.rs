@@ -11,6 +11,7 @@ impl<T> Clone for ValidationRule<T> {
             value_state: self.value_state.clone(),
             value_display: self.value_display.clone(),
             options: self.options.clone(),
+            catalog: self.catalog.clone(),
             validator: self.validator.clone(),
         }
     }

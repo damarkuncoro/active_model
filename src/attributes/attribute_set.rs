@@ -14,6 +14,7 @@ pub struct AttributeSet {
     original_typed_attributes: HashMap<String, AttributeValue>,
     origins: HashMap<String, AttributeOrigin>,
     original_origins: HashMap<String, AttributeOrigin>,
+    previous_changes: HashMap<String, (Value, Value)>,
     definitions: HashMap<String, AttributeDefinition>,
     normalizers: HashMap<String, AttributeNormalization>,
     type_registry: AttributeTypeRegistry,
@@ -21,9 +22,14 @@ pub struct AttributeSet {
 
 mod assign;
 mod assign_attributes;
+mod attribute_change;
 mod attribute_names;
+mod attribute_was;
 mod cast_and_normalize;
 mod cast_value;
+mod changed_values;
+mod changes;
+mod clear_attribute_change;
 mod debug;
 mod dirty;
 mod get;
@@ -35,13 +41,16 @@ mod normalize_all;
 mod normalize_attribute;
 mod normalize_with;
 mod origin_for;
+mod previous_changes;
 mod register;
 mod register_custom;
 mod register_custom_with_default;
 mod register_definition;
+mod register_required;
 mod register_type;
 mod register_with_default;
 mod remove;
+mod restore_attribute;
 mod save_definition;
 mod set;
 mod set_current_value;

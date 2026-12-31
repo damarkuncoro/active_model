@@ -6,6 +6,8 @@ use serde_json::Value;
 pub struct AttributeDefinition {
     attribute_type: AttributeType,
     default: Value,
+    pub(crate) required: bool,
+    pub(crate) nullable: bool,
 }
 
 impl AttributeDefinition {
@@ -13,6 +15,8 @@ impl AttributeDefinition {
         Self {
             attribute_type,
             default: default.unwrap_or(Value::Null),
+            required: false,
+            nullable: true,
         }
     }
 
@@ -26,5 +30,13 @@ impl AttributeDefinition {
 
     pub fn default_value(&self) -> &Value {
         &self.default
+    }
+
+    pub fn is_required(&self) -> bool {
+        self.required
+    }
+
+    pub fn is_nullable(&self) -> bool {
+        self.nullable
     }
 }

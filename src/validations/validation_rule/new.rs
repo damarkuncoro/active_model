@@ -18,6 +18,7 @@ impl<T> ValidationRule<T> {
             value_state: None,
             value_display: None,
             options: ValidationOptions::default(),
+            catalog: None,
             validator: Arc::new(validator),
         }
     }

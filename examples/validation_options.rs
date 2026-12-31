@@ -7,8 +7,8 @@ use active_model_rs::{
     validate_model_confirmation, validate_numeric_string, validate_presence, AttributeAccess,
     AttributeKind, AttributeSet, ConfirmationAccess, ConfirmationAttribute,
     DynamicComparisonOptions, DynamicLengthOptions, DynamicNumericalityOptions, Errors,
-    FormatOptions, LengthOptions, NumericalityOptions, ValidationRule, ValidationSet,
-    ValidationValueState, VirtualAcceptanceAccess, VirtualAcceptanceAttribute,
+    FormatOptions, LengthOptions, NumericalityOptions, ValidationCatalog, ValidationRule,
+    ValidationSet, ValidationValueState, VirtualAcceptanceAccess, VirtualAcceptanceAttribute,
 };
 use serde_json::Value;
 
@@ -76,9 +76,24 @@ active_model_rs::declare_model_validations!(Registration, {
     })
     .allow_nil(true)
     .allow_blank(true),
+    ValidationRule::new("email", |model: &Registration, errors| {
+        if !model.email.contains('@') {
+            errors.add("email", "invalid", "is invalid");
+        }
+    })
+    .with_catalog("id", ValidationCatalog::with_builtin_messages()),
 });
 
 fn main() {
+    let mut localized_catalog = ValidationCatalog::with_builtin_messages();
+    localized_catalog.insert_attribute_name("id", "email", "Alamat email");
+    let mut localized_errors = Errors::new();
+    localized_errors.add("email", "blank", "tidak boleh kosong");
+    assert_eq!(
+        localized_errors.full_messages_in("id", &localized_catalog),
+        vec!["Alamat email tidak boleh kosong"]
+    );
+
     let mut presence_errors = Errors::new();
     validate_presence("enabled", &false, &mut presence_errors, None);
     validate_presence("count", &0_i32, &mut presence_errors, None);

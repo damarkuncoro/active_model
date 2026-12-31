@@ -1,10 +1,13 @@
 use std::fmt;
+use std::collections::HashMap;
+use serde_json::Value;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Error {
     pub attribute: String,
     pub kind: String,
     pub message: String,
+    pub options: HashMap<String, Value>,
 }
 
 impl Error {
@@ -17,6 +20,7 @@ impl Error {
             attribute: attribute.into(),
             kind: kind.into(),
             message: message.into(),
+            options: HashMap::new(),
         }
     }
 

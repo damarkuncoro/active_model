@@ -27,13 +27,17 @@ impl Dirty for AttributeSet {
     }
 
     fn changes_applied(&mut self) {
+        self.previous_changes = self.changes();
         self.original_attributes = self.attributes.clone();
         self.original_typed_attributes = self.typed_attributes.clone();
         self.original_origins = self.origins.clone();
     }
 
     fn clear_changes_information(&mut self) {
-        self.changes_applied();
+        self.original_attributes = self.attributes.clone();
+        self.original_typed_attributes = self.typed_attributes.clone();
+        self.original_origins = self.origins.clone();
+        self.previous_changes.clear();
     }
 
     fn restore_attributes(&mut self) {

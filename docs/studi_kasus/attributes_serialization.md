@@ -92,6 +92,7 @@ Jalankan demonstrasi lengkap dengan `cargo run --example attribute_schema`.
 ## API utama
 
 - `AttributeSet::register`, `register_with_default`, `register_type`, `register_custom`, `register_custom_with_default`, `assign`, dan `assign_attributes` mengelola definisi serta casting typed attribute.
+- `AttributeSet::register_required` menandai key wajib dan non-null; `validate_schema` sekarang melaporkan field wajib yang masih null beserta nilai yang melanggar caster.
 - `origin_for` / `was_user_provided` membaca asal nilai; `validate_schema` memeriksa key yang tidak terdaftar dan nilai yang tidak cocok dengan caster.
 - `inherit_schema` menyalin definisi attribute dan normalizer dari schema induk. Pemanggilannya eksplisit karena Rust tidak punya pewarisan class dinamis.
 - `AttributeAccess` menyediakan akses model dan mass assignment berbasis nama key.
@@ -100,8 +101,18 @@ Jalankan demonstrasi lengkap dengan `cargo run --example attribute_schema`.
 - `AttributeSet::normalize_attribute` menerapkan normalizer pada nilai tersimpan yang sudah ada.
 - `AttributeSet::set`, `get`, `remove`, dan `inner` mengelola map nilai JSON secara langsung.
 - `AttributeSet` mengimplementasikan `Dirty` untuk melihat perubahan per key, menerapkan baseline, atau restore.
+- `changes`, `changed_values`, `attribute_was`, dan `attribute_change` membaca nilai awal dan perubahan saat ini; `previous_changes` menyimpan perubahan dari `changes_applied` terakhir.
+- `restore_attribute` memulihkan satu key, `clear_attribute_change` menetapkan baseline satu key, dan `clear_changes_information` menghapus current serta previous change history.
 - `as_json` menghasilkan `serde_json::Value` untuk semua tipe yang mengimplementasikan Serde `Serialize`.
 - `to_json_string` menghasilkan string JSON.
 - `as_json_with` dan `to_json_string_with` dapat memilih field memakai `only`/`except` di object teratas.
+- `ExtendedSerializationOptions` menambahkan filter nested `include` dan nilai field `methods` yang dihitung oleh model.
+- `AttributeParameters::unpermitted(...).permit([...])` menyaring key sebelum `assign_parameters` melakukan mass assignment.
 
-`AttributeSet` mendukung JSON, string, integer, float, boolean, date, time, datetime, decimal, binary, serta tipe kustom. Date/time menggunakan `chrono`; decimal memakai `DecimalValue` yang menyimpan teks angka secara eksak; binary direpresentasikan sebagai array byte pada API JSON. Factory default berjalan saat registrasi, bukan secara lazy pada setiap pembacaan. Rust tidak menghasilkan method field dinamis; gunakan nama key. Validasi schema masih dasar dan belum menyediakan constraint required/nullability atau validasi domain. Normalizer sebaiknya idempotent karena dapat diterapkan pada setiap assignment dan saat lifecycle validasi.
+Untuk nested errors, `Errors::import("address", &child_errors)` menyalin error anak dengan prefix dotted seperti `address.street`; `kind` dan message tetap dipertahankan. API ini bersifat eksplisit agar model menentukan relasi mana yang ingin diimpor.
+
+Serialisasi bertingkat hanya memfilter object yang sudah dihasilkan Serde. Rust tidak menyediakan reflection untuk memanggil method dari string, sehingga caller mengirim pasangan nama dan nilai method pada `ExtendedSerializationOptions::methods`. `include` juga mengatur key nested yang sudah ada di hasil Serde; ia tidak memuat relasi secara otomatis.
+
+Contoh gabungan tersedia lewat `cargo run --example nested_serialization`.
+
+`AttributeSet` mendukung JSON, string, integer, float, boolean, date, time, datetime, decimal, binary, serta tipe kustom. Date/time menggunakan `chrono`; decimal memakai `DecimalValue` yang menyimpan teks angka secara eksak; binary direpresentasikan sebagai array byte pada API JSON. Factory default berjalan saat registrasi, bukan secara lazy pada setiap pembacaan. Rust tidak menghasilkan method field dinamis; gunakan nama key. Constraint required/non-null tersedia melalui `register_required`; aturan domain khusus tetap dibuat pada model. Normalizer sebaiknya idempotent karena dapat diterapkan pada setiap assignment dan saat lifecycle validasi.

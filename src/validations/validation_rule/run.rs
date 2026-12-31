@@ -45,13 +45,22 @@ impl<T> ValidationRule<T> {
         if errors.len() == start {
             return None;
         }
-        if let Some(template) = &self.options.message {
+        let error_kind = &errors.inner()[start].kind;
+        let translated_template = self
+            .catalog
+            .as_ref()
+            .and_then(|(locale, catalog)| catalog.message(locale, error_kind));
+        if let Some(template) = self.options.message.as_deref().or(translated_template) {
+            let translated_attribute = self
+                .catalog
+                .as_ref()
+                .and_then(|(locale, catalog)| catalog.attribute_name(locale, &self.attribute))
+                .map(str::to_owned)
+                .unwrap_or_else(|| humanize_attribute(&self.attribute));
             let mut message = template
                 .replace("%{attribute}", &self.attribute)
-                .replace(
-                    "%{translated_attribute_name}",
-                    &humanize_attribute(&self.attribute),
-                )
+                .replace("%{translated_attribute_name}", &translated_attribute)
+                .replace("%{attribute_name}", &translated_attribute)
                 .replace(
                     "%{value}",
                     &self

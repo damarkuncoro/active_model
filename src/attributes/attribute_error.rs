@@ -8,6 +8,12 @@ pub enum AttributeError {
     UnregisteredAttribute {
         attribute: String,
     },
+    RequiredAttributeMissing {
+        attribute: String,
+    },
+    NullNotAllowed {
+        attribute: String,
+    },
     UnknownAttribute {
         attribute: String,
     },
@@ -34,6 +40,12 @@ impl fmt::Display for AttributeError {
                     formatter,
                     "attribute `{attribute}` is not in the registered schema"
                 )
+            }
+            Self::RequiredAttributeMissing { attribute } => {
+                write!(formatter, "required attribute `{attribute}` is missing")
+            }
+            Self::NullNotAllowed { attribute } => {
+                write!(formatter, "attribute `{attribute}` cannot be null")
             }
             Self::UnknownAttribute { attribute } => {
                 write!(formatter, "attribute `{attribute}` is not registered")

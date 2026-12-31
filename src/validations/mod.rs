@@ -6,6 +6,8 @@ pub mod comparison;
 pub mod confirmation;
 /// Regular-expression format checks.
 pub mod format;
+/// Locale-aware validation message catalogs.
+pub mod i18n;
 /// Inclusion and exclusion checks.
 pub mod inclusion;
 /// Length checks for strings and collections.
@@ -42,6 +44,7 @@ pub use format::{
     validate_format, validate_format_with_model, validate_format_with_options,
     validate_format_without, FormatOptions,
 };
+pub use i18n::ValidationCatalog;
 pub use inclusion::{
     validate_exclusion, validate_exclusion_any, validate_exclusion_any_with_model,
     validate_exclusion_range, validate_exclusion_range_with_model, validate_exclusion_with_model,

@@ -1,15 +1,19 @@
 pub use crate::attributes::{
     AttributeAccess, AttributeDefinition, AttributeError, AttributeKind, AttributeOrigin,
     AttributeSet, AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue,
+    SliceAttributes, ValuesAt,
 };
 pub use crate::callbacks::Callbacks;
 pub use crate::conversion::Conversion;
 pub use crate::dirty::{AttributeTracker, Dirty};
-pub use crate::error::Error;
+pub use crate::error::{Error, ErrorDetail};
 pub use crate::errors::Errors;
-pub use crate::model::ActiveModel;
+pub use crate::model::{ActiveModel, ActiveModelApi};
 pub use crate::naming::{ActiveModelName, ModelName};
-pub use crate::serialization::{ActiveModelSerializer, SerializationOptions};
+pub use crate::secure_password::SecurePassword;
+pub use crate::serialization::{
+    ActiveModelSerializer, ExtendedSerializationOptions, SerializationOptions,
+};
 pub use crate::validations::{
     cast_numeric_string, validate_absence, validate_acceptance, validate_acceptance_values,
     validate_checkbox_acceptance, validate_comparison, validate_comparison_with_model,
@@ -26,7 +30,7 @@ pub use crate::validations::{
     validation_each, AcceptanceValue, ComparisonOptions, ConfirmationAccess, ConfirmationAttribute,
     DynamicComparisonOptions, DynamicLengthOptions, DynamicNumericalityOptions, FormatOptions,
     HasLength, IsPresent, LengthOptions, NumericalValue, NumericalityOptions,
-    StrictValidationError, ToAcceptanceValue, Validate, ValidateWithCallbacks, ValidationOptions,
-    ValidationRule, ValidationSet, ValidationValueState, VirtualAcceptanceAccess,
-    VirtualAcceptanceAttribute,
+    StrictValidationError, ToAcceptanceValue, Validate, ValidateWithCallbacks, ValidationCatalog,
+    ValidationOptions, ValidationRule, ValidationSet, ValidationValueState,
+    VirtualAcceptanceAccess, VirtualAcceptanceAttribute,
 };

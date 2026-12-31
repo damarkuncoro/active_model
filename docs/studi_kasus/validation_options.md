@@ -17,6 +17,8 @@ cargo run --example validation_options
 - `ValidationRule::allow_nil` dan `allow_blank` melewati rule jika accessor yang dipasang dengan `with_value_state` mengembalikan state yang sesuai. Rule biasa tanpa accessor tidak dapat menebak nilai field dari model.
 - Untuk model yang mengimplementasikan `AttributeAccess`, `ValidationRule::with_registered_attribute` membaca nilai dan status nil/blank dari key `AttributeSet` secara otomatis.
 - `ValidationRule::message` mendukung `%{attribute}`, `%{translated_attribute_name}`, `%{value}`, `%{count}`, dan token tambahan yang diberikan lewat `.interpolate(name, value)`; `%{value}` menggunakan formatter dari accessor state.
+- `ValidationRule::with_catalog(locale, catalog)` menerapkan fallback pesan berdasarkan locale dan `kind` error. `ValidationCatalog::with_builtin_messages()` menyediakan template bahasa Inggris dan Indonesia; attribute name dapat diterjemahkan dengan `insert_attribute_name`. Pesan eksplisit dari `.message(...)` tetap diprioritaskan.
+- `Errors::full_messages_in` dan `full_messages_for_in` menggunakan nama atribut dari `ValidationCatalog`, lalu kembali ke humanize bawaan jika terjemahan tidak tersedia.
 - `ValidationRule::strict(true)` menandai kegagalan sebagai strict. `ValidationSet::validate_strict` mengembalikan `StrictValidationError` pada kegagalan strict pertama. `validate` biasa tetap menambahkan error dan melanjutkan.
 - `DynamicComparisonOptions` menghitung setiap target dari model pada saat validasi melalui closure.
 - `cast_numeric_string` dan `validate_numeric_string` mengurai input string sebagai angka sebelum numericality rules; string kosong atau tidak valid menghasilkan `not_a_number`.
@@ -39,6 +41,8 @@ cargo run --example validation_options
 
 Rust tidak memiliki refleksi field seperti Rails. Karena itu accessor nilai untuk opsi umum dan trait acceptance virtual dideklarasikan eksplisit oleh model. DSL ini berupa macro deklaratif, bukan derive proc macro.
 
+Catalog ini menyediakan lookup locale lokal dan interpolasi template, bukan backend global Rails I18n. Aplikasi dapat membangun katalog sendiri atau mengadaptasikan sumber terjemahan aplikasinya ke `ValidationCatalog`.
+
 Validator presence memakai `IsPresent`: `false`, string whitespace, JSON null/false, dan koleksi kosong dianggap blank; nilai numerik, termasuk nol, dianggap present.
 
 Modul `numericality_options` menjadi facade ekspor; setter dynamic dan setiap validator berada dalam file terpisah. Implementasi `NumericalValue` dikelompokkan per tipe angka karena Rust mengharuskan seluruh method dari satu trait berada dalam satu blok `impl`.
@@ -46,3 +50,5 @@ Modul `numericality_options` menjadi facade ekspor; setter dynamic dan setiap va
 Modul `length` mengikuti pola yang sama: validator dan setter dynamic memiliki file terpisah; implementasi `HasLength` tetap dikelompokkan per tipe karena method trait harus didefinisikan bersama.
 
 Modul `validation_rule` memisahkan builder, eksekusi rule, opsi, dan integrasi `AttributeSet`. `ValidationRule` tetap menjadi facade publik agar pemanggil tidak perlu mengubah import.
+
+Modul `inclusion` juga menjadi facade; fungsi daftar, range, dan varian dinamis berada dalam file terpisah dan saling memakai validator dasar.
