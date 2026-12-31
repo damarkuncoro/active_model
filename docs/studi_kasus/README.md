@@ -2,7 +2,7 @@
 
 Contoh berikut menunjukkan cara menyusun API `active_model_rs` dalam alur aplikasi kecil. Tiap halaman mencantumkan konteks 5W1H, API terkait, dan contoh yang dapat dipindahkan ke aplikasi.
 
-Contoh runnable Cargo ada di [`examples/attributes.rs`](../../examples/attributes.rs) untuk typed assignment, normalisasi, dan dirty tracking; serta [`examples/attribute_schema.rs`](../../examples/attribute_schema.rs) untuk akses atribut pada model, default factory, asal nilai, schema turunan, dan normalisasi saat validasi.
+Contoh runnable Cargo tersedia per fitur di `examples/`: termasuk `attribute_accessors`, `mass_assignment_protection`, `secure_password_edge_cases`, `errors_dirty_edge_cases`, `active_model_api_edge_cases`, serialisasi nested rekursif, serta `xml_serialization`. Contoh schema atribut juga tersedia di [`attribute_schema.rs`](../../examples/attribute_schema.rs), sedangkan typed assignment dasar ada di [`attributes.rs`](../../examples/attributes.rs).
 
 - [Validasi model](./validasi_model.md)
 - [Validasi berdasarkan context dan kondisi](./validation_contexts.md)

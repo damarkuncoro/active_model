@@ -1,6 +1,6 @@
 use active_model_rs::{
     ActiveModelSerializer, AttributeParameters, Errors, ExtendedSerializationOptions,
-    SerializationOptions,
+    NestedSerializationOptions, SerializationOptions,
 };
 use serde::Serialize;
 use serde_json::{json, Map, Value};
@@ -15,6 +15,11 @@ struct Address {
 struct Account {
     name: String,
     address: Address,
+}
+
+#[derive(Serialize)]
+struct Directory {
+    accounts: Vec<Account>,
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -40,6 +45,42 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         methods: &methods,
     })?;
     println!("{serialized}");
+
+    let directory = Directory {
+        accounts: vec![Account {
+            name: "Ayu".into(),
+            address: Address {
+                city: "Bandung".into(),
+                country: "Indonesia".into(),
+            },
+        }],
+    };
+    let city_only = ["city"];
+    let account_only = ["name"];
+    let address_options = NestedSerializationOptions {
+        fields: SerializationOptions {
+            only: Some(&city_only),
+            except: &[],
+        },
+        include: &[],
+        methods: &[],
+    };
+    let account_include = [("address", address_options)];
+    let account_options = NestedSerializationOptions {
+        fields: SerializationOptions {
+            only: Some(&account_only),
+            except: &[],
+        },
+        include: &account_include,
+        methods: &[],
+    };
+    let directory_include = [("accounts", account_options)];
+    let recursive_json = directory.as_json_with_nested_options(NestedSerializationOptions {
+        fields: SerializationOptions::default(),
+        include: &directory_include,
+        methods: &[],
+    })?;
+    println!("Recursive nested JSON: {recursive_json}");
 
     let mut submitted = Map::<String, Value>::new();
     submitted.insert("name".into(), json!("Updated"));

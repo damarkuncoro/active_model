@@ -17,17 +17,17 @@ fn main() {
     let mut errors = Errors::new();
     errors.add("email", "invalid", "is invalid");
     errors.add("base", "blocked", "account is disabled");
+
+    assert_eq!(errors.on("email"), vec!["is invalid"]);
+    assert!(errors.added("email", "invalid"));
+    assert_eq!(errors.attribute_names(), vec!["base", "email"]);
+    assert_eq!(errors.full_messages(), vec!["Email is invalid", "account is disabled"]);
     errors.add_with_options(
         "name",
         "too_short",
         "is too short",
         HashMap::from([(String::from("count"), json!(3))]),
     );
-
-    assert_eq!(errors.on("email"), vec!["is invalid"]);
-    assert!(errors.added("email", "invalid"));
-    assert_eq!(errors.attribute_names(), vec!["base", "email"]);
-    assert_eq!(errors.full_messages(), vec!["Email is invalid", "account is disabled"]);
     assert!(errors.to_hash().contains_key("email"));
     assert_eq!(errors.details()["name"][0].options["count"], json!(3));
     errors.delete("email");
@@ -45,6 +45,7 @@ fn main() {
 - `delete` menghapus error untuk satu attribute dan mengembalikan error yang dihapus.
 - `to_hash` dan `inner` memberi akses ke semua error.
 - `clear`, `len`, dan `is_empty` membantu mengelola koleksi.
+- `cargo run --example errors_dirty_edge_cases` menunjukkan metadata error dan operasi Dirty per atribut.
 
 Pesan validasi dapat memakai locale melalui `ValidationCatalog` dan `full_messages_in`; nested errors dapat diimpor melalui `Errors::import`.
 

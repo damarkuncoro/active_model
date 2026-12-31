@@ -41,9 +41,45 @@ pub use errors::{Errors, NestedError};
 pub use model::{ActiveModel, ActiveModelApi};
 pub use naming::{ActiveModelName, ModelName};
 pub use secure_password::SecurePassword;
+pub use serde_json;
 pub use serialization::{
-    ActiveModelSerializer, ExtendedSerializationOptions, SerializationOptions,
+    ActiveModelSerializer, ActiveModelXmlSerializer, ExtendedSerializationOptions,
+    NestedSerializationOptions, NestedXmlSerializationOptions, SerializationOptions,
+    XmlSerializationOptions,
 };
+
+/// Generates typed getters and setters backed by a model's `AttributeSet`.
+///
+/// The model must implement [`AttributeAccess`], and each named attribute must
+/// be registered in its schema before a generated setter is called.
+#[macro_export]
+macro_rules! declare_attribute_accessors {
+    ($model:ty, { $($attribute:ident : $value_type:ty => $getter:ident, $setter:ident;)* }) => {
+        impl $model {
+            $(
+                pub fn $getter(&self) -> Option<$value_type> {
+                    $crate::AttributeAccess::read_attribute(self, stringify!($attribute))
+                        .cloned()
+                        .and_then(|value| $crate::serde_json::from_value(value).ok())
+                }
+
+                pub fn $setter(
+                    &mut self,
+                    value: $value_type,
+                ) -> Result<(), $crate::AttributeError>
+                where
+                    $crate::serde_json::Value: From<$value_type>,
+                {
+                    $crate::AttributeAccess::write_attribute(
+                        self,
+                        stringify!($attribute),
+                        $crate::serde_json::Value::from(value),
+                    )
+                }
+            )*
+        }
+    };
+}
 pub use validations::{
     cast_numeric_string, validate_absence, validate_acceptance, validate_acceptance_values,
     validate_checkbox_acceptance, validate_comparison, validate_comparison_with_model,

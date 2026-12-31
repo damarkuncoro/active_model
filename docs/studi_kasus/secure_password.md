@@ -10,6 +10,7 @@
 
 ```bash
 cargo run --example secure_password
+cargo run --example secure_password_edge_cases
 ```
 
 ```rust
@@ -28,5 +29,6 @@ assert!(password.authenticate("sandi-rahasia"));
 - `validate(attribute, digest_was, errors)` memeriksa digest wajib, challenge terhadap digest sebelumnya, konfirmasi, dan batas 72 byte BCrypt.
 - `with_cost` mengatur cost BCrypt. Default mengikuti `bcrypt::DEFAULT_COST`; ukur cost yang sesuai lingkungan sebelum produksi.
 - `salt` mengembalikan prefix salt BCrypt dari digest.
+- Contoh edge case memverifikasi konfirmasi/challenge yang salah, password lebih dari 72 byte, nilai kosong yang mempertahankan state, dan `None` yang membersihkan digest.
 
 `SecurePassword` berdiri sendiri dan tidak membuat method dinamis atau menyimpan database. Model bertanggung jawab memindahkan digest ke field persisted dan memberikan digest sebelum perubahan ke `validate` untuk challenge. Reset token Rails membutuhkan mekanisme token dan expiry dari ActiveRecord, sehingga belum disediakan di crate ini.

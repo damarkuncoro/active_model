@@ -81,7 +81,7 @@ fn main() {
 
 ## Deklarasi schema pada model
 
-`AttributeSet` menyediakan deklarasi attribute berbasis key. Implementasikan `AttributeAccess` pada model agar model mendapat `read_attribute`, `write_attribute`, dan `assign_attributes`. `register_with_default` menjalankan factory ketika schema dibuat, sementara `origin_for` membedakan `Default`, `UserAssigned`, dan `DirectSet`.
+`AttributeSet` menyediakan deklarasi attribute berbasis key. Implementasikan `AttributeAccess` pada model agar model mendapat `read_attribute`, `write_attribute`, dan `assign_attributes`. Factory default berjalan saat registrasi. `register_with_user_default` menandai factory tersebut sebagai `UserProvidedDefault`, terpisah dari default schema, assignment pengguna, dan direct set.
 
 Schema dapat diperiksa dengan `validate_schema`. Untuk schema turunan, panggil `inherit_schema` secara eksplisit; definisi dan normalizer disalin, tetapi nilai milik instance induk tidak. Normalisasi lifecycle juga opt-in pada model: override `Callbacks::normalize_attributes` untuk memanggil `normalize_registered_attributes`, lalu gunakan `validate_with_callbacks`.
 
@@ -94,8 +94,10 @@ Jalankan demonstrasi lengkap dengan `cargo run --example attribute_schema`.
 - `AttributeSet::register`, `register_with_default`, `register_type`, `register_custom`, `register_custom_with_default`, `assign`, dan `assign_attributes` mengelola definisi serta casting typed attribute.
 - `AttributeSet::register_required` menandai key wajib dan non-null; `validate_schema` sekarang melaporkan field wajib yang masih null beserta nilai yang melanggar caster.
 - `origin_for` / `was_user_provided` membaca asal nilai; `validate_schema` memeriksa key yang tidak terdaftar dan nilai yang tidak cocok dengan caster.
+- `has_user_provided_default` memeriksa apakah nilai awal berasal dari factory aplikasi; `was_user_provided` tetap hanya true untuk assignment pengguna.
 - `inherit_schema` menyalin definisi attribute dan normalizer dari schema induk. Pemanggilannya eksplisit karena Rust tidak punya pewarisan class dinamis.
 - `AttributeAccess` menyediakan akses model dan mass assignment berbasis nama key.
+- `declare_attribute_accessors!` menghasilkan getter/setter bertipe statis yang memakai casting `AttributeSet`; jalankan `cargo run --example attribute_accessors`.
 - `type_for_attribute` dan `type_name_for_attribute` membaca tipe yang terdaftar.
 - `AttributeSet::normalize_with` mendaftarkan normalizer yang diterapkan saat typed assignment. Hubungkan ke validasi dengan mengimplementasikan `Callbacks::normalize_attributes` dan memanggil `normalize_registered_attributes`.
 - `AttributeSet::normalize_attribute` menerapkan normalizer pada nilai tersimpan yang sudah ada.
@@ -107,11 +109,14 @@ Jalankan demonstrasi lengkap dengan `cargo run --example attribute_schema`.
 - `to_json_string` menghasilkan string JSON.
 - `as_json_with` dan `to_json_string_with` dapat memilih field memakai `only`/`except` di object teratas.
 - `ExtendedSerializationOptions` menambahkan filter nested `include` dan nilai field `methods` yang dihitung oleh model.
+- `NestedSerializationOptions` mendukung filter rekursif untuk object dan array nested.
+- `ActiveModelXmlSerializer` menghasilkan XML dari tipe Serde dengan root, `only`, dan `except`; `NestedXmlSerializationOptions` menambahkan nested include serta method values rekursif pada object/array.
 - `AttributeParameters::unpermitted(...).permit([...])` menyaring key sebelum `assign_parameters` melakukan mass assignment.
+- `cargo run --example mass_assignment_protection` menunjukkan parameter tanpa izin ditolak dan key yang diizinkan berhasil di-assign.
 
 Untuk nested errors, `Errors::import("address", &child_errors)` menyalin error anak dengan prefix dotted seperti `address.street`; `kind` dan message tetap dipertahankan. API ini bersifat eksplisit agar model menentukan relasi mana yang ingin diimpor.
 
-Serialisasi bertingkat hanya memfilter object yang sudah dihasilkan Serde. Rust tidak menyediakan reflection untuk memanggil method dari string, sehingga caller mengirim pasangan nama dan nilai method pada `ExtendedSerializationOptions::methods`. `include` juga mengatur key nested yang sudah ada di hasil Serde; ia tidak memuat relasi secara otomatis.
+Serialisasi bertingkat hanya memfilter object yang sudah dihasilkan Serde. Rust tidak menyediakan reflection untuk memanggil method dari string, sehingga caller mengirim pasangan nama dan nilai method pada opsi `methods`. `include` mengatur key nested yang sudah ada di hasil Serde; ia tidak memuat relasi secara otomatis. `NestedSerializationOptions` mendukung include rekursif dan array nested.
 
 Contoh gabungan tersedia lewat `cargo run --example nested_serialization`.
 

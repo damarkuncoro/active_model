@@ -12,7 +12,9 @@ pub use crate::model::{ActiveModel, ActiveModelApi};
 pub use crate::naming::{ActiveModelName, ModelName};
 pub use crate::secure_password::SecurePassword;
 pub use crate::serialization::{
-    ActiveModelSerializer, ExtendedSerializationOptions, SerializationOptions,
+    ActiveModelSerializer, ActiveModelXmlSerializer, ExtendedSerializationOptions,
+    NestedSerializationOptions, NestedXmlSerializationOptions, SerializationOptions,
+    XmlSerializationOptions,
 };
 pub use crate::validations::{
     cast_numeric_string, validate_absence, validate_acceptance, validate_acceptance_values,

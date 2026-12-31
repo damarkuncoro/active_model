@@ -13,6 +13,11 @@ impl User {
         let mut attributes = AttributeSet::new();
         attributes.register("name", AttributeKind::String, Some(json!("")))?;
         attributes.register_with_default("locale", AttributeKind::String, || json!("en"))?;
+        attributes.register_with_user_default("request_id", AttributeKind::String, || {
+            json!("req-demo")
+        })?;
+        assert!(attributes.has_user_provided_default("request_id"));
+        assert!(!attributes.was_user_provided("request_id"));
         attributes.normalize_with("name", false, |value| {
             Value::String(value.as_str().unwrap_or_default().trim().to_owned())
         })?;

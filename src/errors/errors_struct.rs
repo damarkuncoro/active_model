@@ -6,8 +6,8 @@ pub struct Errors {
 }
 
 mod add;
-mod add_with_options;
 mod add_raw;
+mod add_with_options;
 mod added;
 mod attribute_names;
 mod clear;

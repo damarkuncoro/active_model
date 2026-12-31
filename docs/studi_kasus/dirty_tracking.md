@@ -34,5 +34,6 @@ fn main() {
 - `AttributeSet::changes_applied` menyimpan snapshot pada `previous_changes`; `clear_changes_information` membersihkan snapshot tersebut.
 - `restore_attribute` dan `clear_attribute_change` bekerja pada satu attribute tanpa memengaruhi key lain.
 - `Dirty` adalah kontrak tingkat model; implementasi model menentukan cara menggabungkan tracker beberapa field.
+- Jalankan `cargo run --example errors_dirty_edge_cases` untuk melihat `attribute_was`, `attribute_change`, `changed_values`, restore, clear, dan `previous_changes`.
 
 `AttributeTracker` melacak satu nilai. Ia tidak otomatis menemukan perubahan field di struct.

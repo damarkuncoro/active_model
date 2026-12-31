@@ -1,0 +1,39 @@
+use active_model_rs::{AttributeKind, AttributeSet, Dirty, Errors};
+use serde_json::json;
+use std::collections::HashMap;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut errors = Errors::new();
+    errors.add_with_options(
+        "title",
+        "too_short",
+        "is too short",
+        HashMap::from([(String::from("count"), json!(3))]),
+    );
+    assert_eq!(errors.details()["title"][0].error, "too_short");
+    assert_eq!(errors.details()["title"][0].options["count"], json!(3));
+
+    let mut attributes = AttributeSet::new();
+    attributes.register("title", AttributeKind::String, Some(json!("Draft")))?;
+    attributes.assign("title", json!("Published"))?;
+    assert_eq!(attributes.attribute_was("title"), Some(&json!("Draft")));
+    assert_eq!(
+        attributes.attribute_change("title"),
+        Some((json!("Draft"), json!("Published")))
+    );
+    assert_eq!(attributes.changed_values()["title"], json!("Draft"));
+    attributes.restore_attribute("title");
+    assert_eq!(attributes.get("title"), Some(&json!("Draft")));
+
+    attributes.assign("title", json!("Final"))?;
+    attributes.clear_attribute_change("title");
+    assert!(attributes.changes().is_empty());
+    attributes.assign("title", json!("Saved"))?;
+    attributes.changes_applied();
+    assert_eq!(
+        attributes.previous_changes()["title"],
+        (json!("Final"), json!("Saved"))
+    );
+    println!("Error details and per-attribute dirty operations succeeded");
+    Ok(())
+}
