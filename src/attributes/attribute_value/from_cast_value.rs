@@ -1,22 +1,8 @@
-use crate::attributes::{AttributeKind, DecimalValue};
-use chrono::{DateTime, NaiveDate, NaiveTime, SecondsFormat, Utc};
+use super::parse_time::parse_time;
+use super::AttributeValue;
+use crate::attributes::AttributeKind;
+use chrono::{DateTime, NaiveDate, Utc};
 use serde_json::Value;
-
-/// Typed Rust value stored for a registered attribute.
-#[derive(Debug, Clone, PartialEq)]
-pub enum AttributeValue {
-    Null,
-    Json(Value),
-    String(String),
-    Integer(i64),
-    Float(f64),
-    Boolean(bool),
-    Date(NaiveDate),
-    Time(NaiveTime),
-    DateTime(DateTime<Utc>),
-    Decimal(DecimalValue),
-    Binary(Vec<u8>),
-}
 
 impl AttributeValue {
     pub(crate) fn from_cast_value(kind: AttributeKind, value: &Value) -> Option<Self> {
@@ -59,30 +45,4 @@ impl AttributeValue {
                 .map(Self::Binary),
         }
     }
-
-    pub(crate) fn to_json_value(&self) -> Value {
-        match self {
-            Self::Null => Value::Null,
-            Self::Json(value) => value.clone(),
-            Self::String(value) => Value::String(value.clone()),
-            Self::Integer(value) => Value::from(*value),
-            Self::Float(value) => serde_json::Number::from_f64(*value)
-                .map(Value::Number)
-                .unwrap_or(Value::Null),
-            Self::Boolean(value) => Value::Bool(*value),
-            Self::Date(value) => Value::String(value.to_string()),
-            Self::Time(value) => Value::String(value.format("%H:%M:%S%.f").to_string()),
-            Self::DateTime(value) => {
-                Value::String(value.to_rfc3339_opts(SecondsFormat::AutoSi, true))
-            }
-            Self::Decimal(value) => Value::String(value.to_string()),
-            Self::Binary(value) => Value::Array(value.iter().copied().map(Value::from).collect()),
-        }
-    }
-}
-
-fn parse_time(value: &str) -> Option<NaiveTime> {
-    ["%H:%M:%S%.f", "%H:%M:%S", "%H:%M"]
-        .iter()
-        .find_map(|format| NaiveTime::parse_from_str(value, format).ok())
 }
