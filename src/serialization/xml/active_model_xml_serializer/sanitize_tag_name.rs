@@ -1,8 +1,10 @@
-pub(super) fn sanitize_tag_name(name: &str) -> String {
+pub(super) fn sanitize_tag_name(name: &str, dasherize: bool) -> String {
     let mut tag = name
         .chars()
         .map(|character| {
-            if character.is_ascii_alphanumeric() || matches!(character, '_' | '-' | '.') {
+            if dasherize && character == '_' {
+                '-'
+            } else if character.is_ascii_alphanumeric() || matches!(character, '_' | '-' | '.') {
                 character
             } else {
                 '_'

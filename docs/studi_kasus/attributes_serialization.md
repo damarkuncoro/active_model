@@ -115,7 +115,7 @@ Jalankan demonstrasi lengkap dengan `cargo run --example attribute_schema`.
 - `as_json_with` dan `to_json_string_with` dapat memilih field memakai `only`/`except` di object teratas.
 - `ExtendedSerializationOptions` menambahkan filter nested `include` dan nilai field `methods` yang dihitung oleh model.
 - `NestedSerializationOptions` mendukung filter rekursif untuk object dan array nested.
-- `ActiveModelXmlSerializer` menghasilkan XML dari tipe Serde dengan root, `only`, dan `except`; `skip_types` menghilangkan type marker. `NestedXmlSerializationOptions` menambahkan nested include serta method values rekursif pada object/array.
+- `ActiveModelXmlSerializer` menghasilkan XML dari tipe Serde dengan root, `only`, dan `except`; `skip_types` menghilangkan type marker dan `dasherize` mengganti underscore tag menjadi hyphen. `NestedXmlSerializationOptions` menambahkan nested include serta method values rekursif pada object/array.
 - `AttributeParameters::unpermitted(...).permit([...])` menyaring key sebelum `assign_parameters` melakukan mass assignment.
 - `cargo run --example mass_assignment_protection` menunjukkan parameter tanpa izin ditolak dan key yang diizinkan berhasil di-assign.
 

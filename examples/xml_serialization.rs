@@ -10,6 +10,7 @@ struct XmlProfile {
     active: bool,
     tags: Vec<String>,
     note: Option<String>,
+    user_name: String,
 }
 
 #[derive(Serialize)]
@@ -35,6 +36,7 @@ fn main() -> Result<(), serde_json::Error> {
         active: true,
         tags: vec!["rust".into(), "rails".into()],
         note: None,
+        user_name: "Ayu".into(),
     };
     let only = ["name", "tags", "note"];
     let xml = profile.to_xml_with(XmlSerializationOptions {
@@ -42,6 +44,7 @@ fn main() -> Result<(), serde_json::Error> {
         only: Some(&only),
         except: &[],
         skip_types: false,
+        dasherize: false,
     })?;
     assert!(xml.contains("Ayu &amp; Friends"));
     assert!(xml.contains("<tags type=\"array\">"));
@@ -52,8 +55,18 @@ fn main() -> Result<(), serde_json::Error> {
         only: Some(&only),
         except: &[],
         skip_types: true,
+        dasherize: false,
     })?;
     assert!(!without_types.contains("type=\""));
+    let dasherized = profile.to_xml_with(XmlSerializationOptions {
+        root: Some("user_profile"),
+        only: Some(&["user_name"]),
+        except: &[],
+        skip_types: true,
+        dasherize: true,
+    })?;
+    assert!(dasherized.starts_with("<user-profile>"));
+    assert!(dasherized.contains("<user-name>Ayu</user-name>"));
 
     let team = Team {
         members: vec![Member {

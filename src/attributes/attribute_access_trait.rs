@@ -11,6 +11,10 @@ pub trait AttributeAccess {
         self.attribute_set().attributes()
     }
 
+    fn attribute_names(&self) -> Vec<String> {
+        self.attribute_set().attribute_names()
+    }
+
     fn read_attribute(&self, name: &str) -> Option<&Value> {
         self.attribute_set().get(name)
     }
