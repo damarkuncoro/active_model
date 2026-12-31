@@ -26,6 +26,7 @@ mod attribute_change;
 mod attribute_changed_from_to;
 mod attribute_names;
 mod attribute_previous_change;
+mod attribute_previously_changed;
 mod attribute_previously_was;
 mod attribute_was;
 mod attributes;

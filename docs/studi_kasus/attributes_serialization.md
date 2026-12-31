@@ -109,6 +109,7 @@ Jalankan demonstrasi lengkap dengan `cargo run --example attribute_schema`.
 - `AttributeSet` mengimplementasikan `Dirty` untuk melihat perubahan per key, menerapkan baseline, atau restore.
 - `changes`, `changed_values`, `attribute_was`, dan `attribute_change` membaca nilai awal dan perubahan saat ini; `previous_changes` menyimpan perubahan dari `changes_applied` terakhir.
 - `attribute_changed_from_to`, `attribute_previous_change`, dan `attribute_previously_was` memeriksa transisi saat ini dan commit sebelumnya.
+- `attribute_previously_changed(name, from, to)` memeriksa perubahan commit terakhir dengan syarat `from` dan/atau `to` opsional, seperti opsi pada Rails `attribute_previously_changed?`.
 - `restore_attribute` memulihkan satu key, `clear_attribute_change` menetapkan baseline satu key, dan `clear_changes_information` menghapus current serta previous change history.
 - `as_json` menghasilkan `serde_json::Value` untuk semua tipe yang mengimplementasikan Serde `Serialize`.
 - `to_json_string` menghasilkan string JSON.
