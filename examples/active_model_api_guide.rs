@@ -52,6 +52,7 @@ impl Validate for EmailContact {
     fn validate(&self, errors: &mut active_model_rs::Errors) {
         let mut catalog = ValidationCatalog::with_builtin_messages();
         catalog.insert_model_message("en", "email_contact", "blank", "must be provided");
+        catalog.insert_attribute_message("en", "email_contact", "email", "blank", "is required");
         let mut rules = ValidationSet::new();
         for attribute in ["name", "email", "message"] {
             rules.add(
@@ -103,6 +104,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let mut catalog = ValidationCatalog::with_builtin_messages();
     catalog.insert_model_message("en", "email_contact", "blank", "must be provided");
+    catalog.insert_attribute_message("en", "email_contact", "email", "blank", "is required");
     catalog.insert_model_attribute_name("en", "email_contact", "email", "Email address");
     println!(
         "Human name: {}",
@@ -116,7 +118,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .expect_err("empty contact must not be delivered");
     assert_eq!(errors.len(), 3);
     let localized = errors.full_messages_in_model("en", "email_contact", &catalog);
-    assert_eq!(localized[1], "Email address must be provided");
+    assert_eq!(localized[1], "Email address is required");
+    assert_eq!(localized[0], "Name must be provided");
     println!("Empty contact errors: {localized:?}");
     Ok(())
 }
