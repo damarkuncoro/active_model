@@ -1,4 +1,4 @@
-use active_model_rs::AttributeSet;
+use active_model_rs::{AttributeAccess, AttributeSet};
 
 struct Contact {
     attributes: AttributeSet,
