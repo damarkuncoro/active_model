@@ -1,20 +1,7 @@
+use super::NestedError;
 use crate::error::Error;
 
-/// An error imported from a nested model, with its attribute path qualified.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct NestedError {
-    prefix: String,
-    error: Error,
-}
-
 impl NestedError {
-    pub fn new(prefix: impl Into<String>, error: Error) -> Self {
-        Self {
-            prefix: prefix.into(),
-            error,
-        }
-    }
-
     pub fn into_error(self) -> Error {
         let attribute = if self.error.attribute == "base" {
             self.prefix
