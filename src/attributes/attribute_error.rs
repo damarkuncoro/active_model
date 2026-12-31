@@ -1,0 +1,64 @@
+use crate::attributes::AttributeKind;
+use serde_json::Value;
+use std::fmt;
+
+/// Failure returned when a registered attribute cannot be assigned a value.
+#[derive(Debug, Clone, PartialEq)]
+pub enum AttributeError {
+    UnregisteredAttribute {
+        attribute: String,
+    },
+    UnknownAttribute {
+        attribute: String,
+    },
+    UnknownType {
+        type_name: String,
+    },
+    CustomCast {
+        attribute: String,
+        type_name: String,
+        message: String,
+    },
+    InvalidValue {
+        attribute: String,
+        expected: AttributeKind,
+        value: Value,
+    },
+}
+
+impl fmt::Display for AttributeError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::UnregisteredAttribute { attribute } => {
+                write!(
+                    formatter,
+                    "attribute `{attribute}` is not in the registered schema"
+                )
+            }
+            Self::UnknownAttribute { attribute } => {
+                write!(formatter, "attribute `{attribute}` is not registered")
+            }
+            Self::UnknownType { type_name } => {
+                write!(formatter, "attribute type `{type_name}` is not registered")
+            }
+            Self::CustomCast {
+                attribute,
+                type_name,
+                message,
+            } => write!(
+                formatter,
+                "cannot cast attribute `{attribute}` as `{type_name}`: {message}"
+            ),
+            Self::InvalidValue {
+                attribute,
+                expected,
+                value,
+            } => write!(
+                formatter,
+                "cannot cast {value} to {expected} for attribute `{attribute}`"
+            ),
+        }
+    }
+}
+
+impl std::error::Error for AttributeError {}

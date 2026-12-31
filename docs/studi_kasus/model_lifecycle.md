@@ -1,0 +1,60 @@
+# Studi kasus: identitas dan lifecycle model
+
+## Ringkasan 5W1H
+
+| Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|
+| Memberi model nama, key, status record, dan alur validasi sebelum persistence aplikasi. | Mengumpulkan kontrak model tanpa menyediakan ORM. | Implementor model dan layer aplikasi. | Saat membentuk parameter, memeriksa status record, atau menyiapkan perubahan. | `naming`, `conversion`, `dirty`, dan `model`. | Implementasikan trait dasar, lalu implementasikan `ActiveModel`. |
+
+## Contoh trait composition
+
+```rust
+use active_model_rs::prelude::*;
+
+struct User {
+    id: Option<u64>,
+}
+
+impl ActiveModelName for User {
+    fn model_name() -> ModelName {
+        ModelName::new("User")
+    }
+}
+
+impl Validate for User {
+    fn validate(&self, _errors: &mut Errors) {}
+}
+
+impl Dirty for User {
+    fn is_changed(&self) -> bool { false }
+    fn changed_attributes(&self) -> Vec<String> { Vec::new() }
+    fn was_changed(&self, _attribute: &str) -> bool { false }
+    fn changes_applied(&mut self) {}
+    fn clear_changes_information(&mut self) {}
+    fn restore_attributes(&mut self) {}
+}
+
+impl Conversion for User {
+    fn to_key(&self) -> Option<Vec<String>> {
+        self.id.map(|id| vec![id.to_string()])
+    }
+}
+
+impl ActiveModel for User {}
+
+fn main() {
+    let user = User { id: Some(7) };
+    assert!(user.persisted());
+    assert_eq!(user.to_param(), Some(String::from("7")));
+    assert_eq!(User::model_name().singular, "user");
+}
+```
+
+## API utama
+
+- `ActiveModelName::model_name` menyediakan nama model.
+- `Conversion::to_key` menentukan identitas; default `to_param` menggabungkan key.
+- `persisted` dan `is_new_record` menyimpulkan status dari ada/tidaknya key.
+- `validate_and_save` memvalidasi dan memanggil `changes_applied` jika valid.
+
+`validate_and_save` tidak menyimpan data ke database. Implementasi trait `Dirty` di contoh ini juga sengaja statis; aplikasi nyata perlu menghubungkannya dengan field yang dilacak.

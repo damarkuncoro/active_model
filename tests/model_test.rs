@@ -1,5 +1,5 @@
-use active_model::prelude::*;
-use active_model::serialization::ActiveModelSerializer;
+use active_model_rs::prelude::*;
+use active_model_rs::serialization::ActiveModelSerializer;
 use serde::{Deserialize, Serialize};
 
 #[test]
@@ -18,7 +18,10 @@ fn test_errors_collection() {
     );
 
     let hash = errors.to_hash();
-    assert_eq!(hash.get("first_name").unwrap(), &vec!["can't be blank".to_string()]);
+    assert_eq!(
+        hash.get("first_name").unwrap(),
+        &vec!["can't be blank".to_string()]
+    );
 }
 
 #[test]
@@ -26,12 +29,12 @@ fn test_validations_built_in() {
     let mut errors = Errors::new();
 
     let name = "";
-    active_model::validations::presence::validate_presence("name", &name, &mut errors, None);
+    active_model_rs::validations::presence::validate_presence("name", &name, &mut errors, None);
     assert_eq!(errors.len(), 1);
     assert_eq!(errors.on("name"), vec!["can't be blank"]);
 
     let age = 15;
-    active_model::validations::numericality::validate_numericality(
+    active_model_rs::validations::numericality::validate_numericality(
         "age",
         age,
         Some(18),
@@ -45,7 +48,13 @@ fn test_validations_built_in() {
     assert_eq!(errors.len(), 2);
 
     let email = "invalid_email";
-    active_model::validations::format::validate_format("email", email, r"^[^@\s]+@[^@\s]+$", &mut errors, None);
+    active_model_rs::validations::format::validate_format(
+        "email",
+        email,
+        r"^[^@\s]+@[^@\s]+$",
+        &mut errors,
+        None,
+    );
     assert_eq!(errors.len(), 3);
 }
 
@@ -60,7 +69,10 @@ fn test_dirty_attribute_tracker() {
     assert!(tracker.is_changed());
     assert_eq!(tracker.get(), "Johnny");
     assert_eq!(tracker.original(), "John");
-    assert_eq!(tracker.change(), Some((&"John".to_string(), &"Johnny".to_string())));
+    assert_eq!(
+        tracker.change(),
+        Some((&"John".to_string(), &"Johnny".to_string()))
+    );
 
     tracker.changes_applied();
     assert!(!tracker.is_changed());
@@ -88,19 +100,83 @@ fn test_model_name() {
     assert_eq!(person.plural, "persons");
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ActiveModel)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct User {
     pub id: u64,
-    #[active_model(presence, length(min = 3))]
     pub username: String,
-    #[active_model(format = r"^[^@\s]+@[^@\s]+$")]
     pub email: String,
-    #[active_model(numericality(greater_than_or_equal_to = 18.0))]
     pub age: u32,
 }
 
+impl ActiveModelName for User {
+    fn model_name() -> ModelName {
+        ModelName::new("User")
+    }
+}
+
+impl Validate for User {
+    fn validate(&self, errors: &mut Errors) {
+        active_model_rs::validations::presence::validate_presence(
+            "username",
+            &self.username,
+            errors,
+            None,
+        );
+        active_model_rs::validations::length::validate_length(
+            "username",
+            &self.username,
+            Some(3),
+            None,
+            None,
+            errors,
+            None,
+        );
+        active_model_rs::validations::format::validate_format(
+            "email",
+            &self.email,
+            r"^[^@\s]+@[^@\s]+$",
+            errors,
+            None,
+        );
+        active_model_rs::validations::numericality::validate_numericality(
+            "age",
+            self.age,
+            None,
+            Some(18),
+            None,
+            None,
+            None,
+            errors,
+            None,
+        );
+    }
+}
+
+impl Dirty for User {
+    fn is_changed(&self) -> bool {
+        false
+    }
+    fn changed_attributes(&self) -> Vec<String> {
+        Vec::new()
+    }
+    fn was_changed(&self, _attribute: &str) -> bool {
+        false
+    }
+    fn changes_applied(&mut self) {}
+    fn clear_changes_information(&mut self) {}
+    fn restore_attributes(&mut self) {}
+}
+
+impl Conversion for User {
+    fn to_key(&self) -> Option<Vec<String>> {
+        Some(vec![self.id.to_string()])
+    }
+}
+
+impl ActiveModel for User {}
+
 #[test]
-fn test_derive_active_model() {
+fn test_manual_active_model_implementation() {
     let invalid_user = User {
         id: 1,
         username: "ab".to_string(),

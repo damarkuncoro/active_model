@@ -1,0 +1,27 @@
+use crate::attributes::{AttributeError, AttributeSet};
+use serde_json::Value;
+
+/// Name-based access contract for models that own an `AttributeSet`.
+pub trait AttributeAccess {
+    fn attribute_set(&self) -> &AttributeSet;
+    fn attribute_set_mut(&mut self) -> &mut AttributeSet;
+
+    fn read_attribute(&self, name: &str) -> Option<&Value> {
+        self.attribute_set().get(name)
+    }
+
+    fn write_attribute(&mut self, name: &str, value: Value) -> Result<(), AttributeError> {
+        self.attribute_set_mut().assign(name, value)
+    }
+
+    fn assign_attributes(
+        &mut self,
+        values: &serde_json::Map<String, Value>,
+    ) -> Result<(), AttributeError> {
+        self.attribute_set_mut().assign_attributes(values)
+    }
+
+    fn normalize_registered_attributes(&mut self) -> Result<(), Vec<AttributeError>> {
+        self.attribute_set_mut().normalize_all()
+    }
+}

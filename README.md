@@ -1,144 +1,130 @@
-# ActiveModel for Rust
+# active_model_rs
 
-A feature-complete, idiomatic Rust implementation of the **ActiveModel** pattern inspired by Rails `ActiveModel`.
+A single-crate Rust library inspired by the model-facing parts of Rails Active Model. It provides validation helpers, error collections, model naming, conversion traits, attribute tracking, callbacks, and Serde serialization support. Models implement the traits they need; there is no derive macro.
 
-`active_model` brings validations, error handling, change tracking (dirty attributes), model naming/conversions, serialization, and procedural derive macros to Rust structs.
+## Project overview: 5W1H
 
----
+### What is it?
 
-## Features
+`active_model_rs` is a set of reusable building blocks for Rust structs that need model behavior. It does not provide a database layer or generate model implementations.
 
-- 🎯 **Validations Engine**: Built-in validators (`presence`, `absence`, `length`, `numericality`, `format` with Regex, `inclusion`, `exclusion`, `confirmation`) and custom validation support.
-- 💬 **Rich Error Handling**: `Errors` collection with humanized messages (e.g. `"First name can't be blank"`), field error filtering, and hash conversion.
-- 🔄 **Dirty Change Tracking**: `AttributeTracker<T>` wrapper and `Dirty` trait for tracking modified attributes, comparing original vs current values, and rollback/commit capabilities.
-- 🏷️ **Model Naming & Conversions**: Automatic inflections for singular, plural, humanized names, `param_key`, `route_key`, `to_param()`, `to_key()`, and `to_partial_path()`.
-- ⚡ **Procedural Derive Macro**: `#[derive(ActiveModel)]` to automatically generate validations, naming, conversions, and dirty tracking boilerplate.
-- 📦 **Serde Integration**: Built-in serialization support via `ActiveModelSerializer`.
+### Why use it?
 
----
+It gives applications a shared API for validation results, human-readable errors, model naming, conversion to keys and parameters, and tracking attribute changes.
+
+### Who is it for?
+
+It is for Rust application developers who want Active Model-style behavior on their own structs, especially when keeping the model independent from a database framework.
+
+### When should I use it?
+
+Use it when a struct needs validation or model conventions without requiring an ORM. Use the specific modules directly when only a validator or error collection is needed.
+
+### Where does it fit?
+
+The crate sits beside application model structs. The application owns the struct and its trait implementations; `active_model_rs` supplies the traits and helper functions. Rails Active Model source used as a reference is in [`docs/referensi/activemodel`](docs/referensi/activemodel).
+
+### How do I use it?
+
+Add the crate, implement `Validate` for your model, and call validators from that implementation. Implement `ActiveModelName`, `Dirty`, and `Conversion` when the model needs those capabilities. Implement `ActiveModel` to combine those traits.
 
 ## Installation
 
-Add `active_model` to your `Cargo.toml`:
-
 ```toml
 [dependencies]
-active_model = "0.1.0"
+active_model_rs = "0.1.0"
 serde = { version = "1.0", features = ["derive"] }
 ```
 
----
-
-## Quick Start
+## Quick start: validation
 
 ```rust
-use active_model::prelude::*;
+use active_model_rs::prelude::*;
+use active_model_rs::validations;
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Serialize, Deserialize, ActiveModel)]
-pub struct User {
-    pub id: u64,
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct User {
+    username: String,
+    email: String,
+    age: u32,
+}
 
-    #[active_model(presence, length(min = 3))]
-    pub username: String,
-
-    #[active_model(format = r"^[^@\s]+@[^@\s]+$")]
-    pub email: String,
-
-    #[active_model(numericality(greater_than_or_equal_to = 18.0))]
-    pub age: u32,
+impl Validate for User {
+    fn validate(&self, errors: &mut Errors) {
+        validations::presence::validate_presence("username", &self.username, errors, None);
+        validations::length::validate_length(
+            "username", &self.username, Some(3), None, None, errors, None,
+        );
+        validations::format::validate_format(
+            "email", &self.email, r"^[^@\s]+@[^@\s]+$", errors, None,
+        );
+        validations::numericality::validate_numericality(
+            "age", self.age, None, Some(18), None, None, None, errors, None,
+        );
+    }
 }
 
 fn main() {
-    let invalid_user = User {
-        id: 1,
-        username: "al".to_string(),
-        email: "invalid-email".to_string(),
+    let user = User {
+        username: "al".into(),
+        email: "invalid-email".into(),
         age: 15,
     };
-
-    // Validation checks
-    assert!(!invalid_user.is_valid());
-
-    let errors = invalid_user.errors();
-    println!("Errors: {:?}", errors.full_messages());
-    // Outputs:
-    // [
-    //   "Username is too short (minimum is 3 characters)",
-    //   "Email is invalid",
-    //   "Age must be greater than or equal to 18"
-    // ]
-
-    // Model Naming & Route Conversions
-    assert_eq!(User::model_name().singular, "user");
-    assert_eq!(User::model_name().plural, "users");
-    assert_eq!(invalid_user.to_param(), Some("1".to_string()));
+    assert!(!user.is_valid());
+    assert_eq!(user.errors().len(), 3);
 }
 ```
 
----
+## Main modules
 
-## Detailed Modules
+- `validations`: presence, absence, acceptance, length, numericality, format, inclusion, exclusion, confirmation, and comparison helpers.
+- `errors`: collect errors, query by attribute, render full messages, or convert to a hash.
+- `dirty`: `AttributeTracker<T>` tracks one value; `AttributeSet` tracks changes per key. For model structs, implement the `Dirty` trait yourself.
+- `naming`: `ModelName` builds naming fields from a type name; implement `ActiveModelName` to associate it with a model.
+- `conversion`: implement `Conversion` to provide a model key; default methods derive `to_param` and partial paths.
+- `serialization`: `ActiveModelSerializer` adds JSON helpers to any Serde `Serialize` type.
+- `attributes`: `AttributeSet` with built-in JSON, string, integer, float, boolean, date, time, datetime, decimal, and binary types; custom registered types; typed assignment; defaults; normalizers; and per-key dirty tracking.
+- `callbacks`: callback hooks that models can implement and invoke explicitly.
 
-### 1. Validations (`active_model::validations`)
+`ActiveModel::validate_and_save` validates and marks dirty changes as applied when validation succeeds. It does not persist data; persistence belongs to the application or its database layer.
 
-You can validate fields manually or via `#[derive(ActiveModel)]`:
-
-- **Presence & Absence**:
-  - `#[active_model(presence)]` / `#[active_model(absence)]`
-- **Length**:
-  - `#[active_model(length(min = 3, max = 20))]`
-  - `#[active_model(length(exact = 10))]`
-- **Numericality**:
-  - `#[active_model(numericality(greater_than = 0.0, less_than_or_equal_to = 100.0))]`
-- **Format**:
-  - `#[active_model(format = r"^\d+$")]`
-
-### 2. Error Collection (`active_model::Errors`)
-
-```rust
-use active_model::Errors;
-
-let mut errors = Errors::new();
-errors.add("first_name", "blank", "can't be blank");
-
-assert_eq!(errors.on("first_name"), vec!["can't be blank"]);
-assert_eq!(errors.full_messages(), vec!["First name can't be blank"]);
-```
-
-### 3. Change Tracking (`active_model::dirty`)
-
-Track in-place changes to fields:
-
-```rust
-use active_model::dirty::AttributeTracker;
-
-let mut name = AttributeTracker::new("Alice".to_string());
-assert!(!name.is_changed());
-
-name.set("Bob".to_string());
-assert!(name.is_changed());
-assert_eq!(name.get(), "Bob");
-assert_eq!(name.original(), "Alice");
-assert_eq!(name.change(), Some((&"Alice".to_string(), &"Bob".to_string())));
-
-// Commit change
-name.changes_applied();
-assert!(!name.is_changed());
-```
-
----
-
-## Running Tests
-
-Run the test suite using `cargo test`:
+## Development
 
 ```bash
+cargo check --all-targets
 cargo test
 ```
 
----
+## Documentation
+
+- [Panduan penggunaan](docs/PANDUAN_PENGGUNAAN.md)
+- [Studi kasus per modul](docs/studi_kasus/README.md)
+- [Indeks dokumentasi](docs/README.md)
+- [Dokumentasi API dengan 5W1H](DOCUMENTATION.md)
+- [Source Rails Active Model yang menjadi referensi](docs/referensi/activemodel)
+
+## Examples
+
+Contoh runnable tersedia per modul:
+
+| Contoh | Fokus | Jalankan |
+|---|---|---|
+| `basic` | Validasi dan atribut bertipe | `cargo run --example basic` |
+| `validations` | Validator langsung, comparison, dan numericality rules | `cargo run --example validations` |
+| `validation_contexts` | Rule set, context, kondisi, dan callback validation | `cargo run --example validation_contexts` |
+| `validation_options` | Opsi rule umum, pesan interpolasi, strict mode, target dinamis, numeric string, dan acceptance virtual | `cargo run --example validation_options` |
+| `validation_parity` | Keluaran validator Rust yang dibandingkan dengan Ruby ActiveModel | `scripts/validation_parity.sh` |
+| `errors` | Koleksi dan full message error | `cargo run --example errors` |
+| `dirty` | AttributeTracker dan dirty tracking per key | `cargo run --example dirty` |
+| `attributes` | Casting, normalisasi, defaults, restore, dan commit | `cargo run --example attributes` |
+| `attribute_schema` | AttributeAccess, default factory, asal nilai, schema turunan, dan normalisasi pada validation lifecycle | `cargo run --example attribute_schema` |
+| `naming` | ModelName dan infleksi dasar | `cargo run --example naming` |
+| `conversion` | Key, param, dan partial path | `cargo run --example conversion` |
+| `model` | Trait composition dan lifecycle ActiveModel | `cargo run --example model` |
+| `serialization` | JSON Serde helper | `cargo run --example serialization` |
+| `callbacks` | Callback trait yang dipanggil secara eksplisit | `cargo run --example callbacks` |
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+MIT. See [LICENSE](LICENSE).

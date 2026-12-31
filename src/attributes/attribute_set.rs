@@ -1,0 +1,52 @@
+use crate::attributes::attribute_normalization::AttributeNormalization;
+use crate::attributes::{
+    AttributeDefinition, AttributeOrigin, AttributeTypeRegistry, AttributeValue,
+};
+use serde_json::Value;
+use std::collections::HashMap;
+
+/// Named JSON attributes with optional casting, normalization, and dirty tracking.
+#[derive(Clone, Default)]
+pub struct AttributeSet {
+    attributes: HashMap<String, Value>,
+    original_attributes: HashMap<String, Value>,
+    typed_attributes: HashMap<String, AttributeValue>,
+    original_typed_attributes: HashMap<String, AttributeValue>,
+    origins: HashMap<String, AttributeOrigin>,
+    original_origins: HashMap<String, AttributeOrigin>,
+    definitions: HashMap<String, AttributeDefinition>,
+    normalizers: HashMap<String, AttributeNormalization>,
+    type_registry: AttributeTypeRegistry,
+}
+
+mod assign;
+mod assign_attributes;
+mod attribute_names;
+mod cast_and_normalize;
+mod cast_value;
+mod debug;
+mod dirty;
+mod get;
+mod get_typed;
+mod inherit_schema;
+mod inner;
+mod new;
+mod normalize_all;
+mod normalize_attribute;
+mod normalize_with;
+mod origin_for;
+mod register;
+mod register_custom;
+mod register_custom_with_default;
+mod register_definition;
+mod register_type;
+mod register_with_default;
+mod remove;
+mod save_definition;
+mod set;
+mod set_current_value;
+mod type_for_attribute;
+mod type_name_for_attribute;
+mod typed_value;
+mod validate_schema;
+mod was_user_provided;

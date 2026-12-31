@@ -13,6 +13,15 @@ pub fn validate_numericality<N>(
 ) where
     N: PartialOrd + std::fmt::Display + Copy,
 {
+    if value.partial_cmp(&value).is_none() {
+        errors.add(
+            attribute,
+            "not_a_number",
+            custom_message.unwrap_or("is not a number"),
+        );
+        return;
+    }
+
     if let Some(gt) = greater_than {
         if value <= gt {
             let msg = custom_message

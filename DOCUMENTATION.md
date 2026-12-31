@@ -1,0 +1,142 @@
+# Dokumentasi `active_model_rs` (Rust)
+
+Dokumen ini mencatat API publik crate dengan kerangka **Apa, Mengapa, Siapa, Kapan, Di mana, Bagaimana**. API ini terinspirasi Rails Active Model; tabel ini menjelaskan perilaku implementasi Rust yang tersedia sekarang.
+
+Impor trait umum:
+
+```rust
+use active_model_rs::prelude::*;
+```
+
+## 1. Validations
+
+| API | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|---|
+| `Validate::validate` | Mengisi koleksi error dari aturan model | Menyatukan validasi model | Implementor model | Saat memeriksa model | `validations` | Panggil validator dan berikan `&mut Errors` |
+| `is_valid` | Mengembalikan `true` bila tidak ada error | Cek ringkas validitas | Pemakai model | Sebelum menerima atau menyimpan perubahan | Default method pada `Validate` | Membuat `Errors`, memanggil `validate`, cek kosong |
+| `errors` | Mengembalikan hasil validasi | Membaca semua kegagalan | Pemakai model | Saat menampilkan atau memproses pesan | Default method pada `Validate` | Membuat koleksi lalu memanggil `validate` |
+| `ValidationSet` / `ValidationRule` | Menyusun validasi per model | Mengganti daftar aturan manual dengan kumpulan reusable | Implementor model | Saat aturan perlu konteks atau kondisi | `validations::validation_set` | Tambahkan rule yang berisi validator dan opsi `on`, `when`, atau `unless`; opsi umum tersedia melalui `allow_nil`, `allow_blank`, `strict`, `message`, `count`, dan `interpolate`; pesan mengenali `%{attribute}`, `%{translated_attribute_name}`, `%{value}`, dan `%{count}` |
+| `ValidationSet::add_each` / `validation_each` | Menjalankan callback yang sama untuk beberapa nama attribute | Menghindari duplikasi rule per field | Implementor model | Saat tiap field memakai pemeriksaan serupa | `validations::validation_set` | Berikan nama attributes dan closure `(&Model, attribute, &mut Errors)` |
+| `ValidationSet::rules_for` / `attributes` | Menginspeksi rule per attribute atau daftar attribute tervalidasi | Menampilkan konfigurasi validasi pada model | Implementor model / tooling | Saat membuat dokumentasi, form, atau diagnostic | `validations::validation_set` | `rules_for` menjaga urutan deklarasi; `attributes` unik dan terurut |
+| `ValidationSet::remove_attribute` / `clear` | Menghapus sebagian atau seluruh rule | Menyusun ulang ruleset | Implementor model | Saat konfigurasi berubah | `validations::validation_set` | Kembalikan rule yang dihapus atau kosongkan set |
+| `ValidationRule::except_on` | Melewati rule untuk context tertentu | Mendukung pengecualian context tanpa predicate khusus | Implementor model | Saat aturan berlaku di semua context kecuali beberapa | `validations::validation_rule` | Berikan iterator nama context yang dikecualikan |
+| `ValidationRule::on` / `on_any` | Membatasi rule pada satu atau beberapa context | Mendukung alur validasi seperti create/update | Implementor model | Saat aturan hanya relevan pada lifecycle tertentu | `validations::validation_rule` | Panggil `.on(name)` atau `.on_any([name, ...])`; rule berjalan jika context cocok |
+| Context default pada `ValidationRule` | Menjalankan rule tanpa `.on(...)` di setiap context | Menjaga validasi umum tetap aktif saat validasi context tertentu | Implementor model | Saat rule berlaku lintas create/update atau context khusus | `validations::validation_rule` | Biarkan `.on` kosong; rule hanya terfilter jika `.on(context)` ditetapkan |
+| `declare_model_validations!` | Mendeklarasikan rules terkait tipe model dan menghubungkannya ke `Validate` | Menaruh daftar rule pada deklarasi model | Implementor model | Saat memakai `ValidationSet` sebagai definisi rule model | Macro crate root | Berikan tipe dan ekspresi `ValidationRule`; macro membuat `validation_rules` dan implementasi `Validate` termasuk context |
+| `ValidationSet::validate_strict` | Mengembalikan error typed pada kegagalan strict pertama | Mendukung alur validasi yang harus berhenti | Pemanggil rule set | Saat salah satu rule memakai `.strict(true)` | `validations::validation_set` | Mengembalikan `Result<(), StrictValidationError>` sambil menambahkan error ke `Errors` |
+| `errors_with_context` / `is_valid_with_context` | Menjalankan aturan pada konteks tertentu | Memisahkan aturan create/update atau alur lain | Pemakai model | Saat validasi tergantung tahap lifecycle | `Validate` | Implementasikan `validate_with_context` dan kirim nama konteks |
+| `ValidateWithCallbacks::validate_with_callbacks` | Menjalankan hook dan normalisasi sebelum validasi | Menyediakan lifecycle validation terpadu | Pemakai model yang mengimplementasikan `Callbacks` | Saat ingin menjalankan callback validation | `validations::validate_with_callbacks` | Memanggil `before_validation`, hook `normalize_attributes`, validasi konteks, lalu `after_validation`; kegagalan normalisasi masuk ke error `base` dengan kind `normalization` |
+| `validate_presence` / `validate_absence` | Memeriksa ada atau kosong | Menjaga field wajib atau terlarang | Implementor `Validate` | Saat aturan field membutuhkan kehadiran | `validations::presence` | Memeriksa trait `IsPresent`; `false`, whitespace, null, dan koleksi kosong blank, sementara angka termasuk 0 dianggap present |
+| `validate_acceptance` | Mencocokkan nilai dengan daftar nilai yang diterima | Memeriksa persetujuan eksplisit | Implementor `Validate` | Untuk checkbox atau persetujuan | `validations::acceptance` | Memakai `AcceptanceValue`; `allow_nil` mengatur nilai `None` |
+| `ConfirmationAttribute` / `validate_model_confirmation` | Menyimpan nilai konfirmasi virtual dan membandingkan string | Mengikuti confirmation field yang tidak disimpan | Implementor model | Untuk password/email confirmation | `validations::confirmation` | Implementasikan `ConfirmationAccess`; ketidakcocokan ditambahkan ke error key `<attribute>_confirmation`; konfirmasi `None` dilewati |
+| `VirtualAcceptanceAttribute` / `validate_model_acceptance` | Menyimpan dan memvalidasi checkbox virtual | Menghubungkan persetujuan yang bukan field database | Implementor model | Untuk field syarat atau konfirmasi virtual | `validations::acceptance` | Simpan state checkbox dan implementasikan `VirtualAcceptanceAccess` untuk nama key model |
+| `validate_acceptance_values` / `validate_model_acceptance_with_values` | Mencocokkan acceptance virtual dengan daftar nilai khusus statis atau dinamis | Mendukung nilai checkbox/consent aplikasi sendiri | Implementor model | Saat nilai accepted bukan hanya `true` atau string `1` | `validations::acceptance` | Berikan slice atau closure yang menghasilkan `AcceptanceValue`; atur `allow_nil` secara eksplisit |
+| `validate_checkbox_acceptance` | Menerima `true` atau string `"1"` | Meniru nilai checkbox bawaan Rails | Implementor `Validate` | Untuk field checkbox standar | `validations::acceptance` | Nilai kosong dilewati; nilai lain menghasilkan error |
+| `validate_length` | Memeriksa panjang minimum, maksimum, atau tepat | Membatasi panjang string/koleksi | Implementor `Validate` | Saat memvalidasi teks atau koleksi | `validations::length` | Memerlukan implementasi `HasLength` |
+| `validate_length_with_options` / `LengthOptions` | Memeriksa minimum, maximum, panjang exact (`is`), atau rentang (`in`/`within`) inklusif maupun eksklusif | Menyediakan opsi length Rails umum | Implementor `Validate` | Saat mengatur batas panjang dengan pesan khusus | `validations::length` | Gunakan `in_range` untuk `..=` atau `exclusive_range` untuk `..`; `allow_nil` melewati `None`, `allow_blank: false` memberi minimum default 1; pesan dapat memakai `%{count}` |
+| `validate_length_with_model` / `DynamicLengthOptions` | Menghitung batas panjang dari model saat validasi | Mendukung minimum/maximum/exact/range yang bergantung state model | Implementor `Validate` | Saat batas length berasal dari method atau closure | `validations::length` | Isi closure untuk `minimum`, `maximum`, `exact`, atau `within` |
+| `validate_numericality` | Memeriksa batas numerik | Menegakkan rentang angka | Implementor `Validate` | Untuk angka dengan batas | `validations::numericality` | Menerima batas greater/less/equal |
+| `validate_numericality_with_options` / `validate_numericality_with_model` | Memeriksa batas, rentang inklusif/eksklusif, other-than, integer, ganjil, atau genap | Mencakup opsi numericality Rails umum, termasuk target closure | Implementor `Validate` | Untuk aturan angka yang memerlukan batas atau parity | `validations::numericality_options` | Gunakan `NumericalityOptions` untuk batas statis atau `DynamicNumericalityOptions` untuk closure target dan kondisi `only_integer` |
+| `cast_numeric_string` / `validate_numeric_string` | Mengubah input angka berbentuk string sebelum validasi | Memvalidasi nilai form yang belum dicast model | Implementor `Validate` | Saat menerima string angka dari form | `validations::numericality_options` | Parse string finite menjadi `f64`; input kosong/tidak valid menghasilkan `None` atau error `not_a_number` |
+| `validate_format` | Memeriksa kecocokan regex | Memvalidasi bentuk teks | Implementor `Validate` | Untuk email, kode, atau pola teks | `validations::format` | Mencocokkan regex terhadap `&str` |
+| `validate_format_without` / `validate_format_with_model` | Memeriksa pola yang tidak boleh cocok atau pola dinamis | Mendukung opsi Rails `without` dan pattern dari model | Implementor `Validate` | Saat pola tergantung nilai model atau harus dikecualikan | `validations::format` | Berikan regex statis atau closure; regex invalid menghasilkan error konfigurasi |
+| `FormatOptions` / `validate_format_with_options` | Memastikan tepat satu pola `with` atau `without` aktif dan anchor baris dinyatakan eksplisit | Menolak deklarasi format yang ambigu atau rentan salah konfigurasi | Implementor `Validate` | Saat mengatur validasi format sebagai opsi rule | `validations::format` | Isi satu dari `with` atau `without`; `^`/`$` memerlukan `multiline: true`, yang mengaktifkan anchor per baris; selain itu gunakan `\\A`/`\\z` |
+| `validate_inclusion` / `validate_exclusion` | Memeriksa apakah nilai ada atau tidak ada dalam daftar | Membatasi pilihan nilai | Implementor `Validate` | Untuk enum domain atau daftar yang dilarang | `validations::inclusion` | Membandingkan nilai dengan slice |
+| `validate_inclusion_with_model` / `validate_exclusion_with_model` | Menghitung daftar nilai dari model pada setiap validasi | Membuat daftar allowed/forbidden dinamis | Implementor `Validate` | Saat daftar pilihan bergantung pada state model | `validations::inclusion` | Berikan closure `&Model -> Vec<Value>` |
+| `validate_inclusion_range` / `validate_exclusion_range` | Membandingkan nilai dengan Rust range inclusive atau exclusive | Mendukung clusivity berdasarkan interval, bukan daftar tetap | Implementor `Validate` | Saat domain nilai berupa angka, waktu, atau tipe terurut | `validations::inclusion` | Berikan `RangeBounds`; `..` dan `..=` mempertahankan semantik batas Rust |
+| `validate_inclusion_range_with_model` / `validate_exclusion_range_with_model` | Menghitung range dari model lalu memeriksa nilai | Mendukung interval yang berubah sesuai state model | Implementor `Validate` | Saat batas range berasal dari field atau method model | `validations::inclusion` | Berikan closure yang mengembalikan range |
+| `validate_inclusion_each` / `validate_exclusion_any` | Memeriksa seluruh item dari attribute berupa slice | Mengikuti clusivity Rails untuk array nilai | Implementor `Validate` | Saat input multiple select atau daftar role | `validations::inclusion` | Inclusion gagal bila satu item tidak ada di daftar; exclusion gagal bila satu item masuk daftar terlarang |
+| `validate_inclusion_each_with_model` / `validate_exclusion_any_with_model` | Menghasilkan daftar allowed/forbidden dinamis lalu memeriksa slice | Mendukung multiple select yang opsinya bergantung pada model | Implementor `Validate` | Saat daftar role atau pilihan berubah menurut state model | `validations::inclusion` | Berikan closure `&Model -> Vec<Value>` |
+| `validate_confirmation` | Membandingkan dua nilai | Memeriksa field konfirmasi | Implementor `Validate` | Untuk password atau input ulang | `validations::confirmation` | Membutuhkan `PartialEq` |
+| `validate_comparison` / `validate_comparison_with_model` | Memeriksa greater/less/equal/other-than | Membandingkan field dengan target statis atau dari model | Implementor `Validate` | Untuk aturan relasional umum | `validations::comparison` | Gunakan `ComparisonOptions` atau closure pada `DynamicComparisonOptions` |
+| `ValidationRule::with_value_state` | Memberi rule accessor state nilai untuk opsi bersama | Menentukan perilaku `allow_nil` dan `allow_blank` tanpa refleksi | Implementor model | Saat rule perlu melewati nilai kosong | `validations::validation_rule` | Sediakan closure state (`Nil`, `Blank`, `Present`) dan formatter nilai untuk interpolasi pesan |
+| `ValidationRule::with_registered_attribute` | Membaca state dan nilai dari `AttributeSet` berdasarkan key | Menghubungkan opsi umum dengan atribut dinamis tanpa accessor state manual | Model yang mengimplementasikan `AttributeAccess` | Saat validasi bekerja pada atribut terdaftar | `validations::validation_rule` | Rule menurunkan `Nil` dari key hilang/null dan `Blank` dari string whitespace atau container kosong |
+
+Contoh penggunaan comparison:
+
+```rust
+use active_model_rs::{ComparisonOptions, Errors, validate_comparison};
+
+fn main() {
+    let minimum = 18;
+    let mut errors = Errors::new();
+    validate_comparison(
+        "age",
+        &16,
+        ComparisonOptions {
+            greater_than_or_equal_to: Some(&minimum),
+            ..Default::default()
+        },
+        &mut errors,
+        None,
+    );
+    assert_eq!(errors.len(), 1);
+}
+```
+
+## 2. Errors
+
+| API | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|---|
+| `Errors::new` | Membuat koleksi kosong | Menampung hasil validasi | Validator / pemakai model | Sebelum validasi | `errors` | Membuat `Errors` |
+| `add` / `add_raw` | Menambahkan error | Menyimpan kegagalan aturan | Validator | Saat aturan gagal | `Errors` | Simpan attribute, kind, dan message |
+| `on` / `get` | Mengambil error suatu attribute | Menampilkan error per field | UI / pemakai model | Setelah validasi | `Errors` | Filter berdasarkan nama attribute |
+| `where_kind` / `added` | Mencari error berdasarkan kind | Memeriksa kegagalan tertentu | Pemakai model | Saat menentukan respons pada error tertentu | `Errors` | Cocokkan attribute dan kind |
+| `attribute_names` | Mengambil attribute yang punya error | Membuat ringkasan field bermasalah | UI / pemakai model | Saat menampilkan daftar kegagalan | `Errors` | Hasil unik dan terurut |
+| `full_messages` | Mengubah error menjadi pesan lengkap | Menampilkan pesan ke pengguna | UI | Saat merender hasil validasi | `Errors` | Menambahkan nama field ke pesan; `base` tanpa prefix |
+| `full_messages_for` | Mengambil pesan lengkap satu attribute | Menampilkan error per field | UI | Saat merender field tertentu | `Errors` | Filter attribute lalu format pesan |
+| `delete` | Menghapus dan mengembalikan error satu attribute | Membersihkan hasil parsial | Pemakai model | Saat aturan field dihitung ulang | `Errors` | Memindahkan error yang cocok keluar dari koleksi |
+| `to_hash` / `inner` | Mengambil error sebagai map atau slice | Integrasi dengan kode pemanggil | Pemakai model | Saat memproses error | `Errors` | Klon map atau pinjam slice internal |
+| `len` / `is_empty` / `clear` | Mengukur atau mengosongkan koleksi | Mengontrol hasil validasi | Validator / pemakai model | Sebelum atau sesudah validasi | `Errors` | Operasi langsung pada koleksi |
+
+## 3. Dirty tracking dan attributes
+
+| API | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|---|
+| `AttributeTracker::new`, `get`, `original`, `set` | Melacak satu nilai beserta nilai awalnya | Melihat perubahan nilai | Pemakai model | Saat field perlu dilacak | `dirty::AttributeTracker` | Membandingkan nilai saat ini dengan nilai awal |
+| `change`, `is_changed` | Membaca status/perbedaan | Mengetahui field berubah | Pemakai model | Sebelum commit atau restore | `AttributeTracker` | Memberikan pasangan nilai awal dan saat ini |
+| `changes_applied`, `restore` | Commit atau batalkan perubahan | Menyelaraskan atau memulihkan state | Pemakai model | Setelah simpan atau rollback | `AttributeTracker` | Menyalin nilai saat ini ke nilai awal atau sebaliknya |
+| `Dirty` | Kontrak pelacakan perubahan model | Menghubungkan dirty state model | Implementor model | Saat memakai `ActiveModel` | `dirty::Dirty` | Implementasikan method untuk tipe sendiri; `AttributeSet` sudah mengimplementasikannya |
+| `AttributeSet::register` | Mendaftarkan tipe dan default attribute | Menyiapkan casting dan baseline dirty tracking | Pemakai model | Saat membangun kumpulan attribute | `attributes::AttributeSet` | Pilih `AttributeKind` dan default `Value` opsional |
+| `AttributeSet::register_with_default` | Membuat default lewat factory | Menghasilkan nilai awal berbeda untuk tiap registrasi | Pemakai model | Saat membangun schema attribute | `attributes::AttributeSet` | Berikan closure `FnOnce() -> Value`; closure dijalankan saat registrasi |
+| `AttributeSet::register_type` | Mendaftarkan caster tipe kustom | Memakai representasi domain sendiri | Pemakai model | Saat aplikasi mendefinisikan tipe attribute | `attributes::AttributeTypeRegistry` | Berikan closure `Value -> Result<Value, String>` |
+| `AttributeSet::register_custom` | Menghubungkan attribute ke caster kustom | Menerapkan tipe terdaftar pada satu key | Pemakai model | Saat mendeklarasikan attribute khusus | `attributes::AttributeSet` | Berikan key, nama type, dan default opsional |
+| `AttributeSet::register_custom_with_default` | Mendaftarkan attribute kustom dengan factory default | Menghasilkan nilai awal khusus untuk tipe kustom | Pemakai model | Saat membangun schema attribute | `attributes::AttributeSet` | Berikan nama type dan closure `FnOnce() -> Value` |
+| `AttributeSet::assign` | Cast lalu menyimpan nilai | Menolak nilai yang tidak cocok tipe | Pemakai model | Saat menerima input attribute terdaftar | `attributes::AttributeSet` | Cast sesuai definisi; kembalikan `AttributeError` jika gagal |
+| `AttributeSet::assign_attributes` | Meng-assign beberapa field sekaligus | Memudahkan mass assignment dengan cast | Pemakai model | Saat menerima object input | `attributes::AttributeSet` | Memproses salinan lalu commit seluruh perubahan hanya jika semua sukses |
+| `AttributeSet::attribute_names` | Mengambil nama attribute terdaftar | Melihat schema dinamis yang tersedia | Pemakai model | Saat membuat form atau inspeksi | `attributes::AttributeSet` | Mengembalikan nama unik terurut |
+| `AttributeSet::origin_for` / `was_user_provided` | Mengetahui asal nilai saat ini | Membedakan nilai dari schema default dan assignment | Pemakai model | Saat membedakan default dari input | `attributes::AttributeSet` | `AttributeOrigin` membedakan `Default`, `UserAssigned`, dan `DirectSet` |
+| `AttributeSet::validate_schema` | Memeriksa nilai tersimpan terhadap definisi schema | Menemukan key yang ditulis langsung tanpa deklarasi dan nilai yang gagal dicast | Pemakai model | Saat memeriksa konsistensi schema | Mengembalikan `Ok(())` atau daftar `AttributeError` |
+| `AttributeSet::inherit_schema` | Menyalin definisi dan normalizer yang belum ada dari schema induk | Mendukung schema model turunan secara eksplisit | Pemakai model | Saat membangun schema turunan | Berikan `&AttributeSet` induk; value milik instance induk tidak ikut disalin |
+| `AttributeAccess` | Kontrak akses model berbasis nama key | Menghubungkan model dengan `AttributeSet` | Implementor model | Saat model ingin read/write dan mass assignment | Implementasikan `attribute_set` serta `attribute_set_mut`; method default menyediakan `read_attribute`, `write_attribute`, `assign_attributes`, dan `normalize_registered_attributes` |
+| `AttributeSet::normalize_with` | Mendaftarkan normalisasi saat assignment dan lifecycle | Menjaga bentuk nilai konsisten | Pemakai model | Untuk trim, lowercase, atau normalisasi aplikasi | `attributes::AttributeSet` | Daftarkan closure idempotent; `null` dilewati kecuali `apply_to_nil` aktif. Override `Callbacks::normalize_attributes` untuk memanggil `normalize_registered_attributes` agar `validate_with_callbacks` menerapkannya otomatis |
+| `AttributeSet::normalize_attribute` | Menerapkan ulang normalizer ke nilai tersimpan | Menormalkan nilai lama secara eksplisit | Pemakai model | Saat migrasi atau koreksi nilai yang sudah ada | `attributes::AttributeSet` | Cast, normalisasi, lalu cast kembali menurut tipe |
+| `type_for_attribute` | Membaca tipe terdaftar | Memeriksa definisi attribute | Pemakai model | Saat memproses metadata | `AttributeSet` | Mengembalikan `Option<AttributeKind>` |
+| `type_name_for_attribute` | Membaca nama type built-in atau kustom | Memeriksa definisi attribute | Pemakai model | Saat memproses metadata | `AttributeSet` | Mengembalikan nama jika attribute terdaftar |
+| `set/get/remove/inner` | Menyimpan atau membaca nilai JSON | Menyediakan akses map langsung | Pemakai model | Untuk data atribut dinamis | `attributes::AttributeSet` | `set` menulis nilai langsung; `assign` memakai casting |
+| `AttributeKind` | Memilih casting JSON/string/integer/float/boolean/date/time/datetime/decimal/binary | Menyimpan nilai dengan representasi Rust bertipe | Pemakai model | Saat mendaftarkan attribute | `attributes::AttributeKind` | `assign` menghasilkan `AttributeValue`; API `get` tetap memberi JSON |
+| `get_typed` / `AttributeValue` | Membaca nilai Rust bertipe | Mengakses chrono date/time, decimal, dan byte vector tanpa kehilangan tipenya | Pemakai model | Setelah registrasi dan assignment typed | `attributes::AttributeSet` | Ambil `Option<&AttributeValue>`; nilai decimal memakai `DecimalValue` teks eksak |
+
+## 4. Naming, conversion, dan ActiveModel
+
+| API | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|---|
+| `ModelName::new` | Membuat nama singular, plural, human, route, dan key | Mengikuti konvensi nama model | Implementor model | Saat mendefinisikan `ActiveModelName` | `naming::ModelName` | Mengubah nama tipe ke snake case dan aturan plural sederhana |
+| `ActiveModelName::model_name` | Menghubungkan tipe dengan `ModelName` | Menyediakan nama model pada trait | Implementor model | Saat memakai `ActiveModel` | `naming::ActiveModelName` | Kembalikan `ModelName` dari method statis |
+| `Conversion::to_key` | Menyediakan key record opsional | Menentukan identitas model | Implementor model | Saat menghasilkan param atau status persisted | `conversion::Conversion` | Kembalikan `Option<Vec<String>>` |
+| `to_param` / `to_partial_path` | Membuat parameter URL atau partial path | Konversi konvensional model | Pemakai model | Saat membentuk route/view path | Default method `Conversion` | Gabungkan key atau nama collection/element |
+| `persisted` / `is_new_record` | Menentukan status record dari key | Membantu alur model | Pemakai model | Saat menentukan status record | `model::ActiveModel` | Key non-kosong berarti persisted |
+| `validate_and_save` | Memvalidasi lalu menerapkan perubahan jika valid | Menyediakan langkah model tingkat tinggi | Pemakai model | Sebelum persistence aplikasi | `model::ActiveModel` | Memanggil errors; sukses menjalankan `changes_applied`, bukan database write |
+
+## 5. Serialization dan callbacks
+
+| API | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
+|---|---|---|---|---|---|---|
+| `ActiveModelSerializer::as_json` | Mengubah `Serialize` ke `serde_json::Value` | Mendapat representasi JSON | Pemakai model | Saat membentuk response atau payload | `serialization` | `serde_json::to_value` |
+| `to_json_string` | Mengubah `Serialize` ke string JSON | Menulis atau mengirim JSON | Pemakai model | Saat butuh teks JSON | `ActiveModelSerializer` | `serde_json::to_string` |
+| `as_json_with` / `to_json_string_with` | Menyaring field dengan `only` dan `except` | Membatasi field yang dikeluarkan | Pemakai model | Saat membuat payload subset | `ActiveModelSerializer` | Berikan `SerializationOptions`; filter berlaku pada object teratas |
+| `Callbacks::before_validation` / `normalize_attributes` / `after_validation` | Hook lifecycle validasi | Memberi titik ekstensi sebelum dan sesudah pemeriksaan | Implementor model | Saat pemanggil menggunakan `validate_with_callbacks` | `callbacks::Callbacks` | Override hook yang diperlukan; trait `Callbacks` sendiri tidak menjalankan chain sampai `ValidateWithCallbacks` dipanggil |
+
+## Batas cakupan
+
+Implementasi ini belum mencakup seluruh Rails Active Model. Model biasa memerlukan accessor state untuk opsi nil/blank; model dengan `AttributeAccess` bisa menggunakan `with_registered_attribute`. Strict mode tersedia lewat `ValidationSet::validate_strict`; macro DSL mendeklarasikan rule tanpa refleksi otomatis. Numeric string helper saat ini menghasilkan `f64`. Belum ada I18n, nested errors, serialization `include`/method fields, secure password, atau integrasi Railtie. Source referensi Rails ada di [`docs/referensi/activemodel`](docs/referensi/activemodel).
