@@ -30,6 +30,7 @@ assert_eq!(email_contact.name().as_deref(), Some("David"));
 ```
 
 `ActiveModelBuilder<M>` berada di crate dan dapat digunakan untuk semua model yang mengimplementasikan `ActiveModelApi`; tidak perlu membuat builder khusus setiap model. `assign_attributes` menerima map bulk, sedangkan `set_attribute` menambah atau menimpa satu nilai. `.build()` mengembalikan error schema/casting, sementara `.build_validated()` juga menjalankan `Validate` dan mengembalikan `ModelBuildError::Validation` bila model tidak valid. Untuk inisialisasi map langsung tanpa builder, gunakan `EmailContact::from_attributes(Some(&attributes))?`.
+Jika model memakai validasi context, gunakan `.build_validated_with_context(Some("create"))`; factory menyediakan method dengan nama yang sama untuk baseline reusable.
 
 Input yang datang dari form dapat diteruskan sebagai strong parameters. Panggil `.permit(...)` sebelum `assign_parameters`; builder menolak parameter yang belum dipermit:
 

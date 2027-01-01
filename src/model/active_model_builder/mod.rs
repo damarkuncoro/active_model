@@ -4,6 +4,7 @@ mod assign_attributes;
 mod assign_parameters;
 mod build;
 mod build_validated;
+mod build_validated_with_context;
 mod new;
 mod set_attribute;
 
