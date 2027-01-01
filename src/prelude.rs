@@ -26,9 +26,9 @@ pub use crate::serialization::{
 pub use crate::translation::Translation;
 pub use crate::validations::{
     cast_numeric_string, validate_absence, validate_acceptance, validate_acceptance_values,
-    validate_checkbox_acceptance, validate_comparison, validate_comparison_with_model,
-    validate_confirmation, validate_exclusion, validate_exclusion_any,
-    validate_exclusion_any_with_model, validate_exclusion_range,
+    validate_attribute_numericality, validate_checkbox_acceptance, validate_comparison,
+    validate_comparison_with_model, validate_confirmation, validate_exclusion,
+    validate_exclusion_any, validate_exclusion_any_with_model, validate_exclusion_range,
     validate_exclusion_range_with_model, validate_exclusion_with_model, validate_format,
     validate_format_with_model, validate_format_with_options, validate_format_without,
     validate_inclusion, validate_inclusion_each, validate_inclusion_each_with_model,

@@ -1,8 +1,9 @@
 use super::invalid::invalid;
+use super::parse_datetime::parse_datetime;
 use super::parse_time::parse_time;
 use super::AttributeKind;
 use crate::attributes::{AttributeError, DecimalValue};
-use chrono::{DateTime, NaiveDate, SecondsFormat, Utc};
+use chrono::{NaiveDate, SecondsFormat};
 use serde_json::Value;
 use std::str::FromStr;
 
@@ -66,15 +67,11 @@ impl AttributeKind {
                 other => return Err(invalid(attribute, self, other)),
             },
             Self::DateTime => match value {
-                Value::String(string) => DateTime::parse_from_rfc3339(&string)
+                Value::String(string) => parse_datetime(&string)
                     .map(|datetime| {
-                        Value::String(
-                            datetime
-                                .with_timezone(&Utc)
-                                .to_rfc3339_opts(SecondsFormat::AutoSi, true),
-                        )
+                        Value::String(datetime.to_rfc3339_opts(SecondsFormat::AutoSi, true))
                     })
-                    .map_err(|_| invalid(attribute, self, Value::String(string)))?,
+                    .ok_or_else(|| invalid(attribute, self, Value::String(string)))?,
                 other => return Err(invalid(attribute, self, other)),
             },
             Self::Decimal => {

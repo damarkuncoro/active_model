@@ -14,6 +14,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         AttributeKind::DateTime,
         Some(json!("2026-02-03T10:15:30+07:00")),
     )?;
+    attributes.register("scheduled_at", AttributeKind::DateTime, None)?;
+    attributes.assign("scheduled_at", json!("2026-03-04T09:30:00.125"))?;
+    assert_eq!(
+        attributes.get("scheduled_at"),
+        Some(&json!("2026-03-04T09:30:00.125Z"))
+    );
     attributes.register("amount", AttributeKind::Decimal, Some(json!("12.3400")))?;
     attributes.register("payload", AttributeKind::Binary, Some(json!([0, 1, 255])))?;
     attributes.register_type("positive_integer", |value| {

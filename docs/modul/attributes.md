@@ -22,6 +22,7 @@
 - `read_required_attribute` dan `AttributeSet::require_attribute` mengembalikan `MissingAttributeError` jika key tidak memiliki nilai. Overflow angka integer saat casting dilaporkan sebagai `AttributeError::OutOfRange(RangeError)`.
 - `attribute_before_type_cast` dan `attributes_before_type_cast` menyimpan nilai input mentah di samping nilai hasil casting. Baseline raw input ikut diperbarui saat `changes_applied` dan dipulihkan oleh `restore_attributes`.
 - `AttributeKind::Integer` memakai limit signed 32-bit (4 byte), mengikuti default Rails. Gunakan `AttributeKind::integer_with_limit(8)` jika model membutuhkan signed 64-bit; lebar 1–8 byte didukung.
+- `DateTime` menerima RFC3339 dengan timezone dan ISO datetime tanpa offset; input tanpa offset ditafsirkan sebagai UTC lalu dinormalisasi ke RFC3339 UTC.
 - `AttributeMethods` menyediakan `has_attribute`, `attribute_present`, dan `clear_attribute`. Macro `declare_attribute_methods!` menghasilkan method statis per atribut seperti `clear_name`, `name_present`, dan `has_name`.
 
 ## Contoh

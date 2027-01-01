@@ -28,4 +28,5 @@ impl AttributeKind {
 mod cast;
 mod display;
 mod invalid;
+mod parse_datetime;
 mod parse_time;

@@ -17,7 +17,7 @@ Untuk pemetaan seluruh module dan class publik Rails ke API crate ini, lihat [ma
 | [naming](./naming.md) | ModelName, infleksi, dan nama route | `naming` |
 | [secure_password](./secure_password.md) | Digest BCrypt dan validasi password | `secure_password`, `secure_password_edge_cases` |
 | [serialization](./serialization.md) | Serialisasi JSON/XML, filtering, dan nested include | `serialization`, `nested_serialization`, `xml_serialization` |
-| [validations](./validations.md) | Validator, rule set, context, validator object, error, dan DSL deklaratif | `validations`, `validation_contexts`, `validation_options`, `validation_methods`, `validation_error` |
+| [validations](./validations.md) | Validator, rule set, context, validator object, error, dan DSL deklaratif | `validations`, `validation_contexts`, `validation_options`, `validation_methods`, `validation_error`, `attribute_numericality` |
 | [lint](./lint.md) | Pemeriksaan runtime untuk kontrak dasar model | `model_lint` |
 | [version](./version.md) | Metadata versi crate saat compile time | `version` |
 | [translation](./translation.md) | Human name/attribute lookup untuk model | `translation` |

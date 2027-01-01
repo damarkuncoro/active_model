@@ -65,9 +65,9 @@ pub use length::{
 pub use model_validator::ModelValidator;
 pub use numericality::validate_numericality;
 pub use numericality_options::{
-    cast_numeric_string, validate_numeric_string, validate_numericality_with_model,
-    validate_numericality_with_options, DynamicNumericalityOptions, NumericTarget, NumericalValue,
-    NumericalityOptions,
+    cast_numeric_string, validate_attribute_numericality, validate_numeric_string,
+    validate_numericality_with_model, validate_numericality_with_options,
+    DynamicNumericalityOptions, NumericTarget, NumericalValue, NumericalityOptions,
 };
 pub use presence::{validate_absence, validate_presence, IsPresent};
 pub use validate_or_error::validate_or_error;
