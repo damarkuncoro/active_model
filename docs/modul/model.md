@@ -20,6 +20,7 @@
 - `declare_active_model!` dapat menghasilkan struct, schema, accessor, typed builder, dan validasi dalam satu deklarasi.
 
 ```bash
+cargo run --example person_api
 cargo run --example model
 cargo run --example email_contact
 cargo run --example active_model_relationships

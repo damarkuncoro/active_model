@@ -8,7 +8,19 @@
 
 ## Contoh runnable
 
+Padanan ringkas untuk `Person.new(name: 'bob', age: '18')` ada di [`examples/person_api.rs`](../../examples/person_api.rs). Contoh ini menghasilkan nama `bob`, umur `18`, dan `valid: true`.
+
+Untuk konstruksi bertahap yang mudah dibaca, contoh yang sama juga memakai builder generik:
+
+```rust
+let person = ActiveModelBuilder::<Person>::new()
+    .set_attribute("name", "bob")
+    .set_attribute("age", "18")
+    .build_validated()?;
+```
+
 ```bash
+cargo run --example person_api
 cargo run --example email_contact
 cargo run --example active_model_api
 cargo run --example active_model_api_edge_cases
