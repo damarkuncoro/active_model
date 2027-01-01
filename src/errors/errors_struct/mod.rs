@@ -34,6 +34,7 @@ mod on;
 mod replace_messages_since;
 mod strictly_added_with_options;
 mod to_hash;
+mod to_hash_with_full_messages;
 mod where_error;
 mod where_kind;
 mod where_options;
