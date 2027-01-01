@@ -18,6 +18,7 @@
 - `to_hash_with_full_messages()` mengelompokkan pesan lengkap per atribut, melengkapi `to_hash()` yang hanya mengembalikan pesan tanpa nama atribut.
 - `as_json(full_messages)` mengembalikan JSON object dengan pesan biasa atau pesan lengkap, sesuai opsi.
 - `to_a()` mengembalikan seluruh pesan lengkap, sama dengan `full_messages()` dan alias Rails `to_a`.
+- `iter()` menelusuri error satu per satu dalam urutan penambahan, seperti `Errors#each` Rails.
 - `NestedError` menambahkan prefix path saat membawa error dari objek anak.
 - Full message dapat dirender dengan catalog locale atau nama atribut/model khusus.
 

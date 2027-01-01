@@ -6,6 +6,7 @@ fn main() {
     let mut errors = Errors::new();
     errors.add("email", "invalid", "is invalid");
     errors.add_raw(Error::new("base", "blocked", "account is disabled"));
+    assert_eq!(errors.iter().count(), 2);
 
     println!("Field errors: {:?}", errors.on("email"));
     println!("Full messages: {:?}", errors.full_messages());

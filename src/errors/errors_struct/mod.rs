@@ -27,6 +27,7 @@ mod import;
 mod include_attribute;
 mod inner;
 mod is_empty;
+mod iter;
 mod len;
 mod messages;
 mod messages_for;
