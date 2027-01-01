@@ -9,8 +9,11 @@
 ## Contoh runnable
 
 ```bash
+cargo run --example person_callbacks
 cargo run --example lifecycle_callbacks
 ```
+
+Contoh `Person` di [`examples/person_callbacks.rs`](../../examples/person_callbacks.rs) memetakan `define_model_callbacks :create` ke `CallbackChain::run("create", ...)`. Method `create` membungkus aksi model; handler before dapat menghentikan aksi dengan mengembalikan `false`, dan handler after dijalankan saat aksi diteruskan.
 
 Untuk event yang berhasil, urutannya `before`, bagian awal `around`, action, bagian akhir `around`, lalu `after` (urut terbalik untuk beberapa callback `after`). Jika callback `before` mengembalikan `false`, action dan callback berikutnya dilewati. Callback `around` harus memanggil `next` agar chain berlanjut.
 

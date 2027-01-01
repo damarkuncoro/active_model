@@ -26,6 +26,7 @@
 
 ```bash
 cargo run --example callbacks
+cargo run --example person_callbacks
 cargo run --example lifecycle_callbacks
 cargo run --example validation_callback_chain
 cargo run --example attribute_schema
