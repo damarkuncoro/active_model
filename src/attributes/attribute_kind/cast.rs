@@ -20,7 +20,7 @@ impl AttributeKind {
                 Value::Number(value) => Value::String(value.to_string()),
                 other => return Err(invalid(attribute, self, other)),
             },
-            Self::Integer => cast_integer(attribute, value, 8)?,
+            Self::Integer => cast_integer(attribute, value, 4)?,
             Self::IntegerWithLimit(limit_bytes) => cast_integer(attribute, value, limit_bytes)?,
             Self::Float => match value {
                 Value::Number(number) => number
