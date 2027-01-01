@@ -1,0 +1,57 @@
+# Parity API dengan Rails Active Model 8.1.4.1
+
+Dokumen ini memetakan daftar module dan class publik Rails Active Model ke API `active_model_rs` yang tersedia di source. Status menjelaskan cakupan fungsi, bukan kesamaan bentuk API. Rails memakai mixin, method dinamis, dan exception; Rust memakai trait, tipe, macro, dan `Result`, sehingga API tidak selalu dapat disamakan satu per satu.
+
+## Module
+
+| API Rails | Padanan di `active_model_rs` | Status | Batas yang diketahui |
+|---|---|---|---|
+| [ActiveModel::API](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/API.html) | `ActiveModelApi`, `ActiveModelBuilder`, `ActiveModel` | Sebagian | Inisialisasi dari atribut dan komposisi model tersedia. `persisted?` default Rails dan integrasi Action Pack/View tidak disediakan. |
+| [ActiveModel::AttributeAssignment](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/AttributeAssignment.html) | `AttributeAccess`, `AttributeSet::assign_attributes`, `assign_parameters` | Sebagian | Assignment dan strong-parameter style tersedia; perilaku Ruby `attribute_writer_missing` serta error khusus Rails tidak identik. |
+| [ActiveModel::AttributeMethods](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/AttributeMethods.html) | Macro accessor atribut dan `AttributeAccess` | Sebagian | Accessor typed dapat dihasilkan saat compile time; prefix/suffix dinamis dan `method_missing` Rails tidak tersedia. |
+| [ActiveModel::Attributes](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Attributes.html) | `AttributeSet`, `AttributeDefinition`, `AttributeTypeRegistry`, `declare_model_attributes!` | Sebagian | Schema, casting, default, normalisasi, dan tipe kustom tersedia. DSL class-level dan seluruh perilaku type casting Rails belum identik. |
+| [ActiveModel::Callbacks](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Callbacks.html) | `Callbacks`, `CallbackChain`, `ValidateWithCallbacks` | Sebagian | Callback before/around/after dapat dijalankan eksplisit; lifecycle otomatis dan callback Rails lainnya belum lengkap. |
+| [ActiveModel::Conversion](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Conversion.html) | `Conversion` | Sebagian | Konversi model, key, parameter, dan path tersedia; helper path mengikuti batas implementasi Rust dan tidak mengintegrasikan routing Rails. |
+| [ActiveModel::Dirty](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Dirty.html) | `Dirty`, `AttributeTracker`, dirty state `AttributeSet` | Sebagian | Perubahan saat ini dan sebelumnya tersedia. Semua alias/method dinamis Rails tidak dihasilkan otomatis. |
+| [ActiveModel::Lint](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Lint.html) | — | Belum ada | Belum tersedia kumpulan lint conformance helpers yang memeriksa kontrak model seperti Rails. |
+| [ActiveModel::Model](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Model.html) | `ActiveModel`, `ActiveModelApi`, builder dan factory | Sebagian | Komposisi API model, validasi, conversion, naming, dan dirty state tersedia melalui trait. Tidak ada mixin tunggal dengan perilaku Rails yang sama. |
+| [ActiveModel::Naming](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Naming.html) | `ActiveModelName`, `ModelName` | Sebagian | Nama model, namespace, dan infleksi dasar tersedia; pluralisasi/infleksi tidak mencakup seluruh locale dan aturan Active Support. |
+| [ActiveModel::SecurePassword](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/SecurePassword.html) | `SecurePassword` | Sebagian | BCrypt, digest, authenticate, challenge, confirmation, dan validasi dasar tersedia; integrasi deklarasi Rails seperti `has_secure_password` tidak ada. |
+| [ActiveModel::Serialization](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Serialization.html) | `ActiveModelSerializer` | Sebagian | Serialisasi JSON dan opsi field/nested tersedia; kontrak `serializable_hash` Rails tidak seluruhnya sama. |
+| [ActiveModel::Serializers](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Serializers.html) | `ActiveModelSerializer`, `ActiveModelXmlSerializer` | Sebagian | JSON dan XML tersedia dengan opsi filtering/nested; seluruh perilaku encoder dan serializer Rails belum dicakup. |
+| [ActiveModel::Translation](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Translation.html) | `ValidationCatalog`, `ModelName` | Sebagian | Katalog pesan dan nama atribut/model tersedia; backend locale, fallback, dan integrasi I18n Rails tidak ada. |
+| [ActiveModel::Type](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Type.html) | `AttributeKind`, `AttributeType`, `AttributeValue`, `AttributeTypeRegistry`, `DecimalValue` | Sebagian | Tipe serta registry casting tersedia, tetapi registry/type API dan seluruh tipe/perilaku Rails belum identik. |
+| [ActiveModel::VERSION](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/VERSION.html) | Versi crate di `Cargo.toml` | Sebagian | Versi crate ada di metadata Cargo; belum ada module/konstanta publik yang setara dengan `ActiveModel::VERSION`. |
+| [ActiveModel::Validations](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Validations.html) | `Validate`, `ValidationSet`, `ValidationRule`, validator dan options | Sebagian | Validator, context, strict result, custom validator, dan DSL tersedia. Registrasi class-level serta semua opsi Rails belum sepenuhnya identik. |
+
+## Class
+
+| API Rails | Padanan di `active_model_rs` | Status | Batas yang diketahui |
+|---|---|---|---|
+| [ActiveModel::EachValidator](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/EachValidator.html) | `ModelValidator<T>`, `validation_each` | Sebagian | Validator objek dan validasi per atribut tersedia; tidak mengikuti inheritance/configuration class Rails. |
+| [ActiveModel::Error](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Error.html) | `Error`, `ErrorDetail` | Sebagian | Detail, pesan, dan rendering tersedia; API object/error type Rails tidak persis sama. |
+| [ActiveModel::Errors](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Errors.html) | `Errors` | Sebagian | Add/query/delete/import/nested/full messages tersedia; beberapa method helper dan integrasi I18n Rails belum ada. |
+| [ActiveModel::ForbiddenAttributesError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/ForbiddenAttributesError.html) | `AttributeAssignmentError::ForbiddenAttributes` | Sebagian | Kondisi terlindungi dapat ditolak melalui error enum Rust, bukan exception class Rails. |
+| [ActiveModel::MissingAttributeError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/MissingAttributeError.html) | — | Belum ada | Tidak ada error khusus untuk membaca atribut yang tidak dipilih/tersedia; akses typed mengikuti kontrak atribut Rust. |
+| [ActiveModel::Name](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Name.html) | `ModelName` | Sebagian | Operasi nama inti tersedia, tetapi seluruh accessor/inflection Rails belum dipetakan. |
+| [ActiveModel::NestedError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/NestedError.html) | `NestedError` | Sebagian | Error dapat diimpor sebagai nested error; API delegasi Rails tidak seluruhnya tersedia. |
+| [ActiveModel::RangeError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/RangeError.html) | — | Belum ada | Tidak ada tipe error khusus dengan nama ini. Opsi range validasi menghasilkan error validasi biasa. |
+| [ActiveModel::StrictValidationFailed](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/StrictValidationFailed.html) | `StrictValidationError` | Sebagian | Kegagalan strict direpresentasikan sebagai nilai error dalam `Result`, bukan exception Rails. |
+| [ActiveModel::UnknownAttributeError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/UnknownAttributeError.html) | `AttributeError::UnknownAttribute` | Sebagian | Atribut tak dikenal direpresentasikan enum error Rust dengan konteks tipe/atribut. |
+| [ActiveModel::ValidationError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/ValidationError.html) | `ModelBuildError::Validation`, `Errors` | Sebagian | Build tervalidasi mengembalikan error dan koleksi errors; belum ada error class publik terpisah yang identik. |
+| [ActiveModel::Validator](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Validator.html) | `ModelValidator<T>` | Sebagian | Trait validator reusable tersedia; protokol lifecycle/configuration Ruby tidak tersedia. |
+
+## Ringkasan
+
+- **Padanan fungsional tersedia:** 0 API yang bentuknya benar-benar identik dengan Rails.
+- **Sebagian:** 26 API.
+- **Belum tersedia:** `ActiveModel::Lint`, `ActiveModel::MissingAttributeError`, dan `ActiveModel::RangeError`.
+
+Status “sebagian” disengaja: API Rust dapat menyediakan fungsi serupa tanpa menyalin bentuk runtime Ruby. Cakupan API dapat berubah; verifikasi ulang terhadap source dan examples saat menambah fitur.
+
+## Referensi
+
+- [Indeks Active Model Rails 8.1.4.1](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel.html)
+- [ActiveModel::API](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/API.html)
+- [ActiveModel::AttributeAssignment](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/AttributeAssignment.html)
+- [ActiveModel::Validations](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Validations.html)

@@ -62,6 +62,8 @@ Factory mengulang konfigurasi atribut, bukan instance model; `assign_attributes`
 
 `ActiveModelApi::from_attributes(None)` mengembalikan model default. Jika map diberikan, semua key di-assign lewat `AttributeAccess::assign_attributes`; model yang memakai `AttributeSet` mendapatkan casting dan assignment atomik dari schema.
 
+Untuk meniru `assign_attributes(name: ..., status: ...)` pada model yang sudah ada, panggil `assign_attributes(&map)` berulang kali. Key yang tidak dikirim pada assignment berikutnya tetap tidak berubah; contoh terverifikasi ada di `cargo run --example attribute_assignment`.
+
 `ActiveModelApi::from_parameters` menerima `AttributeParameters` dan menolak parameter yang belum dipermit, termasuk saat model diinisialisasi.
 
 Untuk komposisi beberapa model bertingkat, lihat [studi kasus relasi antar-model](./relasi_model.md). Child disimpan sebagai field struct bertipe Rust dan error dapat diimpor dengan prefix nested.

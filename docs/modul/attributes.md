@@ -23,6 +23,7 @@
 
 ```bash
 cargo run --example attributes
+cargo run --example attribute_assignment
 cargo run --example attribute_schema
 cargo run --example attribute_accessors
 cargo run --example mass_assignment_protection

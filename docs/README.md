@@ -4,6 +4,7 @@ Folder ini berisi panduan penggunaan crate dan source Rails Active Model yang me
 
 - [Panduan penggunaan](./PANDUAN_PENGGUNAAN.md)
 - [Dokumentasi setiap modul](./modul/README.md)
+- [Matriks parity API Rails Active Model 8.1.4.1](./RAILS_PARITY.md)
 - [Studi kasus per modul](./studi_kasus/README.md)
 - [Contoh runnable per modul](../README.md#examples)
 - [Dokumentasi API 5W1H](../DOCUMENTATION.md)

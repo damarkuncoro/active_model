@@ -170,6 +170,7 @@ Contoh runnable tersedia per modul:
 | `errors` | Koleksi dan full message error | `cargo run --example errors` |
 | `dirty` | AttributeTracker dan dirty tracking per key | `cargo run --example dirty` |
 | `attributes` | Casting, normalisasi, defaults, restore, dan commit | `cargo run --example attributes` |
+| `attribute_assignment` | Assignment bertahap ke atribut terdaftar, tanpa mengubah field lain | `cargo run --example attribute_assignment` |
 | `attribute_schema` | AttributeAccess, default factory, asal nilai, schema turunan, dan normalisasi pada validation lifecycle | `cargo run --example attribute_schema` |
 | `attribute_accessors` | Deklarasi schema, Default, AttributeAccess, serta getter/setter bertipe | `cargo run --example attribute_accessors` |
 | `attribute_aliases` | Alias getter/setter seperti `alias_attribute` | `cargo run --example attribute_aliases` |

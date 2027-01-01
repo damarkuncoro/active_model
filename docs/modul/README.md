@@ -2,6 +2,8 @@
 
 Halaman berikut menjelaskan setiap modul publik `active_model_rs` secara terpisah. Tiap halaman merangkum tujuan, API utama, contoh runnable, batas implementasi, dan hubungan ke modul lain.
 
+Untuk pemetaan seluruh module dan class publik Rails ke API crate ini, lihat [matriks parity Rails Active Model 8.1.4.1](../RAILS_PARITY.md).
+
 | Modul | Fokus | Example utama |
 |---|---|---|
 | [associations](./associations.md) | Typed foreign-key references dan explicit in-memory lookup | `associations`, `active_model_relationships` |
