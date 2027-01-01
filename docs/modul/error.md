@@ -14,6 +14,7 @@
 ## API inti
 
 - `Error::new` membuat error untuk atribut, kind, dan pesan.
+- `detail` mengubah satu error menjadi `ErrorDetail` berisi kind dan options.
 - `full_message` menghasilkan pesan dengan nama atribut yang di-humanize.
 - `matches` membandingkan subset opsi; `strict_matches` membandingkan opsi persis sambil mengabaikan opsi kontrol validasi.
 - `ErrorDetail` menyediakan representasi detail yang dapat diekspor.

@@ -22,7 +22,7 @@ Dokumen ini memetakan daftar module dan class publik Rails Active Model ke API `
 | [ActiveModel::Translation](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Translation.html) | `Translation`, `ValidationCatalog`, `ModelName` | Sebagian | Lookup model-level, katalog lokal, dan fallback locale tersedia; backend global, locale default aplikasi, pluralization, serta class inheritance tidak ada. |
 | [ActiveModel::Type](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Type.html) | `AttributeKind`, `AttributeType`, `AttributeValue`, `AttributeTypeRegistry`, `DecimalValue` | Sebagian | Tipe serta registry casting tersedia, tetapi registry/type API dan seluruh tipe/perilaku Rails belum identik. |
 | [ActiveModel::VERSION](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/VERSION.html) | `version::{STRING, MAJOR, MINOR, TINY, PRE}` | Sebagian | Konstanta dihasilkan dari metadata Cargo. `TINY` memetakan komponen patch; crate tidak menyediakan object `Gem::Version`. |
-| [ActiveModel::Validations](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Validations.html) | `Validate`, `ValidationSet`, `ValidationRule`, validator dan options | Sebagian | Validator, context, strict result, custom validator, dan DSL tersedia. Registrasi class-level serta semua opsi Rails belum sepenuhnya identik. |
+| [ActiveModel::Validations](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Validations.html) | `Validate`, `ValidationState`, `ValidationSet`, `ValidationRule`, validator dan options | Sebagian | Validator, `is_valid`/`is_invalid`, context, strict result, custom validator, dan DSL tersedia. Registrasi class-level serta semua opsi Rails belum sepenuhnya identik. |
 
 ## Class
 

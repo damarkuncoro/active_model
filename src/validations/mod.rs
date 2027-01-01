@@ -31,6 +31,7 @@ pub mod validation_options;
 pub mod validation_rule;
 /// Collections of validation rules.
 pub mod validation_set;
+mod validation_state;
 
 pub use acceptance::{
     validate_acceptance, validate_acceptance_values, validate_checkbox_acceptance,
@@ -74,6 +75,7 @@ pub use validation_error::ValidationError;
 pub use validation_options::{StrictValidationError, ValidationOptions, ValidationValueState};
 pub use validation_rule::{validation_each, ValidationRule};
 pub use validation_set::ValidationSet;
+pub use validation_state::ValidationState;
 
 /// Declares a type's rules once and wires them to `Validate` for all contexts.
 /// Rules can use `ValidationRule::on`, `when`, `unless`, and shared options.

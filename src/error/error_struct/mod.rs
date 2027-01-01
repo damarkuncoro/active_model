@@ -9,6 +9,7 @@ pub struct Error {
     pub options: HashMap<String, Value>,
 }
 
+mod detail;
 mod display;
 mod full_message;
 mod humanize;

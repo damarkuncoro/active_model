@@ -303,5 +303,6 @@ pub use validations::{
     DynamicNumericalityOptions, FormatOptions, HasLength, IsPresent, LengthOptions, ModelValidator,
     NumericalValue, NumericalityOptions, StrictValidationError, ToAcceptanceValue, Validate,
     ValidateWithCallbacks, ValidationCatalog, ValidationError, ValidationOptions, ValidationRule,
-    ValidationSet, ValidationValueState, VirtualAcceptanceAccess, VirtualAcceptanceAttribute,
+    ValidationSet, ValidationState, ValidationValueState, VirtualAcceptanceAccess,
+    VirtualAcceptanceAttribute,
 };

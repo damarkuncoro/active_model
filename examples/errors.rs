@@ -34,6 +34,7 @@ fn main() {
     let too_short = errors.where_kind("email", "too_short")[0];
     assert!(too_short.matches("email", Some("too_short"), &count));
     assert!(too_short.strict_matches("email", "too_short", &count));
+    assert_eq!(too_short.detail().error, "too_short");
     assert!(errors.strictly_added_with_options("email", "too_short", &count));
     assert!(errors.include_attribute("email"));
     println!(
