@@ -1,6 +1,6 @@
 use active_model_rs::{
-    ActiveModelApi, ActiveModelBuilder, AttributeKind, AttributeParameters, AttributeSet, Errors,
-    ModelBuildError, ModelFactory, Validate,
+    ActiveModelApi, ActiveModelBuilder, AttributeAssignmentError, AttributeKind,
+    AttributeParameters, AttributeSet, Errors, ModelBuildError, ModelFactory, Validate,
 };
 use serde_json::{json, Map};
 struct EmailContact {
@@ -59,6 +59,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Err(error) => error,
     };
     assert!(matches!(error, ModelBuildError::Validation(_)));
+
+    let unpermitted = AttributeParameters::unpermitted(attributes.clone());
+    assert!(matches!(
+        ActiveModelBuilder::<EmailContact>::default().assign_parameters(&unpermitted),
+        Err(AttributeAssignmentError::ForbiddenAttributes)
+    ));
+    assert!(matches!(
+        ModelFactory::<EmailContact>::default().assign_parameters(&unpermitted),
+        Err(AttributeAssignmentError::ForbiddenAttributes)
+    ));
 
     let factory = ModelFactory::<EmailContact>::new()
         .assign_parameters(&parameters)?
