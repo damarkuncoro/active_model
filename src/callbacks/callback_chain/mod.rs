@@ -25,6 +25,7 @@ impl<T> Default for CallbackChain<T> {
 mod after;
 mod after_if;
 mod around;
+mod around_if;
 mod before;
 mod before_if;
 mod run;

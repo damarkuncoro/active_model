@@ -25,6 +25,16 @@ fn main() {
         record.trace.push("around after");
         continued
     });
+    callbacks.around_if(
+        "create",
+        |record: &Record| !record.abort,
+        |record: &mut Record, next| {
+            record.trace.push("around_if before");
+            let continued = next(record);
+            record.trace.push("around_if after");
+            continued
+        },
+    );
     callbacks.after("create", |record: &mut Record| {
         record.trace.push("after");
     });
@@ -48,7 +58,9 @@ fn main() {
             "before",
             "before_if",
             "around before",
+            "around_if before",
             "action",
+            "around_if after",
             "around after",
             "after_if",
             "after"
