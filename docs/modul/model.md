@@ -22,6 +22,7 @@
 ```bash
 cargo run --example model
 cargo run --example email_contact
+cargo run --example active_model_relationships
 cargo run --example active_model_api
 cargo run --example active_model_api_edge_cases
 ```

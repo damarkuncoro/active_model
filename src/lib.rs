@@ -3,6 +3,8 @@
 //! Each feature is available from its own module, with the main traits also
 //! re-exported at the crate root and through [`prelude`].
 
+/// Typed in-memory association keys and lookup indexes.
+pub mod associations;
 /// Attribute storage helpers.
 pub mod attributes;
 /// Model lifecycle callback contracts.
@@ -28,6 +30,7 @@ pub mod serialization;
 /// Validation helpers and the `Validate` trait.
 pub mod validations;
 
+pub use associations::{AssociationIndex, BelongsTo, HasMany, HasOne};
 pub use attributes::{
     assign_parameters, AttributeAccess, AttributeAssignmentError, AttributeDefinition,
     AttributeError, AttributeKind, AttributeOrigin, AttributeParameters, AttributeSet,
@@ -236,7 +239,7 @@ pub use validations::{
     validate_numericality_with_options, validate_presence, validate_string_confirmation,
     validation_each, AcceptanceValue, ComparisonOptions, ConfirmationAccess, ConfirmationAttribute,
     DynamicComparisonOptions, DynamicLengthOptions, DynamicNumericalityOptions, FormatOptions,
-    HasLength, IsPresent, LengthOptions, NumericalValue, NumericalityOptions,
+    HasLength, IsPresent, LengthOptions, ModelValidator, NumericalValue, NumericalityOptions,
     StrictValidationError, ToAcceptanceValue, Validate, ValidateWithCallbacks, ValidationCatalog,
     ValidationOptions, ValidationRule, ValidationSet, ValidationValueState,
     VirtualAcceptanceAccess, VirtualAcceptanceAttribute,

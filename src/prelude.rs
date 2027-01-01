@@ -1,3 +1,4 @@
+pub use crate::associations::{AssociationIndex, BelongsTo, HasMany, HasOne};
 pub use crate::attributes::{
     AttributeAccess, AttributeDefinition, AttributeError, AttributeKind, AttributeOrigin,
     AttributeSet, AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue,
@@ -33,7 +34,7 @@ pub use crate::validations::{
     validate_numericality_with_options, validate_presence, validate_string_confirmation,
     validation_each, AcceptanceValue, ComparisonOptions, ConfirmationAccess, ConfirmationAttribute,
     DynamicComparisonOptions, DynamicLengthOptions, DynamicNumericalityOptions, FormatOptions,
-    HasLength, IsPresent, LengthOptions, NumericalValue, NumericalityOptions,
+    HasLength, IsPresent, LengthOptions, ModelValidator, NumericalValue, NumericalityOptions,
     StrictValidationError, ToAcceptanceValue, Validate, ValidateWithCallbacks, ValidationCatalog,
     ValidationOptions, ValidationRule, ValidationSet, ValidationValueState,
     VirtualAcceptanceAccess, VirtualAcceptanceAttribute,

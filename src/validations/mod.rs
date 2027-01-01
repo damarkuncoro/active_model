@@ -12,6 +12,8 @@ pub mod i18n;
 pub mod inclusion;
 /// Length checks for strings and collections.
 pub mod length;
+/// Reusable model-level validator objects.
+pub mod model_validator;
 /// Numeric boundary checks.
 pub mod numericality;
 /// Additional integer and parity numericality rules.
@@ -55,6 +57,7 @@ pub use length::{
     validate_length, validate_length_with_model, validate_length_with_options,
     DynamicLengthOptions, HasLength, LengthOptions, LengthTarget,
 };
+pub use model_validator::ModelValidator;
 pub use numericality::validate_numericality;
 pub use numericality_options::{
     cast_numeric_string, validate_numeric_string, validate_numericality_with_model,

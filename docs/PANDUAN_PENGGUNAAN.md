@@ -167,3 +167,4 @@ cargo test
 
 Lihat [dokumentasi API 5W1H](../DOCUMENTATION.md) untuk fungsi dan trait per modul.
 Contoh alur aplikasi ada di [studi kasus per modul](./studi_kasus/README.md).
+Relasi foreign-key in-memory dijelaskan di [modul associations](./modul/associations.md).

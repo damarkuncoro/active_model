@@ -20,6 +20,7 @@
 
 ```bash
 cargo run --example serialization
+cargo run --example active_model_relationships
 cargo run --example nested_serialization
 cargo run --example xml_serialization
 ```

@@ -17,6 +17,14 @@ flowchart TD
     AttributeParameters --> ModelBuilder
     AttributeParameters --> ActiveModelApi
     ActiveModelApi --> ApplicationModel
+    ApplicationModel --> BelongsTo
+    ApplicationModel --> HasOne
+    ApplicationModel --> HasMany
+    BelongsTo --> AssociationIndex
+    HasOne --> AssociationIndex
+    HasMany --> AssociationIndex
+    HasMany --> InverseForeignKey
+    AssociationIndex --> RelatedModel
     ModelBuilder --> ApplicationModel
     ModelFactory --> ApplicationModel
     ModelFactory --> ModelBuilder
@@ -44,6 +52,11 @@ Node pada diagram menunjukkan tipe atau kontrak. Panah berarti “menggunakan”
 | `AttributeSet` → `AttributeNormalizer` | 1 : 0..N | Normalizer hanya ada pada key yang dikonfigurasi. |
 | `AttributeParameters` → builder | 0..N parameter sets per builder | Setiap set harus dipermit sebelum masuk builder. |
 | `AttributeParameters` → `ActiveModelApi` | 0..1 : 0..1 per initialization | `from_parameters` memeriksa izin lalu membuat model secara langsung. |
+| `BelongsTo<T, K>` → target key | 0..1 : 1 | Menyimpan optional foreign key menuju target type `T`. |
+| `HasOne<T, K>` → target key | 0..1 : 1 | Alias typed untuk satu target key. |
+| `HasMany<T, K>` → target keys | 0..N : 0..N | Menyimpan child keys unik dan terurut. |
+| Association wrapper → `AssociationIndex<K, T>` | 0..N : 1 saat resolve | Lookup eksplisit mengembalikan target bila key tersedia. |
+| `HasMany` → inverse foreign key | 0..N : 0..N per sync call | `sync_inverse` mengisi inverse field melalui closure aplikasi untuk child yang ditemukan. |
 | `ValidationSet` → `ValidationRule` | 1 : 0..N | Satu set mengurutkan nol atau lebih rule. |
 | `ValidationRule` → `ValidationCatalog` | 0..N : 0..1 per rule | Rule dapat memakai satu catalog untuk label dan pesan locale. |
 | `Errors` → `ValidationError` | 1 : 0..N | Satu koleksi memuat nol atau lebih error. |
@@ -108,6 +121,10 @@ flowchart TD
 | `AttributeNormalizer` | Closure normalisasi yang terdaftar per key. |
 | `AttributeTypeRegistry` | Registry caster untuk tipe atribut kustom. |
 | `AttributeParameters` | Map input dengan status apakah key sudah dipermit. |
+| `BelongsTo<T, K>` / `HasOne<T, K>` | Optional key typed menuju satu target model. |
+| `HasMany<T, K>` | Daftar key typed untuk target model jamak. |
+| `AssociationIndex<K, T>` | Lookup map in-memory yang disediakan aplikasi; wrapper association serialize foreign key, bukan target. |
+| `InverseForeignKey` | Field target yang diisi oleh closure saat `HasMany::sync_inverse` dipanggil. |
 | `ActiveModelApi` | Membuat model default dari map atau permitted parameters. |
 | `ModelBuilder` | Assignment untuk satu instance yang akan dibangun. |
 | `ModelFactory` | Baseline atribut reusable untuk membangun instance baru. |

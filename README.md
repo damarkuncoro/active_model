@@ -122,6 +122,7 @@ Errors identify the stage that failed: unpermitted input returns `AttributeAssig
 
 ## Main modules
 
+- `associations`: typed foreign-key wrappers (`BelongsTo`, `HasOne`, `HasMany`), explicit in-memory lookup indexes (`AssociationIndex`), and Serde support for keys.
 - `validations`: presence, absence, acceptance, length, numericality, format, inclusion, exclusion, confirmation, and comparison helpers.
 - `errors`: collect errors, attach structured options, import nested errors, query by attribute, render localized full messages, or convert to a hash.
 - `dirty`: `AttributeTracker<T>` tracks one value; `AttributeSet` tracks changes per key. For model structs, implement the `Dirty` trait yourself.
@@ -164,6 +165,7 @@ Contoh runnable tersedia per modul:
 | `validations` | Validator langsung, comparison, dan numericality rules | `cargo run --example validations` |
 | `validation_contexts` | Rule set, context, kondisi, dan callback validation | `cargo run --example validation_contexts` |
 | `validation_options` | Opsi rule umum, pesan interpolasi, strict mode, target dinamis, numeric string, dan acceptance virtual | `cargo run --example validation_options` |
+| `validation_methods` | Padanan `validate`, `validates`, strict, reusable validator, dan per-attribute callback | `cargo run --example validation_methods` |
 | `validation_parity` | Keluaran validator Rust yang dibandingkan dengan Ruby ActiveModel | `scripts/validation_parity.sh` |
 | `errors` | Koleksi dan full message error | `cargo run --example errors` |
 | `dirty` | AttributeTracker dan dirty tracking per key | `cargo run --example dirty` |
@@ -175,6 +177,8 @@ Contoh runnable tersedia per modul:
 | `active_model_api` / `active_model_api_edge_cases` | Inisialisasi map, slice, values_at, dan kegagalan key tidak terdaftar | `cargo run --example active_model_api_edge_cases` |
 | `active_model_api_guide` | Alur EmailContact: assignment, to_model, naming, translation, validasi | `cargo run --example active_model_api_guide` |
 | `email_contact` | Form object tanpa database, builder/factory generik, strong parameters, dan validasi | `cargo run --example email_contact` |
+| `active_model_relationships` | Relasi struct model nested, validasi nested, dan error path bertingkat | `cargo run --example active_model_relationships` |
+| `associations` | Foreign-key references bertipe dan lookup `belongs_to`/`has_one`/`has_many` in-memory | `cargo run --example associations` |
 | `errors_dirty_edge_cases` | Metadata error dan Dirty API per attribute | `cargo run --example errors_dirty_edge_cases` |
 | `secure_password` / `secure_password_edge_cases` | BCrypt, autentikasi, dan validasi edge case | `cargo run --example secure_password_edge_cases` |
 | `naming` | ModelName dan infleksi dasar | `cargo run --example naming` |

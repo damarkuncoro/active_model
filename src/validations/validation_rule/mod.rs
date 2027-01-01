@@ -44,6 +44,7 @@ mod when;
 mod with_catalog;
 mod with_model_key;
 mod with_registered_attribute;
+mod with_validator;
 mod with_value_state;
 
 pub use validation_each::validation_each;
