@@ -34,6 +34,35 @@ mod apply_field_options_with_extra;
 mod apply_nested_options;
 
 pub trait ActiveModelSerializer: Serialize {
+    /// Returns the model's serialized attribute map, like Rails `serializable_hash`.
+    fn serializable_hash(&self) -> Result<Value, serde_json::Error> {
+        self.as_json()
+    }
+
+    /// Returns the serialized attribute map after applying top-level field filters.
+    fn serializable_hash_with(
+        &self,
+        options: SerializationOptions<'_>,
+    ) -> Result<Value, serde_json::Error> {
+        self.as_json_with(options)
+    }
+
+    /// Returns a serialized map with association filters and precomputed method values.
+    fn serializable_hash_with_options(
+        &self,
+        options: ExtendedSerializationOptions<'_>,
+    ) -> Result<Value, serde_json::Error> {
+        self.as_json_with_options(options)
+    }
+
+    /// Returns a serialized map with recursive filters for nested objects and arrays.
+    fn serializable_hash_with_nested_options(
+        &self,
+        options: NestedSerializationOptions<'_>,
+    ) -> Result<Value, serde_json::Error> {
+        self.as_json_with_nested_options(options)
+    }
+
     fn as_json(&self) -> Result<Value, serde_json::Error> {
         serde_json::to_value(self)
     }

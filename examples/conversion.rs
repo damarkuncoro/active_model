@@ -34,6 +34,22 @@ impl Conversion for NewBlogPost {
     }
 }
 
+struct CompositeKey;
+
+impl Conversion for CompositeKey {
+    fn is_persisted(&self) -> bool {
+        true
+    }
+
+    fn param_delimiter(&self) -> &str {
+        "/"
+    }
+
+    fn to_key(&self) -> Option<Vec<String>> {
+        Some(vec![String::from("team"), String::from("42")])
+    }
+}
+
 fn main() {
     let post = BlogPost { id: 42 };
     let name = ModelName::new("BlogPost");
@@ -44,4 +60,5 @@ fn main() {
     assert_eq!(post.to_param(), Some(String::from("42")));
     assert_eq!(EmptyKey.to_param(), None);
     assert_eq!(NewBlogPost.to_param(), None);
+    assert_eq!(CompositeKey.to_param().as_deref(), Some("team/42"));
 }

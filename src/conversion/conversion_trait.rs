@@ -11,12 +11,17 @@ pub trait Conversion {
             .then(|| self.to_key())
             .flatten()
             .filter(|key| !key.is_empty())
-            .map(|key| key.join("-"))
+            .map(|key| key.join(self.param_delimiter()))
     }
 
     /// Reports whether a key is eligible for URL parameters. Defaults to false.
     fn is_persisted(&self) -> bool {
         false
+    }
+
+    /// Delimiter used between key parts in `to_param`; defaults to `-`.
+    fn param_delimiter(&self) -> &str {
+        "-"
     }
 
     fn to_key(&self) -> Option<Vec<String>>;

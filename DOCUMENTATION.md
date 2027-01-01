@@ -145,7 +145,7 @@ fn main() {
 | `ActiveModelName::model_name` | Menghubungkan tipe dengan `ModelName` | Menyediakan nama model pada trait | Implementor model | Saat memakai `ActiveModel` | `naming::ActiveModelName` | Kembalikan `ModelName` dari method statis |
 | `Conversion::to_key` | Menyediakan key record opsional | Menentukan identitas model | Implementor model | Saat menghasilkan param atau status persisted | `conversion::Conversion` | Kembalikan `Option<Vec<String>>` |
 | `Conversion::to_model` | Mengembalikan representasi model objek itu sendiri | Mendukung helper yang meminta model interface | Pemakai model | Saat meneruskan objek sebagai model | `conversion::Conversion` | Default method meminjam `self` |
-| `is_persisted` / `to_param` / `to_partial_path` | Menentukan kelayakan key untuk parameter URL atau partial path | Menyesuaikan konversi route dengan status model | Implementor dan pemakai model | Saat membentuk route/view path | Default method `Conversion` | `is_persisted` default `false`; `to_param` menggabungkan key non-kosong hanya bila persisted |
+| `is_persisted` / `param_delimiter` / `to_param` / `to_partial_path` | Menentukan kelayakan key dan format parameter URL | Menyesuaikan konversi route dengan status model | Implementor dan pemakai model | Saat membentuk route/view path | Default method `Conversion` | `is_persisted` default `false`; delimiter default `-`; `to_param` menggabungkan key non-kosong hanya bila persisted |
 | `persisted` / `is_new_record` | Menentukan status record dari key | Membantu alur model | Pemakai model | Saat menentukan status record | `model::ActiveModel` | Key non-kosong berarti persisted |
 | `validate_and_save` | Memvalidasi lalu menerapkan perubahan jika valid | Menyediakan langkah model tingkat tinggi | Pemakai model | Sebelum persistence aplikasi | `model::ActiveModel` | Memanggil errors; sukses menjalankan `changes_applied`, bukan database write |
 
@@ -154,6 +154,7 @@ fn main() {
 | API | Apa | Mengapa | Siapa | Kapan | Di mana | Bagaimana |
 |---|---|---|---|---|---|---|
 | `ActiveModelSerializer::as_json` | Mengubah `Serialize` ke `serde_json::Value` | Mendapat representasi JSON | Pemakai model | Saat membentuk response atau payload | `serialization` | `serde_json::to_value` |
+| `serializable_hash` / `serializable_hash_with` | Menghasilkan map atribut terserialisasi seperti ActiveModel Ruby | Menyediakan nama API serialization Rails di Rust | Pemakai model | Saat membentuk payload atau memilih field | `ActiveModelSerializer` | Alias ke JSON value, dengan opsi `only`/`except` pada variant `_with` |
 | `to_json_string` | Mengubah `Serialize` ke string JSON | Menulis atau mengirim JSON | Pemakai model | Saat butuh teks JSON | `ActiveModelSerializer` | `serde_json::to_string` |
 | `as_json_with` / `to_json_string_with` | Menyaring field dengan `only` dan `except` | Membatasi field yang dikeluarkan | Pemakai model | Saat membuat payload subset | `ActiveModelSerializer` | Berikan `SerializationOptions`; filter berlaku pada object teratas |
 | `ExtendedSerializationOptions` / `NestedSerializationOptions` | Menyaring nested object/array dan menambah output method | Menyediakan serialisasi asosiasi bertingkat | Pemakai model | Saat membangun JSON response | `ActiveModelSerializer` | Berikan opsi rekursif serta nilai method yang sudah dihitung |
