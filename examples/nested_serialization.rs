@@ -80,6 +80,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         include: &directory_include,
         methods: &[],
     })?;
+    assert_eq!(
+        directory.serializable_hash_with_nested_options(NestedSerializationOptions {
+            fields: SerializationOptions::default(),
+            include: &directory_include,
+            methods: &[],
+        })?,
+        recursive_json
+    );
     println!("Recursive nested JSON: {recursive_json}");
 
     let mut submitted = Map::<String, Value>::new();

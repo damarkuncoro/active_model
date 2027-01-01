@@ -106,9 +106,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     catalog.insert_model_message("en", "email_contact", "blank", "must be provided");
     catalog.insert_attribute_message("en", "email_contact", "email", "blank", "is required");
     catalog.insert_model_attribute_name("en", "email_contact", "email", "Email address");
+    catalog.insert_model_name("en", "email_contact", "Email inquiry");
     println!(
         "Human name: {}",
         catalog.human_attribute_name_for_model("en", "email_contact", "email")
+    );
+    assert_eq!(
+        catalog.human_model_name("en", "email_contact", &EmailContact::model_name().human),
+        "Email inquiry"
     );
 
     let empty = EmailContact::from_attributes(None)?;

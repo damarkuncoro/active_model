@@ -33,6 +33,7 @@ Rails menggunakan `EmailContact` untuk memperlihatkan assignment, `to_model`, na
 - `Conversion::to_model` mengembalikan referensi ke objek yang sama.
 - `ActiveModelName` memberi model name `EmailContact`.
 - `ValidationCatalog::human_attribute_name_for_model` memakai nama atribut model-scoped, dengan fallback nama locale global lalu humanize.
+- `ValidationCatalog::human_model_name` membaca terjemahan nama model per locale dengan nama human `ModelName` sebagai fallback.
 - `Validate` meloloskan contact lengkap dan menghasilkan tiga full message untuk contact kosong.
 - `deliver` mengantrekan pesan hanya saat valid; input kosong mengembalikan tiga error dan tidak diteruskan.
 
