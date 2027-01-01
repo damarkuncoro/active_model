@@ -1,7 +1,7 @@
 //! BCrypt-backed password storage and authentication helpers.
 
-mod authenticate;
 mod access;
+mod authenticate;
 mod challenge;
 mod confirmation;
 mod default;
@@ -14,5 +14,5 @@ mod state;
 mod validate;
 mod with_cost;
 
-pub use state::SecurePassword;
 pub use access::SecurePasswordAccess;
+pub use state::SecurePassword;
