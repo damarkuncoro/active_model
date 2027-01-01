@@ -6,7 +6,7 @@ use crate::validations::Validate;
 
 pub trait ActiveModel: ActiveModelName + Validate + Dirty + Conversion {
     fn persisted(&self) -> bool {
-        self.to_key().map(|k| !k.is_empty()).unwrap_or(false)
+        Conversion::is_persisted(self)
     }
 
     fn is_new_record(&self) -> bool {

@@ -147,7 +147,7 @@ fn main() {
 | `Conversion::to_key` | Menyediakan key record opsional | Menentukan identitas model | Implementor model | Saat menghasilkan param atau status persisted | `conversion::Conversion` | Kembalikan `Option<Vec<String>>` |
 | `Conversion::to_model` | Mengembalikan representasi model objek itu sendiri | Mendukung helper yang meminta model interface | Pemakai model | Saat meneruskan objek sebagai model | `conversion::Conversion` | Default method meminjam `self` |
 | `is_persisted` / `param_delimiter` / `to_param` / `to_partial_path` | Menentukan kelayakan key, format parameter URL, dan path partial | Menyesuaikan konversi route dengan status serta naming model | Implementor dan pemakai model | Saat membentuk route/view path | Default method `Conversion` | `is_persisted` default `false`; delimiter default `-`; `to_partial_path` memakai `ActiveModelName`; gunakan `_for` untuk nama eksplisit |
-| `persisted` / `is_new_record` | Menentukan status record dari key | Membantu alur model | Pemakai model | Saat menentukan status record | `model::ActiveModel` | Key non-kosong berarti persisted |
+| `persisted` / `is_new_record` | Menentukan status record dari conversion hook | Menjaga status model dan URL conversion tetap selaras | Pemakai model | Saat menentukan status record | `model::ActiveModel` | Default membaca `Conversion::is_persisted`; implementor dapat menentukan status domain |
 | `validate_and_save` | Memvalidasi lalu menerapkan perubahan jika valid | Menyediakan langkah model tingkat tinggi | Pemakai model | Sebelum persistence aplikasi | `model::ActiveModel` | Memanggil errors; sukses menjalankan `changes_applied`, bukan database write |
 
 ## 5. Serialization dan callbacks

@@ -61,7 +61,7 @@ fn main() {
 - `ModelName::with_namespaced_inflections` menggabungkan namespace dengan plural irregular eksplisit, misalnya `Admin::Person` menjadi collection `admin/people` dan route `people`.
 - `Conversion::to_key` menentukan identitas, sedangkan `is_persisted` menentukan apakah key boleh dipakai; default `to_param` menghasilkan `None` untuk model baru atau key kosong dan memakai delimiter `-` yang dapat dioverride lewat `param_delimiter`.
 - `Conversion::to_model` mengembalikan referensi ke objek yang sama, seperti `ActiveModel::Conversion#to_model`.
-- `persisted` dan `is_new_record` menyimpulkan status dari ada/tidaknya key.
+- `persisted` dan `is_new_record` memakai status yang sama dengan `Conversion::is_persisted`, sehingga route parameter dan lifecycle tidak bertentangan.
 - `validate_and_save` memvalidasi dan memanggil `changes_applied` jika valid.
 
 `validate_and_save` tidak menyimpan data ke database. Implementasi trait `Dirty` di contoh ini juga sengaja statis; aplikasi nyata perlu menghubungkannya dengan field yang dilacak.
