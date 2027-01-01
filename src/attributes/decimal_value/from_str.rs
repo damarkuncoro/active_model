@@ -1,15 +1,5 @@
-use std::fmt;
+use super::DecimalValue;
 use std::str::FromStr;
-
-/// Exact decimal text value that avoids converting through binary floating point.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub struct DecimalValue(String);
-
-impl DecimalValue {
-    pub fn as_str(&self) -> &str {
-        &self.0
-    }
-}
 
 impl FromStr for DecimalValue {
     type Err = &'static str;
@@ -30,11 +20,5 @@ impl FromStr for DecimalValue {
             return Err("expected a decimal number");
         }
         Ok(Self(value.to_owned()))
-    }
-}
-
-impl fmt::Display for DecimalValue {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str(&self.0)
     }
 }
