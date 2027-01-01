@@ -107,6 +107,59 @@ macro_rules! declare_attribute_aliases {
 /// The model type must be a struct with an `attributes: AttributeSet` field.
 #[macro_export]
 macro_rules! declare_model_attributes {
+    ($model:ty, builder $builder:ident, { $($attribute:ident : $value_type:ty => $getter:ident, $setter:ident, $kind:expr, $default:expr;)* }) => {
+        $crate::declare_model_attributes!($model, {
+            $($attribute: $value_type => $getter, $setter, $kind, $default;)*
+        });
+
+        pub struct $builder {
+            $($attribute: Option<$value_type>,)*
+        }
+
+        impl ::std::default::Default for $builder {
+            fn default() -> Self {
+                Self { $($attribute: None,)* }
+            }
+        }
+
+        impl $builder {
+            $(
+                pub fn $attribute(mut self, value: impl Into<$value_type>) -> Self {
+                    self.$attribute = Some(value.into());
+                    self
+                }
+            )*
+
+            pub fn build(self) -> Result<$model, $crate::AttributeError> {
+                let mut model = <$model>::default();
+                $(
+                    if let Some(value) = self.$attribute {
+                        model.$setter(value)?;
+                    }
+                )*
+                Ok(model)
+            }
+
+            pub fn build_validated(self) -> Result<$model, $crate::ModelBuildError>
+            where
+                $model: $crate::Validate,
+            {
+                let model = self.build().map_err($crate::ModelBuildError::Attribute)?;
+                let errors = $crate::Validate::errors(&model);
+                if errors.is_empty() {
+                    Ok(model)
+                } else {
+                    Err($crate::ModelBuildError::Validation(errors))
+                }
+            }
+        }
+
+        impl $model {
+            pub fn builder() -> $builder {
+                <$builder>::default()
+            }
+        }
+    };
     ($model:ty, { $($attribute:ident : $value_type:ty => $getter:ident, $setter:ident, $kind:expr, $default:expr;)* }) => {
         impl ::std::default::Default for $model {
             fn default() -> Self {

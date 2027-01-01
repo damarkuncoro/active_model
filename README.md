@@ -81,13 +81,13 @@ fn main() {
 This example uses a model with no database dependency. Attribute accessors and the presence rule are declared once, then the generic builder assigns values and validates the model.
 
 ```rust
-use active_model_rs::{ActiveModelBuilder, AttributeKind, AttributeSet, ModelFactory};
+use active_model_rs::{AttributeKind, AttributeSet, ModelFactory};
 
 struct EmailContact {
     attributes: AttributeSet,
 }
 
-active_model_rs::declare_model_attributes!(EmailContact, {
+active_model_rs::declare_model_attributes!(EmailContact, builder EmailContactBuilder, {
     name: String => name, set_name, AttributeKind::String, None;
     email: String => email, set_email, AttributeKind::String, None;
     message: String => message, set_message, AttributeKind::String, None;
@@ -98,10 +98,10 @@ active_model_rs::declare_model_validations!(EmailContact, {
 });
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let contact = ActiveModelBuilder::<EmailContact>::default()
-        .set_attribute("name", "David")
-        .set_attribute("email", "david@example.com")
-        .set_attribute("message", "Hello World")
+    let contact = EmailContact::builder()
+        .name("David")
+        .email("david@example.com")
+        .message("Hello World")
         .build_validated()?;
 
     assert_eq!(contact.name().as_deref(), Some("David"));
@@ -116,7 +116,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-`ActiveModelBuilder` and `ModelFactory` accept any model that implements `ActiveModelApi`; validated build methods also require `Validate`. Assignment checks the registered attribute schema and casts values before validation.
+The `builder EmailContactBuilder` declaration generates a field-typed builder, so misspelled field names are compile errors. `ActiveModelBuilder` remains available for dynamic maps and runtime attribute names. Both it and `ModelFactory` work with any model implementing `ActiveModelApi`; validated build methods also require `Validate`. Assignment checks the registered schema and casts values before validation.
 
 ## Main modules
 

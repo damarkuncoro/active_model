@@ -99,7 +99,7 @@ Jalankan demonstrasi lengkap dengan `cargo run --example attribute_schema`.
 - `inherit_schema` menyalin definisi attribute dan normalizer dari schema induk. Pemanggilannya eksplisit karena Rust tidak punya pewarisan class dinamis.
 - `AttributeAccess` menyediakan akses model dan mass assignment berbasis nama key, termasuk `attribute_names()` yang mengembalikan nama schema terurut.
 - `declare_attribute_accessors!` menghasilkan getter/setter bertipe statis yang memakai casting `AttributeSet`; jalankan `cargo run --example attribute_accessors`.
-- `declare_model_attributes!` menggabungkan schema, `Default`, `AttributeAccess`, dan accessor bertipe dalam deklarasi yang sama.
+- `declare_model_attributes!` menggabungkan schema, `Default`, `AttributeAccess`, dan accessor bertipe dalam deklarasi yang sama. Bentuk `builder BuilderName` juga menghasilkan fluent builder yang hanya menerima field terdaftar.
 - `declare_attribute_aliases!` menghasilkan alias accessor statis yang meneruskan ke getter/setter utama; jalankan `cargo run --example attribute_aliases`.
 - `type_for_attribute` dan `type_name_for_attribute` membaca tipe yang terdaftar.
 - `AttributeSet::normalize_with` mendaftarkan normalizer yang diterapkan saat typed assignment. Hubungkan ke validasi dengan mengimplementasikan `Callbacks::normalize_attributes` dan memanggil `normalize_registered_attributes`.

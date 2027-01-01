@@ -7,7 +7,7 @@ struct EmailContact {
     attributes: AttributeSet,
 }
 
-active_model_rs::declare_model_attributes!(EmailContact, {
+active_model_rs::declare_model_attributes!(EmailContact, builder EmailContactBuilder, {
     name: String => name, set_name, AttributeKind::String, None;
     email: String => email, set_email, AttributeKind::String, None;
     message: String => message, set_message, AttributeKind::String, None;
@@ -37,9 +37,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         (String::from("email"), json!("david@example.com")),
     ]);
     let parameters = AttributeParameters::unpermitted(attributes.clone()).permit(["name", "email"]);
-    let email_contact = ActiveModelBuilder::<EmailContact>::new()
-        .assign_parameters(&parameters)?
-        .set_attribute("message", "Hello World")
+    let email_contact = EmailContact::builder()
+        .name("David")
+        .email("david@example.com")
+        .message("Hello World")
         .build_validated()?;
     assert!(email_contact.is_valid());
     assert_eq!(email_contact.name().as_deref(), Some("David"));

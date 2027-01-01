@@ -21,15 +21,16 @@ Macro validasi menerima `presence: ["name", "email", "message"]` untuk deklarasi
 Ruby `EmailContact.new(name: ..., email: ..., message: ...)` dapat ditulis dengan builder agar assignment Rust tetap mudah dibaca. Rust tidak memiliki keyword arguments, jadi nama method builder menunjukkan field yang diisi. Getter atribut tetap statis:
 
 ```rust
-let email_contact = ActiveModelBuilder::<EmailContact>::new()
-    .assign_attributes(&attributes)
-    .set_attribute("message", "Hello World")
+let email_contact = EmailContact::builder()
+    .name("David")
+    .email("david@example.com")
+    .message("Hello World")
     .build_validated()?;
 
 assert_eq!(email_contact.name().as_deref(), Some("David"));
 ```
 
-`ActiveModelBuilder<M>` berada di crate dan dapat digunakan untuk semua model yang mengimplementasikan `ActiveModelApi`; tidak perlu membuat builder khusus setiap model. `assign_attributes` menerima map bulk, sedangkan `set_attribute` menambah atau menimpa satu nilai. `.build()` mengembalikan error schema/casting, sementara `.build_validated()` juga menjalankan `Validate` dan mengembalikan `ModelBuildError::Validation` bila model tidak valid. Untuk inisialisasi map langsung tanpa builder, gunakan `EmailContact::from_attributes(Some(&attributes))?`.
+Gunakan bentuk `declare_model_attributes!(..., builder EmailContactBuilder, ...)` untuk menghasilkan builder bertipe per schema. Field seperti `.name(...)` dan `.email(...)` diperiksa compiler. Untuk map atau nama atribut dinamis, `ActiveModelBuilder<M>` tetap tersedia; `assign_attributes` menerima map bulk dan `set_attribute` menambah atau menimpa satu nilai. `.build()` memeriksa schema/casting, sedangkan `.build_validated()` juga menjalankan `Validate`. Untuk inisialisasi map langsung, gunakan `EmailContact::from_attributes(Some(&attributes))?`.
 Jika model memakai validasi context, gunakan `.build_validated_with_context(Some("create"))`; factory menyediakan method dengan nama yang sama untuk baseline reusable.
 
 Input yang datang dari form dapat diteruskan sebagai strong parameters. Panggil `.permit(...)` sebelum `assign_parameters`; builder dan factory menolak parameter yang belum dipermit:
