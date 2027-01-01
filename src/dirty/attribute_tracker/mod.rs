@@ -8,6 +8,7 @@ pub struct AttributeTracker<T> {
 mod change;
 mod changes_applied;
 mod get;
+mod get_mut;
 mod is_changed;
 mod new;
 mod original;

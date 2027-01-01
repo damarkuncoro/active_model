@@ -23,6 +23,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("Change: {:?}", title.change());
     title.changes_applied();
 
+    let mut tags = AttributeTracker::new(vec![String::from("rust")]);
+    tags.get_mut().push(String::from("active-model"));
+    assert!(tags.is_changed());
+    assert_eq!(
+        tags.change(),
+        Some((
+            &vec![String::from("rust")],
+            &vec![String::from("rust"), String::from("active-model")]
+        ))
+    );
+
     let mut attributes = AttributeSet::new();
     attributes.register("status", AttributeKind::String, Some(json!("draft")))?;
     attributes.assign("status", json!("published"))?;

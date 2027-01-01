@@ -36,6 +36,7 @@ fn main() {
 
 - `new`, `get`, `original`, dan `set` mengakses nilai dan nilai awal.
 - `is_changed` dan `change` membaca status perubahan.
+- `get_mut` menandai nilai sebelum perubahan in-place; `set_will_change` juga tersedia untuk penandaan manual.
 - `changes_applied` menetapkan nilai saat ini sebagai nilai awal baru.
 - `restore` mengembalikan nilai saat ini ke nilai awal.
 - `AttributeSet::changes`, `changed_values`, `attribute_was`, dan `attribute_change` menyediakan nilai perubahan per attribute.
