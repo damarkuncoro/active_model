@@ -22,4 +22,4 @@ cargo run --example naming
 cargo run --example active_model_api_guide
 ```
 
-`ModelName` tidak menjalankan pluralization locale penuh Rails I18n. Lihat [studi kasus model lifecycle](../studi_kasus/model_lifecycle.md).
+Infleksi default mencakup aturan English umum, sejumlah kata tak beraturan, dan kata tak terhitung. Gunakan `with_inflections` untuk aturan domain khusus. Pluralisasi seluruh locale dan seluruh database aturan Active Support belum dicakup. Lihat [studi kasus model lifecycle](../studi_kasus/model_lifecycle.md).

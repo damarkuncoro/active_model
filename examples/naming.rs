@@ -10,6 +10,10 @@ fn main() {
     let person = ModelName::with_inflections("Person", "person", "people");
     assert_eq!(person.route_key, "people");
     println!("Irregular plural route: {}", person.route_key);
+    assert_eq!(ModelName::new("Person").plural, "people");
+    assert_eq!(ModelName::new("Child").plural, "children");
+    assert_eq!(ModelName::new("Sheep").plural, "sheep");
+    assert_eq!(ModelName::new("Boy").plural, "boys");
 
     let series = ModelName::with_inflections("Series", "series", "series");
     assert_eq!(series.route_key, "series_index");
