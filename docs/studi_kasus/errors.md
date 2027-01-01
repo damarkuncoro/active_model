@@ -57,4 +57,4 @@ fn main() {
 
 Pesan validasi dapat memakai locale melalui `ValidationCatalog` dan `full_messages_in`; nested errors dapat diimpor melalui `Errors::import`.
 
-`errors_struct.rs` menyimpan tipe dan mendaftarkan modul metode. Setiap operasi koleksi error berada pada file sendiri di `src/errors/errors_struct/`; metode publik `Errors` tetap sama.
+`errors_struct/mod.rs` menyimpan tipe dan mendaftarkan modul metode. Setiap operasi koleksi error berada pada file sendiri di `src/errors/errors_struct/`; metode publik `Errors` tetap sama.
