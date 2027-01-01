@@ -8,6 +8,12 @@
 
 ## Contoh satu atribut
 
+Padanan `Person` dari Rails, termasuk `changed`, `changes`, `save`, dan `previous_changes`, tersedia sebagai contoh runnable:
+
+```bash
+cargo run --example person_dirty
+```
+
 ```rust
 use active_model_rs::AttributeTracker;
 

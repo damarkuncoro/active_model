@@ -19,6 +19,7 @@
 - `AttributeSet` melacak dirty state per key dan menyimpan `previous_changes` setelah perubahan diterapkan.
 
 ```bash
+cargo run --example person_dirty
 cargo run --example dirty
 cargo run --example attributes
 cargo run --example errors_dirty_edge_cases
