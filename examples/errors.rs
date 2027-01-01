@@ -9,6 +9,7 @@ fn main() {
 
     println!("Field errors: {:?}", errors.on("email"));
     println!("Full messages: {:?}", errors.full_messages());
+    assert_eq!(errors.messages(), errors.to_hash());
     println!("Grouped errors: {:?}", errors.to_hash());
     println!("Problem fields: {:?}", errors.attribute_names());
     println!("Email is invalid? {}", errors.added("email", "invalid"));

@@ -27,6 +27,7 @@ mod include_attribute;
 mod inner;
 mod is_empty;
 mod len;
+mod messages;
 mod messages_for;
 mod new;
 mod on;
