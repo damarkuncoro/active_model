@@ -3,6 +3,7 @@
 mod authenticate;
 mod challenge;
 mod confirmation;
+mod default;
 mod digest;
 mod new;
 mod password;

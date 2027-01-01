@@ -1,6 +1,7 @@
+use apply_extended_options::apply_extended_options;
+use apply_nested_options::apply_nested_options;
 use serde::Serialize;
 use serde_json::Value;
-use std::collections::HashSet;
 
 /// Field selection options for JSON serialization.
 #[derive(Debug, Clone, Copy, Default)]
@@ -27,6 +28,11 @@ pub struct NestedSerializationOptions<'a> {
     pub methods: &'a [(&'a str, Value)],
 }
 
+mod apply_extended_options;
+mod apply_field_options;
+mod apply_field_options_with_extra;
+mod apply_nested_options;
+
 pub trait ActiveModelSerializer: Serialize {
     fn as_json(&self) -> Result<Value, serde_json::Error> {
         serde_json::to_value(self)
@@ -44,11 +50,18 @@ pub trait ActiveModelSerializer: Serialize {
         };
 
         if let Some(only) = options.only {
-            let allowed = only.iter().copied().collect::<HashSet<_>>();
+            let allowed = only
+                .iter()
+                .copied()
+                .collect::<std::collections::HashSet<_>>();
             object.retain(|key, _| allowed.contains(key.as_str()));
         }
         if !options.except.is_empty() {
-            let excluded = options.except.iter().copied().collect::<HashSet<_>>();
+            let excluded = options
+                .except
+                .iter()
+                .copied()
+                .collect::<std::collections::HashSet<_>>();
             object.retain(|key, _| !excluded.contains(key.as_str()));
         }
         Ok(value)
@@ -93,81 +106,6 @@ pub trait ActiveModelSerializer: Serialize {
         options: NestedSerializationOptions<'_>,
     ) -> Result<String, serde_json::Error> {
         serde_json::to_string(&self.as_json_with_nested_options(options)?)
-    }
-}
-
-fn apply_nested_options(value: &mut Value, options: NestedSerializationOptions<'_>) {
-    match value {
-        Value::Object(object) => {
-            for (name, nested_options) in options.include {
-                if let Some(nested) = object.get_mut(*name) {
-                    apply_nested_options(nested, *nested_options);
-                }
-            }
-            for (name, method_value) in options.methods {
-                object.insert((*name).to_owned(), method_value.clone());
-            }
-        }
-        Value::Array(items) => items
-            .iter_mut()
-            .for_each(|item| apply_nested_options(item, options)),
-        _ => {}
-    }
-    let included = options
-        .include
-        .iter()
-        .map(|(name, _)| *name)
-        .chain(options.methods.iter().map(|(name, _)| *name))
-        .collect::<Vec<_>>();
-    apply_field_options_with_extra(value, options.fields, &included);
-}
-
-fn apply_extended_options(value: &mut Value, options: ExtendedSerializationOptions<'_>) {
-    if let Value::Object(object) = value {
-        for (name, nested_options) in options.include {
-            if let Some(nested) = object.get_mut(*name) {
-                apply_field_options(nested, *nested_options);
-            }
-        }
-        for (name, method_value) in options.methods {
-            object.insert((*name).to_owned(), method_value.clone());
-        }
-    }
-}
-
-fn apply_field_options(value: &mut Value, options: SerializationOptions<'_>) {
-    apply_field_options_with_extra(value, options, &[]);
-}
-
-fn apply_field_options_with_extra(
-    value: &mut Value,
-    options: SerializationOptions<'_>,
-    included: &[&str],
-) {
-    match value {
-        Value::Object(object) => {
-            if let Some(only) = options.only {
-                let allowed = only
-                    .iter()
-                    .copied()
-                    .chain(included.iter().copied())
-                    .collect::<HashSet<_>>();
-                object.retain(|key, _| allowed.contains(key.as_str()));
-            }
-            if !options.except.is_empty() {
-                let excluded = options
-                    .except
-                    .iter()
-                    .copied()
-                    .filter(|key| !included.contains(key))
-                    .collect::<HashSet<_>>();
-                object.retain(|key, _| !excluded.contains(key.as_str()));
-            }
-        }
-        Value::Array(items) => items
-            .iter_mut()
-            .for_each(|item| apply_field_options_with_extra(item, options, included)),
-        _ => {}
     }
 }
 
