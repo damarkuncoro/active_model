@@ -18,16 +18,19 @@ cargo run --example active_model_api_guide
 `email_contact` adalah padanan ringkas untuk guide Ruby `EmailContact`: macro mendaftarkan field dan accessor, `ActiveModelApi::from_attributes` mengisi model, `Validate` memeriksa presence, dan `deliver` mengembalikan error bila model tidak valid.
 Macro validasi menerima `presence: ["name", "email", "message"]` untuk deklarasi presence singkat pada model yang mengimplementasikan `AttributeAccess`.
 
-Ruby `EmailContact.new(name: ..., email: ..., message: ...)` dipadankan dengan constructor bertipe Rust. Rust tidak memiliki keyword arguments, jadi field diberikan ke parameter constructor sesuai urutan deklarasinya. Pembacaan atribut memakai getter statis:
+Ruby `EmailContact.new(name: ..., email: ..., message: ...)` dapat ditulis dengan builder agar assignment Rust tetap mudah dibaca. Rust tidak memiliki keyword arguments, jadi nama method builder menunjukkan field yang diisi. Getter atribut tetap statis:
 
 ```rust
-let mut email_contact = EmailContact::new("David", "david@example.com", "Hello World")?;
+let email_contact = ActiveModelBuilder::<EmailContact>::new()
+    .set_attribute("name", "David")
+    .set_attribute("email", "david@example.com")
+    .set_attribute("message", "Hello World")
+    .build()?;
 
 assert_eq!(email_contact.name().as_deref(), Some("David"));
-email_contact.set_name("David".to_owned())?;
 ```
 
-`.name()` dan `.set_name(...)` dibuat oleh `declare_model_attributes!`. Untuk mass assignment dari input map, gunakan `EmailContact::from_attributes(Some(&attributes))?`; ini berguna saat nilai datang dari form atau JSON.
+`ActiveModelBuilder<M>` berada di crate dan dapat digunakan untuk semua model yang mengimplementasikan `ActiveModelApi`; tidak perlu membuat builder khusus setiap model. Nama atribut dan tipe nilai diperiksa ketika `.build()` mengisi schema model. Untuk mass assignment dari input map, gunakan `EmailContact::from_attributes(Some(&attributes))?`; ini berguna saat nilai datang dari form atau JSON.
 
 `ActiveModelApi::from_attributes(None)` mengembalikan model default. Jika map diberikan, semua key di-assign lewat `AttributeAccess::assign_attributes`; model yang memakai `AttributeSet` mendapatkan casting dan assignment atomik dari schema.
 

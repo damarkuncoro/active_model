@@ -1,5 +1,5 @@
 use active_model_rs::{
-    ActiveModelApi, AttributeError, AttributeKind, AttributeSet, Errors, Validate,
+    ActiveModelApi, ActiveModelBuilder, AttributeKind, AttributeSet, Errors, Validate,
 };
 struct EmailContact {
     attributes: AttributeSet,
@@ -16,18 +16,6 @@ active_model_rs::declare_model_validations!(EmailContact, {
 });
 
 impl EmailContact {
-    fn new(
-        name: impl Into<String>,
-        email: impl Into<String>,
-        message: impl Into<String>,
-    ) -> Result<Self, AttributeError> {
-        let mut contact = Self::default();
-        contact.set_name(name.into())?;
-        contact.set_email(email.into())?;
-        contact.set_message(message.into())?;
-        Ok(contact)
-    }
-
     fn deliver(&self) -> Result<String, Errors> {
         let errors = self.errors();
         if errors.is_empty() {
@@ -42,8 +30,11 @@ impl EmailContact {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let mut email_contact = EmailContact::new("David", "david@example.com", "Hello World")?;
-    email_contact.set_name("David".to_owned())?;
+    let email_contact = ActiveModelBuilder::<EmailContact>::new()
+        .set_attribute("name", "David")
+        .set_attribute("email", "david@example.com")
+        .set_attribute("message", "Hello World")
+        .build()?;
     assert!(email_contact.is_valid());
     assert_eq!(email_contact.name().as_deref(), Some("David"));
     println!("Name: {}", email_contact.name().unwrap_or_default());
