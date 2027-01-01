@@ -51,10 +51,13 @@ let factory = ModelFactory::<EmailContact>::new()
 
 let contact = factory.build_validated()?;
 let overrides = Map::from_iter([(String::from("email"), json!("other@example.com"))]);
-let contact_with_override = factory.build_validated_with(&overrides)?;
+let contact_with_override = factory
+    .builder()
+    .assign_attributes(&overrides)
+    .build_validated_with_context(Some("create"))?;
 ```
 
-Factory mengulang konfigurasi atribut, bukan instance model; `assign_attributes` menetapkan baseline sekaligus, `assign_parameters` menerima baseline hanya setelah parameter dipermit, `set_attribute` mengubah satu nilai dasar, dan setiap `build` membuat instance baru dari schema default model.
+Factory mengulang konfigurasi atribut, bukan instance model; `assign_attributes` menetapkan baseline sekaligus, `assign_parameters` menerima baseline hanya setelah parameter dipermit, `set_attribute` mengubah satu nilai dasar, dan setiap `build` membuat instance baru dari schema default model. `factory.builder()` memulai builder baru dengan baseline tersebut, sehingga override dan validation context dapat dirangkai sesuai kebutuhan.
 
 `ActiveModelApi::from_attributes(None)` mengembalikan model default. Jika map diberikan, semua key di-assign lewat `AttributeAccess::assign_attributes`; model yang memakai `AttributeSet` mendapatkan casting dan assignment atomik dari schema.
 

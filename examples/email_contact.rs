@@ -65,7 +65,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .set_attribute("message", "Hello World");
     let second_contact = factory.build_validated()?;
     let overrides = Map::from_iter([(String::from("email"), json!("other@example.com"))]);
-    let overridden_contact = factory.build_validated_with(&overrides)?;
+    let overridden_contact = factory
+        .builder()
+        .assign_attributes(&overrides)
+        .build_validated_with_context(Some("create"))?;
     assert_eq!(second_contact.email().as_deref(), Some("david@example.com"));
     assert_eq!(
         overridden_contact.email().as_deref(),

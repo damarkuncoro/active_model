@@ -7,6 +7,8 @@ mod build_validated;
 mod build_validated_with;
 mod build_validated_with_context;
 mod build_with;
+mod builder;
+mod default;
 mod new;
 mod set_attribute;
 

@@ -1,5 +1,5 @@
 use super::ModelFactory;
-use crate::model::{ActiveModelApi, ActiveModelBuilder, ModelBuildError};
+use crate::model::{ActiveModelApi, ModelBuildError};
 use crate::validations::Validate;
 use serde_json::{Map, Value};
 
@@ -9,8 +9,7 @@ impl<M: ActiveModelApi + Validate> ModelFactory<M> {
         &self,
         overrides: &Map<String, Value>,
     ) -> Result<M, ModelBuildError> {
-        ActiveModelBuilder::<M>::new()
-            .assign_attributes(&self.attributes)
+        self.builder()
             .assign_attributes(overrides)
             .build_validated()
     }

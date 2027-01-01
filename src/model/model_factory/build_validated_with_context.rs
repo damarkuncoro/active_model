@@ -1,5 +1,5 @@
 use super::ModelFactory;
-use crate::model::{ActiveModelApi, ActiveModelBuilder, ModelBuildError};
+use crate::model::{ActiveModelApi, ModelBuildError};
 use crate::validations::Validate;
 
 impl<M: ActiveModelApi + Validate> ModelFactory<M> {
@@ -8,8 +8,6 @@ impl<M: ActiveModelApi + Validate> ModelFactory<M> {
         &self,
         context: Option<&str>,
     ) -> Result<M, ModelBuildError> {
-        ActiveModelBuilder::<M>::new()
-            .assign_attributes(&self.attributes)
-            .build_validated_with_context(context)
+        self.builder().build_validated_with_context(context)
     }
 }
