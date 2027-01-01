@@ -46,7 +46,7 @@ cargo run --example validation_dsl
 
 Rust tidak memiliki refleksi field seperti Rails. Karena itu accessor nilai untuk opsi umum dan trait acceptance virtual dideklarasikan eksplisit oleh model. DSL ini berupa macro deklaratif, bukan derive proc macro.
 
-Catalog ini menyediakan lookup locale lokal dan interpolasi template, bukan backend global Rails I18n. Aplikasi dapat membangun katalog sendiri atau mengadaptasikan sumber terjemahan aplikasinya ke `ValidationCatalog`.
+Catalog ini menyediakan lookup locale lokal, fallback locale berantai, dan interpolasi template, bukan backend global Rails I18n. Aplikasi dapat membangun katalog sendiri atau mengadaptasikan sumber terjemahan aplikasinya ke `ValidationCatalog`.
 
 Validator presence memakai `IsPresent`: `false`, string whitespace, JSON null/false, dan koleksi kosong dianggap blank; nilai numerik, termasuk nol, dianggap present.
 

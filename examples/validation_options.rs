@@ -87,6 +87,16 @@ active_model_rs::declare_model_validations!(Registration, {
 fn main() {
     let mut localized_catalog = ValidationCatalog::with_builtin_messages();
     localized_catalog.insert_attribute_name("id", "email", "Alamat email");
+    localized_catalog.add_fallback("id-ID", "id");
+    localized_catalog.insert_message("id", "blank", "tidak boleh kosong");
+    assert_eq!(
+        localized_catalog.message_for("id-ID", None, "email", "blank"),
+        Some("tidak boleh kosong")
+    );
+    assert_eq!(
+        localized_catalog.human_attribute_name("id-ID", "email"),
+        "Alamat email"
+    );
     let mut localized_errors = Errors::new();
     localized_errors.add("email", "blank", "tidak boleh kosong");
     assert_eq!(

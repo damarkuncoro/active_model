@@ -2,8 +2,10 @@ use super::ValidationCatalog;
 
 impl ValidationCatalog {
     pub fn attribute_name(&self, locale: &str, attribute: &str) -> Option<&str> {
-        self.attributes
-            .get(&(locale.to_owned(), attribute.to_owned()))
-            .map(String::as_str)
+        self.fallback_locales(locale).iter().find_map(|locale| {
+            self.attributes
+                .get(&(locale.clone(), attribute.to_owned()))
+                .map(String::as_str)
+        })
     }
 }

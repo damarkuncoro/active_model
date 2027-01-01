@@ -16,7 +16,7 @@
 - Validator: presence, absence, acceptance, length, numericality, format, inclusion/exclusion, confirmation, dan comparison.
 - `ValidationSet<M>` dan `ValidationRule<M>` mendukung context, conditions, strict mode, message interpolation, dan value state.
 - `ModelValidator<T>` dan `ValidationRule::with_validator` menyediakan reusable validator object; `ValidationSet::add_each` menjalankan logic per atribut.
-- `ValidationCatalog` menyimpan pesan/nama model/atribut berbasis locale.
+- `ValidationCatalog` menyimpan pesan/nama model/atribut berbasis locale. `add_fallback` mengatur urutan fallback locale untuk lookup pesan dan nama terjemahan.
 - `ValidateWithCallbacks` menggabungkan validasi dengan callback dan normalisasi.
 
 ```bash

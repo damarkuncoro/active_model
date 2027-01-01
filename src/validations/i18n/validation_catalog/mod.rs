@@ -9,9 +9,12 @@ pub struct ValidationCatalog {
     pub(super) model_names: HashMap<(String, String), String>,
     pub(super) model_messages: HashMap<(String, String, String), String>,
     pub(super) attribute_messages: HashMap<(String, String, String, String), String>,
+    pub(super) fallbacks: HashMap<String, Vec<String>>,
 }
 
+mod add_fallback;
 mod attribute_name;
+mod fallback_locales;
 mod human_attribute_name;
 mod human_attribute_name_for_model;
 mod human_model_name;
