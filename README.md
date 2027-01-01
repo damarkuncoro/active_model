@@ -105,19 +105,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .build_validated()?;
 
     assert_eq!(contact.name().as_deref(), Some("David"));
+
+    let factory = ModelFactory::<EmailContact>::new()
+        .set_attribute("name", "David")
+        .set_attribute("email", "david@example.com")
+        .set_attribute("message", "Hello World");
+    let second_contact = factory.build_validated()?;
+    assert_eq!(second_contact.email().as_deref(), Some("david@example.com"));
     Ok(())
 }
-```
-
-For reusable defaults, create a generic factory and build fresh instances from it:
-
-```rust
-let factory = ModelFactory::<EmailContact>::new()
-    .set_attribute("name", "David")
-    .set_attribute("email", "david@example.com")
-    .set_attribute("message", "Hello World");
-
-let contact = factory.build_validated()?;
 ```
 
 `ActiveModelBuilder` and `ModelFactory` accept any model that implements `ActiveModelApi`; validated build methods also require `Validate`. Assignment checks the registered attribute schema and casts values before validation.
