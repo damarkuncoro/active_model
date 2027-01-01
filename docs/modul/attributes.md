@@ -18,6 +18,7 @@
 - `AttributeParameters` dan `assign_parameters` melindungi mass assignment sampai key diizinkan.
 - `declare_model_attributes!` menghasilkan schema/accessor; `declare_active_model!` juga menghasilkan model, typed builder, dan validasi.
 - `normalize_with`, `inherit_schema`, `validate_schema`, `origin_for`, dan perubahan per key melengkapi lifecycle atribut.
+- `read_required_attribute` dan `AttributeSet::require_attribute` mengembalikan `MissingAttributeError` jika key tidak memiliki nilai. Overflow angka integer saat casting dilaporkan sebagai `AttributeError::OutOfRange(RangeError)`.
 
 ## Contoh
 

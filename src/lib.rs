@@ -17,6 +17,8 @@ pub mod dirty;
 pub mod error;
 /// Validation error collections.
 pub mod errors;
+/// Runtime checks for Active Model interface contracts.
+pub mod lint;
 /// Traits that combine Active Model behavior.
 pub mod model;
 /// Model naming conventions.
@@ -34,13 +36,15 @@ pub use associations::{AssociationIndex, BelongsTo, HasMany, HasOne};
 pub use attributes::{
     assign_parameters, AttributeAccess, AttributeAssignmentError, AttributeDefinition,
     AttributeError, AttributeKind, AttributeOrigin, AttributeParameters, AttributeSet,
-    AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue, SliceAttributes, ValuesAt,
+    AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue, MissingAttributeError,
+    RangeError, SliceAttributes, ValuesAt,
 };
 pub use callbacks::{CallbackChain, Callbacks};
 pub use conversion::Conversion;
 pub use dirty::{AttributeTracker, Dirty};
 pub use error::{Error, ErrorDetail};
 pub use errors::{Errors, NestedError};
+pub use lint::{Lint, LintFailure};
 pub use model::{ActiveModel, ActiveModelApi, ActiveModelBuilder, ModelBuildError, ModelFactory};
 pub use naming::{ActiveModelName, ModelName};
 pub use secure_password::SecurePassword;

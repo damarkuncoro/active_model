@@ -13,6 +13,9 @@ mod attribute_type;
 mod attribute_type_registry;
 mod attribute_value;
 mod decimal_value;
+mod missing_attribute_error;
+mod range_error;
+mod require_attribute;
 
 pub use attribute_access::{SliceAttributes, ValuesAt};
 pub use attribute_access_trait::AttributeAccess;
@@ -26,3 +29,5 @@ pub use attribute_type::AttributeType;
 pub use attribute_type_registry::AttributeTypeRegistry;
 pub use attribute_value::AttributeValue;
 pub use decimal_value::DecimalValue;
+pub use missing_attribute_error::MissingAttributeError;
+pub use range_error::RangeError;

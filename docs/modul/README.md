@@ -18,6 +18,7 @@ Untuk pemetaan seluruh module dan class publik Rails ke API crate ini, lihat [ma
 | [secure_password](./secure_password.md) | Digest BCrypt dan validasi password | `secure_password`, `secure_password_edge_cases` |
 | [serialization](./serialization.md) | Serialisasi JSON/XML, filtering, dan nested include | `serialization`, `nested_serialization`, `xml_serialization` |
 | [validations](./validations.md) | Validator, rule set, context, validator object, dan DSL deklaratif | `validations`, `validation_contexts`, `validation_options`, `validation_methods` |
+| [lint](./lint.md) | Pemeriksaan runtime untuk kontrak dasar model | `model_lint` |
 
 Semua perintah dijalankan dari root package:
 

@@ -13,7 +13,7 @@ Dokumen ini memetakan daftar module dan class publik Rails Active Model ke API `
 | [ActiveModel::Callbacks](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Callbacks.html) | `Callbacks`, `CallbackChain`, `ValidateWithCallbacks` | Sebagian | Callback before/around/after dapat dijalankan eksplisit; lifecycle otomatis dan callback Rails lainnya belum lengkap. |
 | [ActiveModel::Conversion](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Conversion.html) | `Conversion` | Sebagian | Konversi model, key, parameter, dan path tersedia; helper path mengikuti batas implementasi Rust dan tidak mengintegrasikan routing Rails. |
 | [ActiveModel::Dirty](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Dirty.html) | `Dirty`, `AttributeTracker`, dirty state `AttributeSet` | Sebagian | Perubahan saat ini dan sebelumnya tersedia. Semua alias/method dinamis Rails tidak dihasilkan otomatis. |
-| [ActiveModel::Lint](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Lint.html) | — | Belum ada | Belum tersedia kumpulan lint conformance helpers yang memeriksa kontrak model seperti Rails. |
+| [ActiveModel::Lint](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Lint.html) | `Lint::check`, `LintFailure` | Sebagian | Memeriksa naming, `to_model`, konsistensi validasi, dan status persistence. Belum memiliki seluruh conformance tests Rails untuk integrasi Action Pack/View. |
 | [ActiveModel::Model](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Model.html) | `ActiveModel`, `ActiveModelApi`, builder dan factory | Sebagian | Komposisi API model, validasi, conversion, naming, dan dirty state tersedia melalui trait. Tidak ada mixin tunggal dengan perilaku Rails yang sama. |
 | [ActiveModel::Naming](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Naming.html) | `ActiveModelName`, `ModelName` | Sebagian | Nama model, namespace, dan infleksi dasar tersedia; pluralisasi/infleksi tidak mencakup seluruh locale dan aturan Active Support. |
 | [ActiveModel::SecurePassword](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/SecurePassword.html) | `SecurePassword` | Sebagian | BCrypt, digest, authenticate, challenge, confirmation, dan validasi dasar tersedia; integrasi deklarasi Rails seperti `has_secure_password` tidak ada. |
@@ -32,10 +32,10 @@ Dokumen ini memetakan daftar module dan class publik Rails Active Model ke API `
 | [ActiveModel::Error](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Error.html) | `Error`, `ErrorDetail` | Sebagian | Detail, pesan, dan rendering tersedia; API object/error type Rails tidak persis sama. |
 | [ActiveModel::Errors](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Errors.html) | `Errors` | Sebagian | Add/query/delete/import/nested/full messages tersedia; beberapa method helper dan integrasi I18n Rails belum ada. |
 | [ActiveModel::ForbiddenAttributesError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/ForbiddenAttributesError.html) | `AttributeAssignmentError::ForbiddenAttributes` | Sebagian | Kondisi terlindungi dapat ditolak melalui error enum Rust, bukan exception class Rails. |
-| [ActiveModel::MissingAttributeError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/MissingAttributeError.html) | — | Belum ada | Tidak ada error khusus untuk membaca atribut yang tidak dipilih/tersedia; akses typed mengikuti kontrak atribut Rust. |
+| [ActiveModel::MissingAttributeError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/MissingAttributeError.html) | `MissingAttributeError`, `AttributeAccess::read_required_attribute` | Sebagian | Akses wajib mengembalikan typed error jika nilai tidak ada; tidak ada perilaku database projection karena crate tidak mengelola persistence. |
 | [ActiveModel::Name](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/Name.html) | `ModelName` | Sebagian | Operasi nama inti tersedia, tetapi seluruh accessor/inflection Rails belum dipetakan. |
 | [ActiveModel::NestedError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/NestedError.html) | `NestedError` | Sebagian | Error dapat diimpor sebagai nested error; API delegasi Rails tidak seluruhnya tersedia. |
-| [ActiveModel::RangeError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/RangeError.html) | — | Belum ada | Tidak ada tipe error khusus dengan nama ini. Opsi range validasi menghasilkan error validasi biasa. |
+| [ActiveModel::RangeError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/RangeError.html) | `RangeError`, `AttributeError::OutOfRange` | Sebagian | Overflow integer saat casting menghasilkan error bertipe; limit byte yang dapat dikonfigurasi seperti ActiveModel belum tersedia. |
 | [ActiveModel::StrictValidationFailed](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/StrictValidationFailed.html) | `StrictValidationError` | Sebagian | Kegagalan strict direpresentasikan sebagai nilai error dalam `Result`, bukan exception Rails. |
 | [ActiveModel::UnknownAttributeError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/UnknownAttributeError.html) | `AttributeError::UnknownAttribute` | Sebagian | Atribut tak dikenal direpresentasikan enum error Rust dengan konteks tipe/atribut. |
 | [ActiveModel::ValidationError](https://api.rubyonrails.org/v8.1.4.1/classes/ActiveModel/ValidationError.html) | `ModelBuildError::Validation`, `Errors` | Sebagian | Build tervalidasi mengembalikan error dan koleksi errors; belum ada error class publik terpisah yang identik. |
@@ -44,8 +44,8 @@ Dokumen ini memetakan daftar module dan class publik Rails Active Model ke API `
 ## Ringkasan
 
 - **Padanan fungsional tersedia:** 0 API yang bentuknya benar-benar identik dengan Rails.
-- **Sebagian:** 26 API.
-- **Belum tersedia:** `ActiveModel::Lint`, `ActiveModel::MissingAttributeError`, dan `ActiveModel::RangeError`.
+- **Sebagian:** 29 API.
+- **Belum tersedia:** tidak ada API dari daftar ini yang belum memiliki padanan dasar.
 
 Status “sebagian” disengaja: API Rust dapat menyediakan fungsi serupa tanpa menyalin bentuk runtime Ruby. Cakupan API dapat berubah; verifikasi ulang terhadap source dan examples saat menambah fitur.
 

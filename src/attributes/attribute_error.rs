@@ -1,4 +1,4 @@
-use crate::attributes::AttributeKind;
+use crate::attributes::{AttributeKind, RangeError};
 use serde_json::Value;
 use std::fmt;
 
@@ -30,6 +30,7 @@ pub enum AttributeError {
         expected: AttributeKind,
         value: Value,
     },
+    OutOfRange(RangeError),
 }
 
 impl fmt::Display for AttributeError {
@@ -69,6 +70,7 @@ impl fmt::Display for AttributeError {
                 formatter,
                 "cannot cast {value} to {expected} for attribute `{attribute}`"
             ),
+            Self::OutOfRange(error) => write!(formatter, "{error}"),
         }
     }
 }

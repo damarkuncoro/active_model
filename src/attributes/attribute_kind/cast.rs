@@ -20,21 +20,40 @@ impl AttributeKind {
                 Value::Number(value) => Value::String(value.to_string()),
                 other => return Err(invalid(attribute, self, other)),
             },
-            Self::Integer => {
-                match value {
-                    Value::Number(number) => number
-                        .as_i64()
-                        .map(|value| Value::Number(value.into()))
-                        .ok_or_else(|| invalid(attribute, self, Value::Number(number)))?,
-                    Value::String(string) if string.trim().is_empty() => Value::Null,
-                    Value::String(string) => string
-                        .trim()
-                        .parse::<i64>()
-                        .map(|value| Value::Number(value.into()))
-                        .map_err(|_| invalid(attribute, self, Value::String(string)))?,
-                    other => return Err(invalid(attribute, self, other)),
-                }
-            }
+            Self::Integer => match value {
+                Value::Number(number) => match number.as_i64() {
+                    Some(value) => Value::Number(value.into()),
+                    None if number.as_u64().is_some() => {
+                        return Err(AttributeError::OutOfRange(
+                            crate::attributes::RangeError::new(
+                                attribute,
+                                number.to_string(),
+                                i64::MIN,
+                                i64::MAX,
+                            ),
+                        ));
+                    }
+                    None => return Err(invalid(attribute, self, Value::Number(number))),
+                },
+                Value::String(string) if string.trim().is_empty() => Value::Null,
+                Value::String(string) => string
+                    .trim()
+                    .parse::<i64>()
+                    .map(|value| Value::Number(value.into()))
+                    .map_err(|error| match error.kind() {
+                        std::num::IntErrorKind::PosOverflow
+                        | std::num::IntErrorKind::NegOverflow => {
+                            AttributeError::OutOfRange(crate::attributes::RangeError::new(
+                                attribute,
+                                string,
+                                i64::MIN,
+                                i64::MAX,
+                            ))
+                        }
+                        _ => invalid(attribute, self, Value::String(string)),
+                    })?,
+                other => return Err(invalid(attribute, self, other)),
+            },
             Self::Float => match value {
                 Value::Number(number) => number
                     .as_f64()

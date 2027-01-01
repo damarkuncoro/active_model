@@ -2,13 +2,14 @@ pub use crate::associations::{AssociationIndex, BelongsTo, HasMany, HasOne};
 pub use crate::attributes::{
     AttributeAccess, AttributeDefinition, AttributeError, AttributeKind, AttributeOrigin,
     AttributeSet, AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue,
-    SliceAttributes, ValuesAt,
+    MissingAttributeError, RangeError, SliceAttributes, ValuesAt,
 };
 pub use crate::callbacks::{CallbackChain, Callbacks};
 pub use crate::conversion::Conversion;
 pub use crate::dirty::{AttributeTracker, Dirty};
 pub use crate::error::{Error, ErrorDetail};
 pub use crate::errors::Errors;
+pub use crate::lint::{Lint, LintFailure};
 pub use crate::model::{
     ActiveModel, ActiveModelApi, ActiveModelBuilder, ModelBuildError, ModelFactory,
 };

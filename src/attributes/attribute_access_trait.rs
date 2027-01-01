@@ -1,4 +1,4 @@
-use crate::attributes::{AttributeError, AttributeSet};
+use crate::attributes::{AttributeError, AttributeSet, MissingAttributeError};
 use serde_json::Value;
 use std::collections::HashMap;
 
@@ -17,6 +17,11 @@ pub trait AttributeAccess {
 
     fn read_attribute(&self, name: &str) -> Option<&Value> {
         self.attribute_set().get(name)
+    }
+
+    fn read_required_attribute(&self, name: &str) -> Result<&Value, MissingAttributeError> {
+        self.attribute_set()
+            .require_attribute(name, std::any::type_name::<Self>())
     }
 
     fn write_attribute(&mut self, name: &str, value: Value) -> Result<(), AttributeError> {
