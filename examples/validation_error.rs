@@ -1,4 +1,6 @@
-use active_model_rs::{validate_or_error, Errors, Validate, ValidationState};
+use active_model_rs::{
+    validate_or_error, validate_or_error_with_context, Errors, Validate, ValidationState,
+};
 
 struct Account {
     email: String,
@@ -17,6 +19,13 @@ fn main() {
         email: "not-an-email".to_owned(),
     };
     assert!(account.is_invalid());
+    assert_eq!(
+        validate_or_error_with_context(&account, Some("create"))
+            .unwrap_err()
+            .errors()
+            .len(),
+        1
+    );
 
     match validate_or_error(&account) {
         Ok(()) => println!("account is valid"),

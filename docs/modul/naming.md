@@ -16,10 +16,11 @@
 - `ModelName` menyimpan `name`, `singular`, `plural`, `element`, `collection`, `param_key`, dan field konvensi lainnya.
 - `ActiveModelName::model_name` menghubungkan sebuah tipe dengan `ModelName`.
 - Builder `ModelName` mendukung namespace dan inflection eksplisit.
+- `Inflections` menyimpan override irregular, uncountable, dan regex plural rules yang dapat dipakai ulang oleh `ModelName::with_inflection_set`; rules dapat dibatasi pada locale dan dipakai melalui `with_locale_inflections`.
 
 ```bash
 cargo run --example naming
 cargo run --example active_model_api_guide
 ```
 
-Infleksi default mencakup aturan English umum, sejumlah kata tak beraturan, dan kata tak terhitung. Gunakan `with_inflections` untuk aturan domain khusus. Pluralisasi seluruh locale dan seluruh database aturan Active Support belum dicakup. Lihat [studi kasus model lifecycle](../studi_kasus/model_lifecycle.md).
+Infleksi default mencakup aturan English umum, sejumlah kata tak beraturan, dan kata tak terhitung. `Inflections` menerima aturan khusus per locale melalui `irregular_for_locale`, `uncountable_for_locale`, dan `plural_rule_for_locale`; `add_locale_fallback` menyusun urutan fallback locale. Aplikasi memasok aturan locale yang dibutuhkan. `plural_rule` menerima regex Rust dengan replacement capture group. Lihat [studi kasus model lifecycle](../studi_kasus/model_lifecycle.md).

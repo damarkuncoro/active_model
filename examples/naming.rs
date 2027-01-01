@@ -1,4 +1,4 @@
-use active_model_rs::ModelName;
+use active_model_rs::{Inflections, ModelName};
 
 fn main() {
     let name = ModelName::new("BlogPost");
@@ -14,6 +14,32 @@ fn main() {
     assert_eq!(ModelName::new("Child").plural, "children");
     assert_eq!(ModelName::new("Sheep").plural, "sheep");
     assert_eq!(ModelName::new("Boy").plural, "boys");
+    assert_eq!(ModelName::new("Analysis").plural, "analyses");
+    assert_eq!(ModelName::new("Analyses").plural, "analyses");
+    assert_eq!(ModelName::new("Quiz").plural, "quizzes");
+    assert_eq!(ModelName::new("Address").plural, "addresses");
+    assert_eq!(ModelName::new("Users").plural, "users");
+    assert_eq!(ModelName::new("Hero").plural, "heroes");
+
+    let mut inflections = Inflections::new();
+    inflections.irregular("octopus", "octopodes");
+    inflections.uncountable("equipment");
+    inflections
+        .plural_rule(r"^(cactus)$", "${1}es")
+        .expect("plural regex is valid");
+    let octopus = ModelName::with_inflection_set("Octopus", &inflections);
+    assert_eq!(octopus.collection, "octopodes");
+    assert_eq!(
+        ModelName::with_inflection_set("Cactus", &inflections).collection,
+        "cactuses"
+    );
+    assert_eq!(inflections.pluralize("equipment"), "equipment");
+    inflections.irregular_for_locale("x", "person", "persons");
+    inflections.add_locale_fallback("x-test", "x");
+    assert_eq!(
+        ModelName::with_locale_inflections("Person", "x-test", &inflections).collection,
+        "persons"
+    );
 
     let series = ModelName::with_inflections("Series", "series", "series");
     assert_eq!(series.route_key, "series_index");

@@ -16,7 +16,7 @@ pub use crate::lint::{Lint, LintFailure};
 pub use crate::model::{
     ActiveModel, ActiveModelApi, ActiveModelBuilder, ModelBuildError, ModelFactory,
 };
-pub use crate::naming::{ActiveModelName, ModelName};
+pub use crate::naming::{ActiveModelName, Inflections, ModelName};
 pub use crate::secure_password::{SecurePassword, SecurePasswordAccess};
 pub use crate::serialization::{
     ActiveModelSerializer, ActiveModelXmlSerializer, ExtendedSerializationOptions,
@@ -36,12 +36,12 @@ pub use crate::validations::{
     validate_length, validate_length_with_model, validate_length_with_options,
     validate_model_acceptance, validate_model_acceptance_with_values, validate_model_confirmation,
     validate_numeric_string, validate_numericality, validate_numericality_with_model,
-    validate_numericality_with_options, validate_or_error, validate_presence,
-    validate_string_confirmation, validation_each, AcceptanceValue, ComparisonOptions,
-    ConfirmationAccess, ConfirmationAttribute, DynamicComparisonOptions, DynamicLengthOptions,
-    DynamicNumericalityOptions, FormatOptions, HasLength, IsPresent, LengthOptions, ModelValidator,
-    NumericalValue, NumericalityOptions, StrictValidationError, ToAcceptanceValue, Validate,
-    ValidateWithCallbacks, ValidationCatalog, ValidationError, ValidationOptions, ValidationRule,
-    ValidationSet, ValidationState, ValidationValueState, VirtualAcceptanceAccess,
-    VirtualAcceptanceAttribute,
+    validate_numericality_with_options, validate_or_error, validate_or_error_with_context,
+    validate_presence, validate_string_confirmation, validation_each, AcceptanceValue,
+    ComparisonOptions, ConfirmationAccess, ConfirmationAttribute, DynamicComparisonOptions,
+    DynamicLengthOptions, DynamicNumericalityOptions, FormatOptions, HasLength, IsPresent,
+    LengthOptions, ModelValidator, NumericalValue, NumericalityOptions, StrictValidationError,
+    ToAcceptanceValue, Validate, ValidateWithCallbacks, ValidationCatalog, ValidationError,
+    ValidationOptions, ValidationRule, ValidationSet, ValidationState, ValidationValueState,
+    VirtualAcceptanceAccess, VirtualAcceptanceAttribute,
 };

@@ -10,6 +10,8 @@ use std::collections::HashMap;
 pub struct AttributeSet {
     attributes: HashMap<String, Value>,
     original_attributes: HashMap<String, Value>,
+    before_type_cast: HashMap<String, Value>,
+    original_before_type_cast: HashMap<String, Value>,
     typed_attributes: HashMap<String, AttributeValue>,
     original_typed_attributes: HashMap<String, AttributeValue>,
     origins: HashMap<String, AttributeOrigin>,

@@ -29,12 +29,14 @@ impl Dirty for AttributeSet {
     fn changes_applied(&mut self) {
         self.previous_changes = self.changes();
         self.original_attributes = self.attributes.clone();
+        self.original_before_type_cast = self.before_type_cast.clone();
         self.original_typed_attributes = self.typed_attributes.clone();
         self.original_origins = self.origins.clone();
     }
 
     fn clear_changes_information(&mut self) {
         self.original_attributes = self.attributes.clone();
+        self.original_before_type_cast = self.before_type_cast.clone();
         self.original_typed_attributes = self.typed_attributes.clone();
         self.original_origins = self.origins.clone();
         self.previous_changes.clear();
@@ -42,6 +44,7 @@ impl Dirty for AttributeSet {
 
     fn restore_attributes(&mut self) {
         self.attributes = self.original_attributes.clone();
+        self.before_type_cast = self.original_before_type_cast.clone();
         self.typed_attributes = self.original_typed_attributes.clone();
         self.origins = self.original_origins.clone();
     }

@@ -10,13 +10,21 @@ impl AttributeSet {
         default: Option<Value>,
     ) -> Result<(), AttributeError> {
         let initial = self
-            .attributes
+            .before_type_cast
             .get(&key)
+            .or_else(|| self.attributes.get(&key))
             .cloned()
             .or(default)
             .unwrap_or(Value::Null);
+        let before_type_cast = initial.clone();
         let value = self.cast_and_normalize(&key, &attribute_type, initial)?;
-        self.save_definition(key, attribute_type, value, AttributeOrigin::Default);
+        self.save_definition(
+            key,
+            attribute_type,
+            value,
+            before_type_cast,
+            AttributeOrigin::Default,
+        );
         Ok(())
     }
 }

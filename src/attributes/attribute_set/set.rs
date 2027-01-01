@@ -16,6 +16,11 @@ impl AttributeSet {
             .entry(key.clone())
             .or_insert(AttributeOrigin::DirectSet);
         self.attributes.insert(key.clone(), value.clone());
+        self.before_type_cast
+            .insert(key.clone(), value.clone());
+        self.original_before_type_cast
+            .entry(key.clone())
+            .or_insert_with(|| value.clone());
         self.typed_attributes
             .insert(key.clone(), AttributeValue::Json(value));
         self.origins.insert(key, AttributeOrigin::DirectSet);

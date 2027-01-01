@@ -19,6 +19,7 @@
 - `ValidationCatalog` menyimpan pesan/nama model/atribut berbasis locale. `add_fallback` mengatur urutan fallback locale untuk lookup pesan dan nama terjemahan; helper kelas-level model ada di modul [`translation`](./translation.md).
 - `ValidateWithCallbacks` menggabungkan validasi dengan callback dan normalisasi.
 - `validate_or_error(&model)` mengikuti pola `validate!`: sukses untuk model valid, atau mengembalikan `ValidationError` yang membawa seluruh `Errors`.
+- `validate_or_error_with_context(&model, Some("create"))` menjalankan validasi dalam context yang dipilih dan mengembalikan error bertipe bila gagal.
 - `ValidationState::is_invalid` dan `is_invalid_with_context` menyediakan pasangan method Rails `invalid?` untuk validasi biasa dan berbasis context.
 
 ```bash

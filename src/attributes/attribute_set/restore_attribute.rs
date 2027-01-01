@@ -19,6 +19,14 @@ impl AttributeSet {
                 self.typed_attributes.remove(attribute);
             }
         }
+        match self.original_before_type_cast.get(attribute).cloned() {
+            Some(value) => {
+                self.before_type_cast.insert(attribute.to_owned(), value);
+            }
+            None => {
+                self.before_type_cast.remove(attribute);
+            }
+        }
         match self.original_origins.get(attribute).copied() {
             Some(origin) => {
                 self.origins.insert(attribute.to_owned(), origin);

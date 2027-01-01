@@ -16,7 +16,9 @@ mod is_uncountable;
 mod pluralize_simple;
 mod to_human_case;
 mod to_snake_case;
+mod with_inflection_set;
 mod with_inflections;
+mod with_locale_inflections;
 mod with_namespace;
 mod with_namespaced_inflections;
 

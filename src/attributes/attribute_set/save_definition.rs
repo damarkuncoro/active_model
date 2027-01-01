@@ -8,6 +8,7 @@ impl AttributeSet {
         key: String,
         attribute_type: AttributeType,
         value: Value,
+        before_type_cast: Value,
         origin: AttributeOrigin,
     ) {
         let typed = self.typed_value(&attribute_type, &value);
@@ -18,6 +19,10 @@ impl AttributeSet {
         );
         self.attributes.insert(key.clone(), value.clone());
         self.original_attributes.insert(key.clone(), value);
+        self.before_type_cast
+            .insert(key.clone(), before_type_cast.clone());
+        self.original_before_type_cast
+            .insert(key.clone(), before_type_cast);
         self.typed_attributes.insert(key.clone(), typed.clone());
         self.original_typed_attributes.insert(key.clone(), typed);
         self.origins.insert(key.clone(), origin);
