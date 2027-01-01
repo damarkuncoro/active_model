@@ -35,8 +35,7 @@ Untuk membuat beberapa instance dengan nilai dasar yang sama, gunakan factory ge
 
 ```rust
 let factory = ModelFactory::<EmailContact>::new()
-    .set_attribute("name", "David")
-    .set_attribute("email", "david@example.com")
+    .assign_attributes(&attributes)
     .set_attribute("message", "Hello World");
 
 let contact = factory.build_validated()?;
@@ -44,7 +43,7 @@ let overrides = Map::from_iter([(String::from("email"), json!("other@example.com
 let contact_with_override = factory.build_validated_with(&overrides)?;
 ```
 
-Factory mengulang konfigurasi atribut, bukan instance model; setiap `build` membuat instance baru dari schema default model.
+Factory mengulang konfigurasi atribut, bukan instance model; `assign_attributes` menetapkan baseline sekaligus, `set_attribute` mengubah satu nilai dasar, dan setiap `build` membuat instance baru dari schema default model.
 
 `ActiveModelApi::from_attributes(None)` mengembalikan model default. Jika map diberikan, semua key di-assign lewat `AttributeAccess::assign_attributes`; model yang memakai `AttributeSet` mendapatkan casting dan assignment atomik dari schema.
 

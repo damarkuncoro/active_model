@@ -60,8 +60,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     assert!(matches!(error, ModelBuildError::Validation(_)));
 
     let factory = ModelFactory::<EmailContact>::new()
-        .set_attribute("name", "David")
-        .set_attribute("email", "david@example.com")
+        .assign_attributes(&attributes)
         .set_attribute("message", "Hello World");
     let second_contact = factory.build_validated()?;
     let overrides = Map::from_iter([(String::from("email"), json!("other@example.com"))]);
