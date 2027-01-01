@@ -20,40 +20,8 @@ impl AttributeKind {
                 Value::Number(value) => Value::String(value.to_string()),
                 other => return Err(invalid(attribute, self, other)),
             },
-            Self::Integer => match value {
-                Value::Number(number) => match number.as_i64() {
-                    Some(value) => Value::Number(value.into()),
-                    None if number.as_u64().is_some() => {
-                        return Err(AttributeError::OutOfRange(
-                            crate::attributes::RangeError::new(
-                                attribute,
-                                number.to_string(),
-                                i64::MIN,
-                                i64::MAX,
-                            ),
-                        ));
-                    }
-                    None => return Err(invalid(attribute, self, Value::Number(number))),
-                },
-                Value::String(string) if string.trim().is_empty() => Value::Null,
-                Value::String(string) => string
-                    .trim()
-                    .parse::<i64>()
-                    .map(|value| Value::Number(value.into()))
-                    .map_err(|error| match error.kind() {
-                        std::num::IntErrorKind::PosOverflow
-                        | std::num::IntErrorKind::NegOverflow => {
-                            AttributeError::OutOfRange(crate::attributes::RangeError::new(
-                                attribute,
-                                string,
-                                i64::MIN,
-                                i64::MAX,
-                            ))
-                        }
-                        _ => invalid(attribute, self, Value::String(string)),
-                    })?,
-                other => return Err(invalid(attribute, self, other)),
-            },
+            Self::Integer => cast_integer(attribute, value, 8)?,
+            Self::IntegerWithLimit(limit_bytes) => cast_integer(attribute, value, limit_bytes)?,
             Self::Float => match value {
                 Value::Number(number) => number
                     .as_f64()
@@ -136,4 +104,74 @@ impl AttributeKind {
 
         Ok(cast)
     }
+}
+
+fn cast_integer(attribute: &str, value: Value, limit_bytes: u8) -> Result<Value, AttributeError> {
+    if !(1..=8).contains(&limit_bytes) {
+        return Err(AttributeError::InvalidIntegerLimit {
+            attribute: attribute.to_owned(),
+            limit_bytes,
+        });
+    }
+
+    let bits = u32::from(limit_bytes) * 8;
+    let minimum = (-(1_i128 << (bits - 1))) as i64;
+    let maximum = ((1_i128 << (bits - 1)) - 1) as i64;
+    let parsed = match value {
+        Value::Number(number) => match number.as_i64() {
+            Some(value) => value,
+            None if number.as_u64().is_some() => {
+                return Err(AttributeError::OutOfRange(
+                    crate::attributes::RangeError::new(
+                        attribute,
+                        number.to_string(),
+                        minimum,
+                        maximum,
+                    ),
+                ));
+            }
+            None => {
+                return Err(invalid(
+                    attribute,
+                    AttributeKind::integer_with_limit(limit_bytes),
+                    Value::Number(number),
+                ));
+            }
+        },
+        Value::String(string) if string.trim().is_empty() => return Ok(Value::Null),
+        Value::String(string) => match string.trim().parse::<i64>() {
+            Ok(value) => value,
+            Err(error)
+                if matches!(
+                    error.kind(),
+                    std::num::IntErrorKind::PosOverflow | std::num::IntErrorKind::NegOverflow
+                ) =>
+            {
+                return Err(AttributeError::OutOfRange(
+                    crate::attributes::RangeError::new(attribute, string, minimum, maximum),
+                ));
+            }
+            Err(_) => {
+                return Err(invalid(
+                    attribute,
+                    AttributeKind::integer_with_limit(limit_bytes),
+                    Value::String(string),
+                ));
+            }
+        },
+        other => {
+            return Err(invalid(
+                attribute,
+                AttributeKind::integer_with_limit(limit_bytes),
+                other,
+            ));
+        }
+    };
+
+    if !(minimum..=maximum).contains(&parsed) {
+        return Err(AttributeError::OutOfRange(
+            crate::attributes::RangeError::new(attribute, parsed.to_string(), minimum, maximum),
+        ));
+    }
+    Ok(Value::Number(parsed.into()))
 }

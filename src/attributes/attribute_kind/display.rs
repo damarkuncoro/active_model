@@ -7,6 +7,7 @@ impl fmt::Display for AttributeKind {
             Self::Json => "JSON",
             Self::String => "string",
             Self::Integer => "integer",
+            Self::IntegerWithLimit(_) => "integer",
             Self::Float => "float",
             Self::Boolean => "boolean",
             Self::Date => "date",

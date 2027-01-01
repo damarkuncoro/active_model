@@ -12,7 +12,9 @@ impl AttributeValue {
         match kind {
             AttributeKind::Json => Some(Self::Json(value.clone())),
             AttributeKind::String => value.as_str().map(|value| Self::String(value.to_owned())),
-            AttributeKind::Integer => value.as_i64().map(Self::Integer),
+            AttributeKind::Integer | AttributeKind::IntegerWithLimit(_) => {
+                value.as_i64().map(Self::Integer)
+            }
             AttributeKind::Float => value.as_f64().map(Self::Float),
             AttributeKind::Boolean => value.as_bool().map(Self::Boolean),
             AttributeKind::Date => value

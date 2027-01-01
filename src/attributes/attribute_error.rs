@@ -31,6 +31,10 @@ pub enum AttributeError {
         value: Value,
     },
     OutOfRange(RangeError),
+    InvalidIntegerLimit {
+        attribute: String,
+        limit_bytes: u8,
+    },
 }
 
 impl fmt::Display for AttributeError {
@@ -71,6 +75,10 @@ impl fmt::Display for AttributeError {
                 "cannot cast {value} to {expected} for attribute `{attribute}`"
             ),
             Self::OutOfRange(error) => write!(formatter, "{error}"),
+            Self::InvalidIntegerLimit { attribute, limit_bytes } => write!(
+                formatter,
+                "integer limit for attribute `{attribute}` must be between 1 and 8 bytes, got {limit_bytes}"
+            ),
         }
     }
 }

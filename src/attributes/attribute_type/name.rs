@@ -8,6 +8,7 @@ impl AttributeType {
                 AttributeKind::Json => "json",
                 AttributeKind::String => "string",
                 AttributeKind::Integer => "integer",
+                AttributeKind::IntegerWithLimit(_) => "integer",
                 AttributeKind::Float => "float",
                 AttributeKind::Boolean => "boolean",
                 AttributeKind::Date => "date",
