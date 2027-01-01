@@ -12,6 +12,7 @@ pub struct ModelName {
     pub i18n_key: String,
 }
 
+mod is_uncountable;
 mod pluralize_simple;
 mod to_human_case;
 mod to_snake_case;

@@ -14,6 +14,7 @@ fn main() {
     let series = ModelName::with_inflections("Series", "series", "series");
     assert_eq!(series.route_key, "series_index");
     assert_eq!(series.singular_route_key, "series");
+    assert!(series.is_uncountable());
     println!("Uncountable route: {}", series.route_key);
 
     let http_status = ModelName::new("HTTPStatus");
@@ -26,5 +27,6 @@ fn main() {
     assert_eq!(namespaced.collection, "admin/users");
     assert_eq!(namespaced.route_key, "users");
     assert_eq!(namespaced.i18n_key, "admin/user");
+    assert!(!namespaced.is_uncountable());
     println!("Namespaced collection: {}", namespaced.collection);
 }
