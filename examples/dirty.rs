@@ -1,5 +1,21 @@
-use active_model_rs::{AttributeKind, AttributeSet, AttributeTracker, Dirty};
+use active_model_rs::{
+    AttributeAccess, AttributeDirty, AttributeKind, AttributeSet, AttributeTracker, Dirty,
+};
 use serde_json::json;
+
+struct Form {
+    attributes: AttributeSet,
+}
+
+impl AttributeAccess for Form {
+    fn attribute_set(&self) -> &AttributeSet {
+        &self.attributes
+    }
+
+    fn attribute_set_mut(&mut self) -> &mut AttributeSet {
+        &mut self.attributes
+    }
+}
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut title = AttributeTracker::new(String::from("Draft"));
@@ -13,5 +29,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("Changed keys: {:?}", attributes.changed_attributes());
     attributes.restore_attributes();
     println!("Restored status: {:?}", attributes.get("status"));
+
+    let mut form = Form { attributes };
+    form.write_attribute("status", json!("published"))?;
+    assert!(form.attribute_changed("status", Some(&json!("draft")), Some(&json!("published"))));
+    assert_eq!(form.attribute_was("status"), Some(&json!("draft")));
+    println!("Status change: {:?}", form.attribute_change("status"));
     Ok(())
 }

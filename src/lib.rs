@@ -45,7 +45,7 @@ pub use callbacks::{
     validate_with_callbacks, CallbackAborted, CallbackChain, Callbacks, VALIDATION_EVENT,
 };
 pub use conversion::Conversion;
-pub use dirty::{AttributeTracker, Dirty};
+pub use dirty::{AttributeDirty, AttributeTracker, Dirty};
 pub use error::{Error, ErrorDetail};
 pub use errors::{Errors, NestedError};
 pub use lint::{Lint, LintFailure};

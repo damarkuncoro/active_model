@@ -8,7 +8,7 @@ pub use crate::callbacks::{
     validate_with_callbacks, CallbackAborted, CallbackChain, Callbacks, VALIDATION_EVENT,
 };
 pub use crate::conversion::Conversion;
-pub use crate::dirty::{AttributeTracker, Dirty};
+pub use crate::dirty::{AttributeDirty, AttributeTracker, Dirty};
 pub use crate::error::{Error, ErrorDetail};
 pub use crate::errors::Errors;
 pub use crate::lint::{Lint, LintFailure};
