@@ -30,6 +30,13 @@ fn main() {
             .len(),
         1
     );
+    assert_eq!(errors.where_error("email", None, &count).len(), 1);
+    assert_eq!(
+        errors
+            .where_error("email", Some("blank"), &HashMap::new())
+            .len(),
+        1
+    );
     assert!(errors.added_with_options("email", "too_short", &count));
     let too_short = errors.where_kind("email", "too_short")[0];
     assert!(too_short.matches("email", Some("too_short"), &count));

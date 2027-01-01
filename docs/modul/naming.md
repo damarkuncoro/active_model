@@ -14,6 +14,8 @@
 ## API inti
 
 - `ModelName` menyimpan `name`, `singular`, `plural`, `element`, `collection`, `param_key`, dan field konvensi lainnya.
+- `ModelName::cache_key()` mengembalikan `collection`, mengikuti alias `cache_key` pada Rails.
+- `ModelName::to_s()` mengembalikan nama tipe asli yang memenuhi peran `to_s`/`to_str` pada Rails.
 - `ActiveModelName::model_name` menghubungkan sebuah tipe dengan `ModelName`.
 - Builder `ModelName` mendukung namespace dan inflection eksplisit.
 - `Inflections` menyimpan override irregular, uncountable, dan regex plural rules yang dapat dipakai ulang oleh `ModelName::with_inflection_set`; rules dapat dibatasi pada locale dan dipakai melalui `with_locale_inflections`.

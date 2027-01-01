@@ -12,9 +12,11 @@ pub struct ModelName {
     pub i18n_key: String,
 }
 
+mod cache_key;
 mod is_uncountable;
 mod pluralize_simple;
 mod to_human_case;
+mod to_s;
 mod to_snake_case;
 mod with_inflection_set;
 mod with_inflections;

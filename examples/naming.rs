@@ -2,6 +2,8 @@ use active_model_rs::{Inflections, ModelName};
 
 fn main() {
     let name = ModelName::new("BlogPost");
+    assert_eq!(name.to_s(), "BlogPost");
+    assert_eq!(name.cache_key(), "blog_posts");
     println!("Type: {}", name.name);
     println!("Singular: {}", name.singular);
     println!("Collection: {}", name.collection);
