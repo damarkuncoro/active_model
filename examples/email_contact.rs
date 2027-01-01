@@ -1,6 +1,8 @@
 use active_model_rs::{
-    ActiveModelApi, ActiveModelBuilder, AttributeKind, AttributeSet, Errors, Validate,
+    ActiveModelApi, ActiveModelBuilder, AttributeKind, AttributeSet, Errors, ModelBuildError,
+    Validate,
 };
+use serde_json::{json, Map};
 struct EmailContact {
     attributes: AttributeSet,
 }
@@ -30,11 +32,14 @@ impl EmailContact {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let attributes = Map::from_iter([
+        (String::from("name"), json!("David")),
+        (String::from("email"), json!("david@example.com")),
+    ]);
     let email_contact = ActiveModelBuilder::<EmailContact>::new()
-        .set_attribute("name", "David")
-        .set_attribute("email", "david@example.com")
+        .assign_attributes(&attributes)
         .set_attribute("message", "Hello World")
-        .build()?;
+        .build_validated()?;
     assert!(email_contact.is_valid());
     assert_eq!(email_contact.name().as_deref(), Some("David"));
     println!("Name: {}", email_contact.name().unwrap_or_default());
@@ -47,5 +52,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let errors = empty.deliver().expect_err("empty contact cannot deliver");
     assert_eq!(errors.len(), 3);
     println!("Blocked delivery with {} validation errors", errors.len());
+
+    let error = match ActiveModelBuilder::<EmailContact>::new().build_validated() {
+        Ok(_) => panic!("empty contact should fail validation"),
+        Err(error) => error,
+    };
+    assert!(matches!(error, ModelBuildError::Validation(_)));
     Ok(())
 }
