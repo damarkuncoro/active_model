@@ -22,6 +22,7 @@ pub use crate::serialization::{
     NestedSerializationOptions, NestedXmlSerializationOptions, SerializationOptions,
     XmlSerializationOptions,
 };
+pub use crate::translation::Translation;
 pub use crate::validations::{
     cast_numeric_string, validate_absence, validate_acceptance, validate_acceptance_values,
     validate_checkbox_acceptance, validate_comparison, validate_comparison_with_model,

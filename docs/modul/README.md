@@ -20,6 +20,7 @@ Untuk pemetaan seluruh module dan class publik Rails ke API crate ini, lihat [ma
 | [validations](./validations.md) | Validator, rule set, context, validator object, error, dan DSL deklaratif | `validations`, `validation_contexts`, `validation_options`, `validation_methods`, `validation_error` |
 | [lint](./lint.md) | Pemeriksaan runtime untuk kontrak dasar model | `model_lint` |
 | [version](./version.md) | Metadata versi crate saat compile time | `version` |
+| [translation](./translation.md) | Human name/attribute lookup untuk model | `translation` |
 
 Semua perintah dijalankan dari root package:
 

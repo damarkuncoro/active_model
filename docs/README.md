@@ -7,6 +7,7 @@ Folder ini berisi panduan penggunaan crate dan source Rails Active Model yang me
 - [Lint kontrak Active Model](./modul/lint.md)
 - [Matriks parity API Rails Active Model 8.1.4.1](./RAILS_PARITY.md)
 - [Versi crate](./modul/version.md)
+- [Translation model](./modul/translation.md)
 - [Studi kasus per modul](./studi_kasus/README.md)
 - [Contoh runnable per modul](../README.md#examples)
 - [Dokumentasi API 5W1H](../DOCUMENTATION.md)

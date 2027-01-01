@@ -29,6 +29,8 @@ pub mod prelude;
 pub mod secure_password;
 /// Serde-backed serialization helpers.
 pub mod serialization;
+/// Model-level translation lookup helpers.
+pub mod translation;
 /// Validation helpers and the `Validate` trait.
 pub mod validations;
 /// Version metadata for the crate.
@@ -58,6 +60,7 @@ pub use serialization::{
     NestedSerializationOptions, NestedXmlSerializationOptions, SerializationOptions,
     XmlSerializationOptions,
 };
+pub use translation::Translation;
 
 /// Generates typed getters and setters backed by a model's `AttributeSet`.
 ///
