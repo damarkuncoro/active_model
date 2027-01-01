@@ -66,6 +66,10 @@ fn main() {
         |record: &Record| record.abort,
         |record: &mut Record| record.trace.push("after_unless"),
     );
+    callbacks.prepend_before("create", |record: &mut Record| {
+        record.trace.push("prepend_before");
+        true
+    });
 
     let mut record = Record {
         trace: Vec::new(),
@@ -78,6 +82,7 @@ fn main() {
     assert_eq!(
         record.trace,
         [
+            "prepend_before",
             "before",
             "before_if",
             "before_unless",
@@ -102,6 +107,6 @@ fn main() {
         record.trace.push("action");
         true
     }));
-    assert_eq!(blocked.trace, ["before"]);
+    assert_eq!(blocked.trace, ["prepend_before", "before"]);
     println!("Callback order and abort behavior verified");
 }

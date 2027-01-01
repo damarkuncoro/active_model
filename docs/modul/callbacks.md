@@ -20,6 +20,7 @@
 - `after_if(event, condition, callback)`: menjalankan callback setelah action hanya jika predicate cocok.
 - `around_if(event, condition, callback)`: membungkus callback berikutnya hanya jika predicate cocok; jika tidak cocok, meneruskan chain langsung.
 - `around_unless` dan `after_unless` menjalankan callback hanya ketika predicate bernilai false.
+- `prepend_before(event, callback)` menyisipkan handler di posisi pertama callback before pada event.
 - `ValidateWithCallbacks`: menjalankan before hook, normalisasi, validasi context, lalu after hook.
 - `validate_with_callbacks(model, context, chain)`: membungkus lifecycle validasi di dalam `CallbackChain` bernama `VALIDATION_EVENT`; callback before/around dapat membatalkan event dan callback after berjalan setelah action selesai.
 
