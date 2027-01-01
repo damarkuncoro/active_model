@@ -1,21 +1,21 @@
 use active_model_rs::{
     ActiveModelApi, ActiveModelBuilder, AttributeAssignmentError, AttributeKind,
-    AttributeParameters, AttributeSet, Errors, ModelBuildError, ModelFactory, Validate,
+    AttributeParameters, Errors, ModelBuildError, ModelFactory, Validate,
 };
 use serde_json::{json, Map};
-struct EmailContact {
-    attributes: AttributeSet,
+active_model_rs::declare_active_model! {
+    struct EmailContact {
+        builder: EmailContactBuilder,
+        attributes: {
+            name: String => name, set_name, AttributeKind::String, None;
+            email: String => email, set_email, AttributeKind::String, None;
+            message: String => message, set_message, AttributeKind::String, None;
+        },
+        validations: {
+            presence: ["name", "email", "message"]
+        }
+    }
 }
-
-active_model_rs::declare_model_attributes!(EmailContact, builder EmailContactBuilder, {
-    name: String => name, set_name, AttributeKind::String, None;
-    email: String => email, set_email, AttributeKind::String, None;
-    message: String => message, set_message, AttributeKind::String, None;
-});
-
-active_model_rs::declare_model_validations!(EmailContact, {
-    presence: ["name", "email", "message"]
-});
 
 impl EmailContact {
     fn deliver(&self) -> Result<String, Errors> {

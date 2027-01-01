@@ -81,21 +81,21 @@ fn main() {
 This example uses a model with no database dependency. Attribute accessors and the presence rule are declared once, then the generic builder assigns values and validates the model.
 
 ```rust
-use active_model_rs::{AttributeKind, AttributeSet, ModelFactory};
+use active_model_rs::{AttributeKind, ModelFactory};
 
-struct EmailContact {
-    attributes: AttributeSet,
+active_model_rs::declare_active_model! {
+    struct EmailContact {
+        builder: EmailContactBuilder,
+        attributes: {
+            name: String => name, set_name, AttributeKind::String, None;
+            email: String => email, set_email, AttributeKind::String, None;
+            message: String => message, set_message, AttributeKind::String, None;
+        },
+        validations: {
+            presence: ["name", "email", "message"]
+        }
+    }
 }
-
-active_model_rs::declare_model_attributes!(EmailContact, builder EmailContactBuilder, {
-    name: String => name, set_name, AttributeKind::String, None;
-    email: String => email, set_email, AttributeKind::String, None;
-    message: String => message, set_message, AttributeKind::String, None;
-});
-
-active_model_rs::declare_model_validations!(EmailContact, {
-    presence: ["name", "email", "message"]
-});
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let contact = EmailContact::builder()
@@ -116,7 +116,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-The `builder EmailContactBuilder` declaration generates a field-typed builder, so misspelled field names are compile errors. `ActiveModelBuilder` remains available for dynamic maps and runtime attribute names. Both it and `ModelFactory` work with any model implementing `ActiveModelApi`; validated build methods also require `Validate`. Assignment checks the registered schema and casts values before validation.
+`declare_active_model!` creates the struct, schema, accessors, typed builder, and validation implementation in one declaration. The generated builder exposes only declared fields, so misspelled field names are compile errors. `ActiveModelBuilder` remains available for dynamic maps and runtime attribute names. Both it and `ModelFactory` work with any model implementing `ActiveModelApi`; validated build methods also require `Validate`. Assignment checks the registered schema and casts values before validation.
 
 ## Main modules
 

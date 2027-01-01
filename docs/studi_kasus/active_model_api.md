@@ -30,7 +30,7 @@ let email_contact = EmailContact::builder()
 assert_eq!(email_contact.name().as_deref(), Some("David"));
 ```
 
-Gunakan bentuk `declare_model_attributes!(..., builder EmailContactBuilder, ...)` untuk menghasilkan builder bertipe per schema. Field seperti `.name(...)` dan `.email(...)` diperiksa compiler. Untuk map atau nama atribut dinamis, `ActiveModelBuilder<M>` tetap tersedia; `assign_attributes` menerima map bulk dan `set_attribute` menambah atau menimpa satu nilai. `.build()` memeriksa schema/casting, sedangkan `.build_validated()` juga menjalankan `Validate`. Untuk inisialisasi map langsung, gunakan `EmailContact::from_attributes(Some(&attributes))?`.
+Gunakan `declare_active_model!` untuk mendeklarasikan struct, schema/accessor, typed builder, dan validasi dalam satu blok. Field seperti `.name(...)` dan `.email(...)` diperiksa compiler. Untuk model yang perlu deklarasi terpisah, `declare_model_attributes!` dan `declare_model_validations!` tetap tersedia. Untuk map atau nama atribut dinamis, `ActiveModelBuilder<M>` menerima bulk assignment dan `set_attribute`; `.build_validated()` juga menjalankan `Validate`.
 Jika model memakai validasi context, gunakan `.build_validated_with_context(Some("create"))`; factory menyediakan method dengan nama yang sama untuk baseline reusable.
 
 Input yang datang dari form dapat diteruskan sebagai strong parameters. Panggil `.permit(...)` sebelum `assign_parameters`; builder dan factory menolak parameter yang belum dipermit:

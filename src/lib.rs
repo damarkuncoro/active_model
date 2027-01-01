@@ -188,6 +188,39 @@ macro_rules! declare_model_attributes {
         });
     };
 }
+
+/// Declares an attribute-backed model, its typed builder, and validation rules.
+///
+/// This macro reduces the standard form-object setup to one declaration. The
+/// generated model owns an `AttributeSet` field named `attributes`.
+#[macro_export]
+macro_rules! declare_active_model {
+    (
+        $(#[$meta:meta])*
+        $visibility:vis struct $model:ident {
+            builder: $builder:ident,
+            attributes: {
+                $($attribute:ident : $value_type:ty => $getter:ident, $setter:ident, $kind:expr, $default:expr;)*
+            },
+            validations: {
+                $($validation:tt)*
+            }
+        }
+    ) => {
+        $(#[$meta])*
+        $visibility struct $model {
+            attributes: $crate::AttributeSet,
+        }
+
+        $crate::declare_model_attributes!($model, builder $builder, {
+            $($attribute: $value_type => $getter, $setter, $kind, $default;)*
+        });
+
+        $crate::declare_model_validations!($model, {
+            $($validation)*
+        });
+    };
+}
 pub use validations::{
     cast_numeric_string, validate_absence, validate_acceptance, validate_acceptance_values,
     validate_checkbox_acceptance, validate_comparison, validate_comparison_with_model,
