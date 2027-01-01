@@ -31,6 +31,8 @@ pub mod secure_password;
 pub mod serialization;
 /// Validation helpers and the `Validate` trait.
 pub mod validations;
+/// Version metadata for the crate.
+pub mod version;
 
 pub use associations::{AssociationIndex, BelongsTo, HasMany, HasOne};
 pub use attributes::{
