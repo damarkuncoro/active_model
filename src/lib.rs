@@ -38,10 +38,10 @@ pub mod version;
 
 pub use associations::{AssociationIndex, BelongsTo, HasMany, HasOne};
 pub use attributes::{
-    assign_parameters, AttributeAccess, AttributeAssignmentError, AttributeDefinition,
-    AttributeError, AttributeKind, AttributeMethods, AttributeOrigin, AttributeParameters,
-    AttributeSet, AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue,
-    MissingAttributeError, RangeError, SliceAttributes, ValuesAt,
+    assign_attributes_with_handler, assign_parameters, AttributeAccess, AttributeAssignmentError,
+    AttributeDefinition, AttributeError, AttributeKind, AttributeMethods, AttributeOrigin,
+    AttributeParameters, AttributeSet, AttributeType, AttributeTypeRegistry, AttributeValue,
+    DecimalValue, MissingAttributeError, RangeError, SliceAttributes, ValuesAt,
 };
 pub use callbacks::{
     validate_with_callbacks, CallbackAborted, CallbackChain, Callbacks, VALIDATION_EVENT,

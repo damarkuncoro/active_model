@@ -1,5 +1,6 @@
 //! Attribute storage helpers.
 
+mod assign_attributes_with_handler;
 mod attribute_access;
 mod attribute_access_trait;
 mod attribute_definition;
@@ -18,6 +19,7 @@ mod missing_attribute_error;
 mod range_error;
 mod require_attribute;
 
+pub use assign_attributes_with_handler::assign_attributes_with_handler;
 pub use attribute_access::{SliceAttributes, ValuesAt};
 pub use attribute_access_trait::AttributeAccess;
 pub use attribute_definition::AttributeDefinition;
