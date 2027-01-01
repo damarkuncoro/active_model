@@ -20,4 +20,11 @@ fn main() {
     assert_eq!(http_status.singular, "http_status");
     assert_eq!(http_status.human, "Http status");
     println!("Acronym name: {}", http_status.singular);
+
+    let namespaced = ModelName::with_namespace("Admin::User", "Admin");
+    assert_eq!(namespaced.param_key, "user");
+    assert_eq!(namespaced.collection, "admin/users");
+    assert_eq!(namespaced.route_key, "users");
+    assert_eq!(namespaced.i18n_key, "admin/user");
+    println!("Namespaced collection: {}", namespaced.collection);
 }

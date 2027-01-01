@@ -12,23 +12,20 @@ pub struct ModelName {
     pub i18n_key: String,
 }
 
+mod pluralize_simple;
 mod to_human_case;
 mod to_snake_case;
 mod with_inflections;
+mod with_namespace;
 
+use pluralize_simple::pluralize_simple;
 use to_human_case::to_human_case;
 use to_snake_case::to_snake_case;
 
 impl ModelName {
     pub fn new(name: &str) -> Self {
         let snake = to_snake_case(name);
-        let plural = if snake.ends_with('y') {
-            format!("{}ies", &snake[..snake.len() - 1])
-        } else if snake.ends_with('s') || snake.ends_with("ch") || snake.ends_with("sh") {
-            format!("{}es", snake)
-        } else {
-            format!("{}s", snake)
-        };
+        let plural = pluralize_simple(&snake);
 
         let human = to_human_case(name);
 
