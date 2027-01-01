@@ -54,6 +54,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     assert_eq!(readable_person.name().as_deref(), Some("bob"));
     assert_eq!(readable_person.age().as_deref(), Some("18"));
 
+    let empty_person = Person::from_attributes(None)?;
+    assert!(!empty_person.is_valid());
+    assert_eq!(
+        empty_person.errors().messages_for("name"),
+        vec!["can't be blank"]
+    );
+
     println!("name: {}", person.name().unwrap_or_default());
     println!("age: {}", person.age().unwrap_or_default());
     println!("valid: {}", person.is_valid());

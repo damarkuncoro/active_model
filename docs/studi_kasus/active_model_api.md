@@ -8,7 +8,7 @@
 
 ## Contoh runnable
 
-Padanan ringkas untuk `Person.new(name: 'bob', age: '18')` ada di [`examples/person_api.rs`](../../examples/person_api.rs). Contoh ini menghasilkan nama `bob`, umur `18`, dan `valid: true`.
+Padanan ringkas untuk `Person.new(name: 'bob', age: '18')` ada di [`examples/person_api.rs`](../../examples/person_api.rs). Contoh ini menghasilkan nama `bob`, umur `18`, dan `valid: true`. Contoh yang sama juga memastikan instance default gagal validasi dengan pesan `name: can't be blank`.
 
 Untuk konstruksi bertahap yang mudah dibaca, contoh yang sama juga memakai builder generik:
 
