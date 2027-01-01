@@ -1,4 +1,4 @@
-use crate::naming::ModelName;
+use crate::naming::{ActiveModelName, ModelName};
 
 pub trait Conversion {
     /// Returns the object itself as its model representation.
@@ -26,7 +26,15 @@ pub trait Conversion {
 
     fn to_key(&self) -> Option<Vec<String>>;
 
-    fn to_partial_path(&self, model_name: &ModelName) -> String {
+    fn to_partial_path(&self) -> String
+    where
+        Self: ActiveModelName,
+    {
+        self.to_partial_path_for(&<Self as ActiveModelName>::model_name())
+    }
+
+    /// Builds a partial path from an explicitly supplied model name.
+    fn to_partial_path_for(&self, model_name: &ModelName) -> String {
         format!("{}/{}", model_name.collection, model_name.element)
     }
 }

@@ -50,6 +50,7 @@ fn main() {
     let user = User { id: Some(7) };
     assert!(user.persisted());
     assert_eq!(user.to_param(), Some(String::from("7")));
+    assert_eq!(user.to_partial_path(), "users/user");
     assert_eq!(User::model_name().singular, "user");
 }
 ```

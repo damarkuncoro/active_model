@@ -1,7 +1,13 @@
-use active_model_rs::{Conversion, ModelName};
+use active_model_rs::{ActiveModelName, Conversion, ModelName};
 
 struct BlogPost {
     id: u64,
+}
+
+impl ActiveModelName for BlogPost {
+    fn model_name() -> ModelName {
+        ModelName::new("BlogPost")
+    }
 }
 
 impl Conversion for BlogPost {
@@ -56,7 +62,8 @@ fn main() {
 
     println!("Key: {:?}", post.to_key());
     println!("Param: {:?}", post.to_param());
-    println!("Partial path: {}", post.to_partial_path(&name));
+    println!("Partial path: {}", post.to_partial_path());
+    assert_eq!(post.to_partial_path_for(&name), "blog_posts/blog_post");
     assert_eq!(post.to_param(), Some(String::from("42")));
     assert_eq!(EmptyKey.to_param(), None);
     assert_eq!(NewBlogPost.to_param(), None);
