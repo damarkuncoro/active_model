@@ -29,4 +29,11 @@ fn main() {
     assert_eq!(namespaced.i18n_key, "admin/user");
     assert!(!namespaced.is_uncountable());
     println!("Namespaced collection: {}", namespaced.collection);
+
+    let namespaced_person =
+        ModelName::with_namespaced_inflections("Admin::Person", "Admin", "person", "people");
+    assert_eq!(namespaced_person.collection, "admin/people");
+    assert_eq!(namespaced_person.route_key, "people");
+    assert_eq!(namespaced_person.param_key, "person");
+    assert_eq!(namespaced_person.i18n_key, "admin/person");
 }

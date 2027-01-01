@@ -57,6 +57,7 @@ fn main() {
 ## API utama
 
 - `ActiveModelName::model_name` menyediakan nama model; `ModelName::with_inflections` menerima singular/plural eksplisit untuk kata tak beraturan seperti `person` / `people`. Jika singular dan plural sama, route collection mendapat suffix `_index` seperti kata uncountable di Rails. `ModelName::with_namespace("Admin::User", "Admin")` menghasilkan `param_key` `user` dan collection `admin/users`.
+- `ModelName::with_namespaced_inflections` menggabungkan namespace dengan plural irregular eksplisit, misalnya `Admin::Person` menjadi collection `admin/people` dan route `people`.
 - `Conversion::to_key` menentukan identitas, sedangkan `is_persisted` menentukan apakah key boleh dipakai; default `to_param` menghasilkan `None` untuk model baru atau key kosong dan memakai delimiter `-` yang dapat dioverride lewat `param_delimiter`.
 - `Conversion::to_model` mengembalikan referensi ke objek yang sama, seperti `ActiveModel::Conversion#to_model`.
 - `persisted` dan `is_new_record` menyimpulkan status dari ada/tidaknya key.

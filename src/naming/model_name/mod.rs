@@ -18,6 +18,7 @@ mod to_human_case;
 mod to_snake_case;
 mod with_inflections;
 mod with_namespace;
+mod with_namespaced_inflections;
 
 use pluralize_simple::pluralize_simple;
 use to_human_case::to_human_case;
