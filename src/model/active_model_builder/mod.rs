@@ -1,6 +1,7 @@
 //! Generic, fluent construction for any [`ActiveModelApi`] model.
 
 mod assign_attributes;
+mod assign_parameters;
 mod build;
 mod build_validated;
 mod new;
