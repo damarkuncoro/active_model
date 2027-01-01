@@ -9,10 +9,14 @@
 ## Contoh runnable
 
 ```bash
+cargo run --example email_contact
 cargo run --example active_model_api
 cargo run --example active_model_api_edge_cases
 cargo run --example active_model_api_guide
 ```
+
+`email_contact` adalah padanan ringkas untuk guide Ruby `EmailContact`: macro mendaftarkan field dan accessor, `ActiveModelApi::from_attributes` mengisi model, `Validate` memeriksa presence, dan `deliver` mengembalikan error bila model tidak valid.
+Macro validasi menerima `presence: ["name", "email", "message"]` untuk deklarasi presence singkat pada model yang mengimplementasikan `AttributeAccess`.
 
 `ActiveModelApi::from_attributes(None)` mengembalikan model default. Jika map diberikan, semua key di-assign lewat `AttributeAccess::assign_attributes`; model yang memakai `AttributeSet` mendapatkan casting dan assignment atomik dari schema.
 
