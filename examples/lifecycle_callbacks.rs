@@ -19,6 +19,14 @@ fn main() {
             true
         },
     );
+    callbacks.before_unless(
+        "create",
+        |record: &Record| record.abort,
+        |record: &mut Record| {
+            record.trace.push("before_unless");
+            true
+        },
+    );
     callbacks.around("create", |record: &mut Record, next| {
         record.trace.push("around before");
         let continued = next(record);
@@ -35,6 +43,16 @@ fn main() {
             continued
         },
     );
+    callbacks.around_unless(
+        "create",
+        |record: &Record| record.abort,
+        |record: &mut Record, next| {
+            record.trace.push("around_unless before");
+            let continued = next(record);
+            record.trace.push("around_unless after");
+            continued
+        },
+    );
     callbacks.after("create", |record: &mut Record| {
         record.trace.push("after");
     });
@@ -42,6 +60,11 @@ fn main() {
         "create",
         |record: &Record| record.trace.contains(&"action"),
         |record: &mut Record| record.trace.push("after_if"),
+    );
+    callbacks.after_unless(
+        "create",
+        |record: &Record| record.abort,
+        |record: &mut Record| record.trace.push("after_unless"),
     );
 
     let mut record = Record {
@@ -57,11 +80,15 @@ fn main() {
         [
             "before",
             "before_if",
+            "before_unless",
             "around before",
             "around_if before",
+            "around_unless before",
             "action",
+            "around_unless after",
             "around_if after",
             "around after",
+            "after_unless",
             "after_if",
             "after"
         ]
