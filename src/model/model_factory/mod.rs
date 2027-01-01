@@ -1,0 +1,17 @@
+//! Reusable generic factories for constructing model instances from defaults.
+
+mod build;
+mod build_validated;
+mod build_validated_with;
+mod build_with;
+mod new;
+mod set_attribute;
+
+use serde_json::{Map, Value};
+use std::marker::PhantomData;
+
+/// Stores reusable default attributes for building multiple model instances.
+pub struct ModelFactory<M> {
+    pub(super) attributes: Map<String, Value>,
+    pub(super) model: PhantomData<fn() -> M>,
+}

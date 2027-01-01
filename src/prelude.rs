@@ -8,7 +8,9 @@ pub use crate::conversion::Conversion;
 pub use crate::dirty::{AttributeTracker, Dirty};
 pub use crate::error::{Error, ErrorDetail};
 pub use crate::errors::Errors;
-pub use crate::model::{ActiveModel, ActiveModelApi, ActiveModelBuilder, ModelBuildError};
+pub use crate::model::{
+    ActiveModel, ActiveModelApi, ActiveModelBuilder, ModelBuildError, ModelFactory,
+};
 pub use crate::naming::{ActiveModelName, ModelName};
 pub use crate::secure_password::SecurePassword;
 pub use crate::serialization::{

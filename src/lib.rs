@@ -38,7 +38,7 @@ pub use conversion::Conversion;
 pub use dirty::{AttributeTracker, Dirty};
 pub use error::{Error, ErrorDetail};
 pub use errors::{Errors, NestedError};
-pub use model::{ActiveModel, ActiveModelApi, ActiveModelBuilder, ModelBuildError};
+pub use model::{ActiveModel, ActiveModelApi, ActiveModelBuilder, ModelBuildError, ModelFactory};
 pub use naming::{ActiveModelName, ModelName};
 pub use secure_password::SecurePassword;
 pub use serde_json;

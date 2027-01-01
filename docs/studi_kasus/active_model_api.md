@@ -31,6 +31,21 @@ assert_eq!(email_contact.name().as_deref(), Some("David"));
 
 `ActiveModelBuilder<M>` berada di crate dan dapat digunakan untuk semua model yang mengimplementasikan `ActiveModelApi`; tidak perlu membuat builder khusus setiap model. `assign_attributes` menerima map bulk, sedangkan `set_attribute` menambah atau menimpa satu nilai. `.build()` mengembalikan error schema/casting, sementara `.build_validated()` juga menjalankan `Validate` dan mengembalikan `ModelBuildError::Validation` bila model tidak valid. Untuk inisialisasi map langsung tanpa builder, gunakan `EmailContact::from_attributes(Some(&attributes))?`.
 
+Untuk membuat beberapa instance dengan nilai dasar yang sama, gunakan factory generik lalu timpa field per instance:
+
+```rust
+let factory = ModelFactory::<EmailContact>::new()
+    .set_attribute("name", "David")
+    .set_attribute("email", "david@example.com")
+    .set_attribute("message", "Hello World");
+
+let contact = factory.build_validated()?;
+let overrides = Map::from_iter([(String::from("email"), json!("other@example.com"))]);
+let contact_with_override = factory.build_validated_with(&overrides)?;
+```
+
+Factory mengulang konfigurasi atribut, bukan instance model; setiap `build` membuat instance baru dari schema default model.
+
 `ActiveModelApi::from_attributes(None)` mengembalikan model default. Jika map diberikan, semua key di-assign lewat `AttributeAccess::assign_attributes`; model yang memakai `AttributeSet` mendapatkan casting dan assignment atomik dari schema.
 
 `ActiveModelApi::from_parameters` menerima `AttributeParameters` dan menolak parameter yang belum dipermit, termasuk saat model diinisialisasi.

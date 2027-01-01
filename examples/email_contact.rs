@@ -1,6 +1,6 @@
 use active_model_rs::{
     ActiveModelApi, ActiveModelBuilder, AttributeKind, AttributeSet, Errors, ModelBuildError,
-    Validate,
+    ModelFactory, Validate,
 };
 use serde_json::{json, Map};
 struct EmailContact {
@@ -58,5 +58,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Err(error) => error,
     };
     assert!(matches!(error, ModelBuildError::Validation(_)));
+
+    let factory = ModelFactory::<EmailContact>::new()
+        .set_attribute("name", "David")
+        .set_attribute("email", "david@example.com")
+        .set_attribute("message", "Hello World");
+    let second_contact = factory.build_validated()?;
+    let overrides = Map::from_iter([(String::from("email"), json!("other@example.com"))]);
+    let overridden_contact = factory.build_validated_with(&overrides)?;
+    assert_eq!(second_contact.email().as_deref(), Some("david@example.com"));
+    assert_eq!(
+        overridden_contact.email().as_deref(),
+        Some("other@example.com")
+    );
     Ok(())
 }
