@@ -7,7 +7,9 @@ pub trait Conversion {
     }
 
     fn to_param(&self) -> Option<String> {
-        self.to_key().map(|k| k.join("-"))
+        self.to_key()
+            .filter(|key| !key.is_empty())
+            .map(|key| key.join("-"))
     }
 
     fn to_key(&self) -> Option<Vec<String>>;

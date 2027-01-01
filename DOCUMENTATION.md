@@ -145,7 +145,7 @@ fn main() {
 | `ActiveModelName::model_name` | Menghubungkan tipe dengan `ModelName` | Menyediakan nama model pada trait | Implementor model | Saat memakai `ActiveModel` | `naming::ActiveModelName` | Kembalikan `ModelName` dari method statis |
 | `Conversion::to_key` | Menyediakan key record opsional | Menentukan identitas model | Implementor model | Saat menghasilkan param atau status persisted | `conversion::Conversion` | Kembalikan `Option<Vec<String>>` |
 | `Conversion::to_model` | Mengembalikan representasi model objek itu sendiri | Mendukung helper yang meminta model interface | Pemakai model | Saat meneruskan objek sebagai model | `conversion::Conversion` | Default method meminjam `self` |
-| `to_param` / `to_partial_path` | Membuat parameter URL atau partial path | Konversi konvensional model | Pemakai model | Saat membentuk route/view path | Default method `Conversion` | Gabungkan key atau nama collection/element |
+| `to_param` / `to_partial_path` | Membuat parameter URL atau partial path | Konversi konvensional model | Pemakai model | Saat membentuk route/view path | Default method `Conversion` | Gabungkan key non-kosong; key kosong menghasilkan `None` |
 | `persisted` / `is_new_record` | Menentukan status record dari key | Membantu alur model | Pemakai model | Saat menentukan status record | `model::ActiveModel` | Key non-kosong berarti persisted |
 | `validate_and_save` | Memvalidasi lalu menerapkan perubahan jika valid | Menyediakan langkah model tingkat tinggi | Pemakai model | Sebelum persistence aplikasi | `model::ActiveModel` | Memanggil errors; sukses menjalankan `changes_applied`, bukan database write |
 
