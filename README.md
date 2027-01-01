@@ -6,11 +6,11 @@ A single-crate Rust library inspired by the model-facing parts of Rails Active M
 
 ### What is it?
 
-`active_model_rs` is a set of reusable building blocks for Rust structs that need model behavior. It does not provide a database layer or generate model implementations.
+`active_model_rs` is a set of reusable building blocks for Rust structs that need model behavior. It does not provide a database layer or generate model implementations. A form object, API input type, or other temporary model can validate and expose attributes without becoming a database record.
 
 ### Why use it?
 
-It gives applications a shared API for validation results, human-readable errors, model naming, conversion to keys and parameters, and tracking attribute changes.
+It gives applications a shared API for typed attributes, mass assignment, validation results, human-readable errors, model naming, conversion to keys and parameters, serialization, and tracking attribute changes.
 
 ### Who is it for?
 
@@ -18,7 +18,7 @@ It is for Rust application developers who want Active Model-style behavior on th
 
 ### When should I use it?
 
-Use it when a struct needs validation or model conventions without requiring an ORM. Use the specific modules directly when only a validator or error collection is needed.
+Use it when a struct needs validation or model conventions without requiring an ORM. Typical uses include validating form submissions before sending an email, checking API input, and preparing an object for serialization. Use the specific modules directly when only a validator or error collection is needed.
 
 ### Where does it fit?
 
@@ -26,7 +26,7 @@ The crate sits beside application model structs. The application owns the struct
 
 ### How do I use it?
 
-Add the crate, implement `Validate` for your model, and call validators from that implementation. Implement `ActiveModelName`, `Dirty`, and `Conversion` when the model needs those capabilities. Implement `ActiveModel` to combine those traits.
+Add the crate, declare or implement the model's attributes, and implement `Validate` or declare model validation rules. Use `ActiveModelBuilder` for one instance or `ModelFactory` when several instances share default values. Implement `ActiveModelName`, `Dirty`, and `Conversion` when the model needs those capabilities. Implement `ActiveModel` to combine those traits.
 
 ## Installation
 
@@ -76,6 +76,52 @@ fn main() {
 }
 ```
 
+## Quick start: a form object
+
+This example uses a model with no database dependency. Attribute accessors and the presence rule are declared once, then the generic builder assigns values and validates the model.
+
+```rust
+use active_model_rs::{ActiveModelBuilder, AttributeKind, AttributeSet, ModelFactory};
+
+struct EmailContact {
+    attributes: AttributeSet,
+}
+
+active_model_rs::declare_model_attributes!(EmailContact, {
+    name: String => name, set_name, AttributeKind::String, None;
+    email: String => email, set_email, AttributeKind::String, None;
+    message: String => message, set_message, AttributeKind::String, None;
+});
+
+active_model_rs::declare_model_validations!(EmailContact, {
+    presence: ["name", "email", "message"]
+});
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let contact = ActiveModelBuilder::<EmailContact>::default()
+        .set_attribute("name", "David")
+        .set_attribute("email", "david@example.com")
+        .set_attribute("message", "Hello World")
+        .build_validated()?;
+
+    assert_eq!(contact.name().as_deref(), Some("David"));
+    Ok(())
+}
+```
+
+For reusable defaults, create a generic factory and build fresh instances from it:
+
+```rust
+let factory = ModelFactory::<EmailContact>::new()
+    .set_attribute("name", "David")
+    .set_attribute("email", "david@example.com")
+    .set_attribute("message", "Hello World");
+
+let contact = factory.build_validated()?;
+```
+
+`ActiveModelBuilder` and `ModelFactory` accept any model that implements `ActiveModelApi`; validated build methods also require `Validate`. Assignment checks the registered attribute schema and casts values before validation.
+
 ## Main modules
 
 - `validations`: presence, absence, acceptance, length, numericality, format, inclusion, exclusion, confirmation, and comparison helpers.
@@ -85,10 +131,13 @@ fn main() {
 - `conversion`: implement `Conversion` to provide a model key; default methods derive `to_param` and partial paths.
 - `serialization`: JSON and XML serializers for Serde types, with field selection and nested JSON/XML include options.
 - `attributes`: `AttributeSet` with built-in JSON, string, integer, float, boolean, date, time, datetime, decimal, and binary types; custom registered types; typed accessors; mass assignment protection; defaults; normalizers; and per-key dirty tracking.
+- `model`: `ActiveModelApi` initialization, generic `ActiveModelBuilder`, reusable `ModelFactory`, and typed build/validation errors.
 - `callbacks`: callback hooks that models can implement and invoke explicitly.
 - `secure_password`: BCrypt digest creation, authentication, confirmation, challenge, and password-length validation.
 
 `ActiveModel::validate_and_save` validates and marks dirty changes as applied when validation succeeds. It does not persist data; persistence belongs to the application or its database layer.
+
+Active Model and Active Record have different roles: this crate provides model-facing behavior, while database persistence and ORM features stay in the application's database layer.
 
 ## Development
 
@@ -125,6 +174,7 @@ Contoh runnable tersedia per modul:
 | `mass_assignment_protection` | Menolak mass assignment yang belum di-whitelist | `cargo run --example mass_assignment_protection` |
 | `active_model_api` / `active_model_api_edge_cases` | Inisialisasi map, slice, values_at, dan kegagalan key tidak terdaftar | `cargo run --example active_model_api_edge_cases` |
 | `active_model_api_guide` | Alur EmailContact: assignment, to_model, naming, translation, validasi | `cargo run --example active_model_api_guide` |
+| `email_contact` | Form object tanpa database, builder/factory generik, strong parameters, dan validasi | `cargo run --example email_contact` |
 | `errors_dirty_edge_cases` | Metadata error dan Dirty API per attribute | `cargo run --example errors_dirty_edge_cases` |
 | `secure_password` / `secure_password_edge_cases` | BCrypt, autentikasi, dan validasi edge case | `cargo run --example secure_password_edge_cases` |
 | `naming` | ModelName dan infleksi dasar | `cargo run --example naming` |
