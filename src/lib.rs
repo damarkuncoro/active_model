@@ -35,9 +35,9 @@ pub mod validations;
 pub use associations::{AssociationIndex, BelongsTo, HasMany, HasOne};
 pub use attributes::{
     assign_parameters, AttributeAccess, AttributeAssignmentError, AttributeDefinition,
-    AttributeError, AttributeKind, AttributeOrigin, AttributeParameters, AttributeSet,
-    AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue, MissingAttributeError,
-    RangeError, SliceAttributes, ValuesAt,
+    AttributeError, AttributeKind, AttributeMethods, AttributeOrigin, AttributeParameters,
+    AttributeSet, AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue,
+    MissingAttributeError, RangeError, SliceAttributes, ValuesAt,
 };
 pub use callbacks::{CallbackChain, Callbacks};
 pub use conversion::Conversion;
@@ -103,6 +103,40 @@ macro_rules! declare_attribute_aliases {
                     value: $value_type,
                 ) -> Result<(), $crate::AttributeError> {
                     self.$setter(value)
+                }
+            )*
+        }
+    };
+}
+
+/// Generates compile-time attribute methods for named model fields.
+///
+/// Each method name is explicit because Rust does not support identifier
+/// concatenation in declarative macros. The generated methods are resolved
+/// statically and delegate to [`AttributeMethods`].
+#[macro_export]
+macro_rules! declare_attribute_methods {
+    (
+        $model:ty, {
+            clear { $($clear_method:ident => $clear_attribute:literal;)* }
+            present { $($present_method:ident => $present_attribute:literal;)* }
+            has { $($has_method:ident => $has_attribute:literal;)* }
+        }
+    ) => {
+        impl $model {
+            $(
+                pub fn $clear_method(&mut self) -> Result<(), $crate::AttributeError> {
+                    $crate::AttributeMethods::clear_attribute(self, $clear_attribute)
+                }
+            )*
+            $(
+                pub fn $present_method(&self) -> bool {
+                    $crate::AttributeMethods::attribute_present(self, $present_attribute)
+                }
+            )*
+            $(
+                pub fn $has_method(&self) -> bool {
+                    $crate::AttributeMethods::has_attribute(self, $has_attribute)
                 }
             )*
         }

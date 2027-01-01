@@ -1,8 +1,8 @@
 pub use crate::associations::{AssociationIndex, BelongsTo, HasMany, HasOne};
 pub use crate::attributes::{
-    AttributeAccess, AttributeDefinition, AttributeError, AttributeKind, AttributeOrigin,
-    AttributeSet, AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue,
-    MissingAttributeError, RangeError, SliceAttributes, ValuesAt,
+    AttributeAccess, AttributeDefinition, AttributeError, AttributeKind, AttributeMethods,
+    AttributeOrigin, AttributeSet, AttributeType, AttributeTypeRegistry, AttributeValue,
+    DecimalValue, MissingAttributeError, RangeError, SliceAttributes, ValuesAt,
 };
 pub use crate::callbacks::{CallbackChain, Callbacks};
 pub use crate::conversion::Conversion;

@@ -41,6 +41,7 @@ mod debug;
 mod dirty;
 mod get;
 mod get_typed;
+mod has_attribute;
 mod has_user_provided_default;
 mod inherit_schema;
 mod inner;

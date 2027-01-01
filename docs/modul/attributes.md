@@ -20,6 +20,7 @@
 - `normalize_with`, `inherit_schema`, `validate_schema`, `origin_for`, dan perubahan per key melengkapi lifecycle atribut.
 - `read_required_attribute` dan `AttributeSet::require_attribute` mengembalikan `MissingAttributeError` jika key tidak memiliki nilai. Overflow angka integer saat casting dilaporkan sebagai `AttributeError::OutOfRange(RangeError)`.
 - `AttributeKind::Integer` memakai limit signed 32-bit (4 byte), mengikuti default Rails. Gunakan `AttributeKind::integer_with_limit(8)` jika model membutuhkan signed 64-bit; lebar 1–8 byte didukung.
+- `AttributeMethods` menyediakan `has_attribute`, `attribute_present`, dan `clear_attribute`. Macro `declare_attribute_methods!` menghasilkan method statis per atribut seperti `clear_name`, `name_present`, dan `has_name`.
 
 ## Contoh
 
@@ -28,6 +29,7 @@ cargo run --example attributes
 cargo run --example attribute_assignment
 cargo run --example attribute_schema
 cargo run --example attribute_accessors
+cargo run --example attribute_methods
 cargo run --example mass_assignment_protection
 ```
 

@@ -7,7 +7,7 @@ Untuk pemetaan seluruh module dan class publik Rails ke API crate ini, lihat [ma
 | Modul | Fokus | Example utama |
 |---|---|---|
 | [associations](./associations.md) | Typed foreign-key references dan explicit in-memory lookup | `associations`, `active_model_relationships` |
-| [attributes](./attributes.md) | Schema, casting, assignment, normalisasi, dirty state per key | `attributes`, `attribute_schema` |
+| [attributes](./attributes.md) | Schema, casting, assignment, generated attribute methods, normalisasi, dirty state per key | `attributes`, `attribute_schema`, `attribute_methods` |
 | [callbacks](./callbacks.md) | Hook lifecycle dan validasi dengan callback | `callbacks`, `lifecycle_callbacks` |
 | [conversion](./conversion.md) | Model key, parameter, dan partial path | `conversion` |
 | [dirty](./dirty.md) | Perubahan nilai model dan atribut | `dirty`, `errors_dirty_edge_cases` |
