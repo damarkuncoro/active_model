@@ -81,7 +81,36 @@ println!("{:?}", errors.full_messages());
 
 `Errors` juga menyediakan `on`, `get`, `to_hash`, `inner`, `len`, dan `clear`.
 
-## 6. Tambahkan kemampuan model lain
+## 6. Gunakan model API, builder, dan factory
+
+`ActiveModelApi` dapat membuat model dari map attributes atau parameter yang sudah dipermit. Untuk deklarasi standar, `declare_active_model!` menghasilkan struct, schema, typed getter/setter, typed builder, dan implementasi validasi:
+
+```rust
+declare_active_model! {
+    struct Contact {
+        builder: ContactBuilder,
+        attributes: {
+            name: String => name, set_name, AttributeKind::String, None;
+            email: String => email, set_email, AttributeKind::String, None;
+        },
+        validations: { presence: ["name", "email"] }
+    }
+}
+
+let contact = Contact::builder()
+    .name("Ayu")
+    .email("ayu@example.test")
+    .build_validated()?;
+```
+
+`ActiveModelBuilder<M>` cocok untuk map/dynamic attributes. `ModelFactory<M>` menyimpan baseline reusable untuk membangun beberapa instance. Keduanya mendukung permitted parameters dan validation context.
+
+```bash
+cargo run --example email_contact
+cargo run --example active_model_api_edge_cases
+```
+
+## 7. Tambahkan kemampuan model lain
 
 Implementasikan trait secara manual sesuai kebutuhan:
 
@@ -126,10 +155,10 @@ Tipe aplikasi dapat didaftarkan dengan `register_type`, lalu dipakai lewat `regi
 
 Untuk memakai `AttributeSet` dari model, implementasikan `AttributeAccess`; method default-nya memberi akses baca/tulis dan mass assignment berbasis nama key. Schema turunan dapat menyalin definisi dan normalizer memakai `inherit_schema`. Kaitkan normalisasi ke lifecycle dengan override `Callbacks::normalize_attributes` yang memanggil `normalize_registered_attributes`, lalu gunakan `validate_with_callbacks`. Contoh lengkap ada di [`examples/attribute_schema.rs`](../examples/attribute_schema.rs).
 
-Factory default dieksekusi saat registrasi, belum secara lazy. Akses tetap berbasis nama key karena Rust tidak menghasilkan method dinamis seperti `name()` dan `name=`. Schema validation belum memiliki constraint required/nullability atau validasi domain.
+Factory default dieksekusi saat registrasi, belum secara lazy. Akses dinamis tetap memakai nama key; `declare_attribute_accessors!`, `declare_model_attributes!`, dan `declare_active_model!` juga dapat menghasilkan accessor statis saat compile time. `register_required` dan `validate_schema` memeriksa required/nullability serta key/value schema. Aturan domain tetap dibuat dengan `Validate` atau `ValidationSet`.
 `AttributeSet` juga mengimplementasikan `Dirty`: `changed_attributes` mengurutkan nama key yang berubah, `changes_applied` menetapkan baseline baru, dan `restore_attributes` memulihkan baseline.
 
-## 7. Jalankan pemeriksaan pengembangan
+## 8. Jalankan pemeriksaan pengembangan
 
 ```bash
 cargo check --all-targets

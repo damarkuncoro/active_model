@@ -1,0 +1,23 @@
+# Dokumentasi per modul
+
+Halaman berikut menjelaskan setiap modul publik `active_model_rs` secara terpisah. Tiap halaman merangkum tujuan, API utama, contoh runnable, batas implementasi, dan hubungan ke modul lain.
+
+| Modul | Fokus | Example utama |
+|---|---|---|
+| [attributes](./attributes.md) | Schema, casting, assignment, normalisasi, dirty state per key | `attributes`, `attribute_schema` |
+| [callbacks](./callbacks.md) | Hook lifecycle dan validasi dengan callback | `callbacks`, `lifecycle_callbacks` |
+| [conversion](./conversion.md) | Model key, parameter, dan partial path | `conversion` |
+| [dirty](./dirty.md) | Perubahan nilai model dan atribut | `dirty`, `errors_dirty_edge_cases` |
+| [error](./error.md) | Satu error atribut dan detailnya | `errors` |
+| [errors](./errors.md) | Koleksi, pencarian, nested import, dan rendering error | `errors`, `errors_dirty_edge_cases` |
+| [model](./model.md) | ActiveModel API, builder, factory, dan model composition | `model`, `email_contact` |
+| [naming](./naming.md) | ModelName, infleksi, dan nama route | `naming` |
+| [secure_password](./secure_password.md) | Digest BCrypt dan validasi password | `secure_password`, `secure_password_edge_cases` |
+| [serialization](./serialization.md) | Serialisasi JSON/XML, filtering, dan nested include | `serialization`, `nested_serialization`, `xml_serialization` |
+| [validations](./validations.md) | Validator, rule set, context, dan DSL deklaratif | `validations`, `validation_contexts`, `validation_options` |
+
+Semua perintah dijalankan dari root package:
+
+```bash
+cargo run --example <nama-example>
+```

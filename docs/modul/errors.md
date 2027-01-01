@@ -1,0 +1,26 @@
+# Modul `errors`
+
+## 5W1H
+
+| Pertanyaan | Jawaban |
+|---|---|
+| Apa? | Koleksi validation error dengan query, pengelompokan, import nested, dan rendering pesan. |
+| Mengapa? | Mengumpulkan seluruh hasil rule dan menyajikannya ke aplikasi/form. |
+| Siapa? | Validator menulis error; pemanggil model membaca atau membersihkan koleksi. |
+| Kapan? | Sesudah satu atau lebih rule dijalankan. |
+| Di mana? | `active_model_rs::errors`; tipe error tunggal ada di `error`. |
+| Bagaimana? | Tambahkan/import error, lalu gunakan `on`, `get`, `full_messages`, `to_hash`, atau detail APIs. |
+
+## API inti
+
+- `Errors` menyimpan daftar error, menyediakan `len`, `is_empty`, query per atribut/kind, dan clear/delete.
+- `NestedError` menambahkan prefix path saat membawa error dari objek anak.
+- Full message dapat dirender dengan catalog locale atau nama atribut/model khusus.
+
+```bash
+cargo run --example errors
+cargo run --example errors_dirty_edge_cases
+cargo run --example active_model_api_guide
+```
+
+Detail operasi ada di [studi kasus errors](../studi_kasus/errors.md).

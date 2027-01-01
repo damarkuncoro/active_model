@@ -147,6 +147,7 @@ cargo test
 ## Documentation
 
 - [Panduan penggunaan](docs/PANDUAN_PENGGUNAAN.md)
+- [Dokumentasi setiap modul](docs/modul/README.md)
 - [Studi kasus per modul](docs/studi_kasus/README.md)
 - [Indeks dokumentasi](docs/README.md)
 - [ERD konseptual](docs/ERD.md)

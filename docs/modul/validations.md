@@ -1,0 +1,29 @@
+# Modul `validations`
+
+## 5W1H
+
+| Pertanyaan | Jawaban |
+|---|---|
+| Apa? | Validator per nilai dan kontrak/rule set untuk validasi model. |
+| Mengapa? | Menjaga aturan domain konsisten dan mengumpulkan error yang dapat ditampilkan. |
+| Siapa? | Implementor `Validate`, `ValidationSet`, atau deklarasi macro model. |
+| Kapan? | Sebelum menerima input, mengirim form, atau menjalankan aksi aplikasi. |
+| Di mana? | `active_model_rs::validations`. |
+| Bagaimana? | Implementasikan `validate`, susun `ValidationRule`, atau pakai `declare_model_validations!`/`declare_active_model!`. |
+
+## API inti
+
+- Validator: presence, absence, acceptance, length, numericality, format, inclusion/exclusion, confirmation, dan comparison.
+- `ValidationSet<M>` dan `ValidationRule<M>` mendukung context, conditions, strict mode, message interpolation, dan value state.
+- `ValidationCatalog` menyimpan pesan/nama model/atribut berbasis locale.
+- `ValidateWithCallbacks` menggabungkan validasi dengan callback dan normalisasi.
+
+```bash
+cargo run --example validations
+cargo run --example validation_contexts
+cargo run --example validation_options
+cargo run --example validation_dsl
+scripts/validation_parity.sh
+```
+
+Parity runner membandingkan cakupan kasus yang didefinisikan di repository, bukan seluruh Rails. Lihat [studi kasus validasi](../studi_kasus/validasi_model.md).
