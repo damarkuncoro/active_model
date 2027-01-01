@@ -1,89 +1,62 @@
-use active_model_rs::{AttributeTracker, Dirty};
+use active_model_rs::{AttributeAccess, AttributeDirty, AttributeKind, AttributeSet, Dirty};
+use serde_json::json;
 
 struct Person {
-    name: AttributeTracker<Option<String>>,
-    previous_name_change: Option<(Option<String>, Option<String>)>,
+    attributes: AttributeSet,
 }
 
 impl Default for Person {
     fn default() -> Self {
-        Self {
-            name: AttributeTracker::new(None),
-            previous_name_change: None,
-        }
+        let mut attributes = AttributeSet::new();
+        attributes
+            .register("name", AttributeKind::String, None)
+            .expect("person schema is valid");
+        Self { attributes }
     }
 }
 
+impl AttributeAccess for Person {
+    fn attribute_set(&self) -> &AttributeSet {
+        &self.attributes
+    }
+
+    fn attribute_set_mut(&mut self) -> &mut AttributeSet {
+        &mut self.attributes
+    }
+}
+
+active_model_rs::declare_attribute_accessors!(Person, {
+    name: String => name, set_name;
+});
+
+active_model_rs::delegate_attribute_set_dirty!(Person, attributes);
+
 impl Person {
-    fn name(&self) -> Option<&str> {
-        self.name.get().as_deref()
-    }
-
-    fn set_name(&mut self, value: Option<String>) {
-        self.name.set(value);
-    }
-
-    fn changes(&self) -> Option<(Option<String>, Option<String>)> {
-        self.name
-            .change()
-            .map(|(from, to)| (from.clone(), to.clone()))
-    }
-
-    fn previous_changes(&self) -> Option<&(Option<String>, Option<String>)> {
-        self.previous_name_change.as_ref()
-    }
-
     fn save(&mut self) {
         self.changes_applied();
     }
 }
 
-impl Dirty for Person {
-    fn is_changed(&self) -> bool {
-        self.name.is_changed()
-    }
-
-    fn changed_attributes(&self) -> Vec<String> {
-        self.is_changed()
-            .then(|| vec!["name".to_owned()])
-            .unwrap_or_default()
-    }
-
-    fn was_changed(&self, attribute: &str) -> bool {
-        attribute == "name" && self.is_changed()
-    }
-
-    fn changes_applied(&mut self) {
-        self.previous_name_change = self.changes();
-        self.name.changes_applied();
-    }
-
-    fn clear_changes_information(&mut self) {
-        self.name.changes_applied();
-        self.previous_name_change = None;
-    }
-
-    fn restore_attributes(&mut self) {
-        self.name.restore();
-    }
-}
-
-fn main() {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut person = Person::default();
     assert_eq!(person.name(), None);
     assert!(!person.is_changed());
 
-    person.set_name(Some("bob".to_owned()));
+    person.set_name("bob".to_owned())?;
     assert!(person.is_changed());
     assert_eq!(person.changed_attributes(), ["name"]);
-    assert_eq!(person.changes(), Some((None, Some("bob".to_owned()))));
+    assert_eq!(
+        person.attributes.changes().get("name"),
+        Some(&(json!(null), json!("bob")))
+    );
     person.save();
 
-    person.set_name(Some("robert".to_owned()));
+    person.set_name("robert".to_owned())?;
     person.save();
     assert_eq!(
-        person.previous_changes(),
-        Some(&(Some("bob".to_owned()), Some("robert".to_owned())))
+        person.previous_changes().get("name"),
+        Some(&(json!("bob"), json!("robert")))
     );
     println!("previous changes: {:?}", person.previous_changes());
+    Ok(())
 }

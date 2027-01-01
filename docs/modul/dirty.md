@@ -17,6 +17,7 @@
 - `Dirty` mendefinisikan perubahan pada model: `is_changed`, `changed_attributes`, `changes_applied`, dan restore/clear.
 - `AttributeDirty` menambahkan per-model `attribute_change`, `attribute_changed`, `attribute_was`, `attribute_previously_changed`, `attribute_previous_change`, `attribute_previously_was`, `previous_changes`, dan `clear_attribute_change` untuk semua model `AttributeAccess`.
 - `AttributeSet` melacak dirty state per key dan menyimpan `previous_changes` setelah perubahan diterapkan.
+- `delegate_attribute_set_dirty!(Model, field)` menghasilkan implementasi `Dirty` yang meneruskan semua operasi ke field `AttributeSet` bernama.
 
 ```bash
 cargo run --example person_dirty

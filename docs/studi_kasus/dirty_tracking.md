@@ -14,6 +14,8 @@ Padanan `Person` dari Rails, termasuk `changed`, `changes`, `save`, dan `previou
 cargo run --example person_dirty
 ```
 
+Contoh tersebut memakai `delegate_attribute_set_dirty!(Person, attributes)` sehingga implementasi model tidak perlu menulis ulang enam method delegasi `Dirty`.
+
 ```rust
 use active_model_rs::AttributeTracker;
 

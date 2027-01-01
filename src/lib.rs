@@ -62,6 +62,41 @@ pub use serialization::{
 };
 pub use translation::Translation;
 
+/// Delegates the [`Dirty`] contract to an `AttributeSet` field.
+///
+/// The model still owns its `AttributeSet`; this macro only supplies the
+/// standard dirty-state methods that forward to the named field.
+#[macro_export]
+macro_rules! delegate_attribute_set_dirty {
+    ($model:ty, $field:ident) => {
+        impl $crate::Dirty for $model {
+            fn is_changed(&self) -> bool {
+                $crate::Dirty::is_changed(&self.$field)
+            }
+
+            fn changed_attributes(&self) -> Vec<String> {
+                $crate::Dirty::changed_attributes(&self.$field)
+            }
+
+            fn was_changed(&self, attribute: &str) -> bool {
+                $crate::Dirty::was_changed(&self.$field, attribute)
+            }
+
+            fn changes_applied(&mut self) {
+                $crate::Dirty::changes_applied(&mut self.$field);
+            }
+
+            fn clear_changes_information(&mut self) {
+                $crate::Dirty::clear_changes_information(&mut self.$field);
+            }
+
+            fn restore_attributes(&mut self) {
+                $crate::Dirty::restore_attributes(&mut self.$field);
+            }
+        }
+    };
+}
+
 /// Generates typed getters and setters backed by a model's `AttributeSet`.
 ///
 /// The model must implement [`AttributeAccess`], and each named attribute must
