@@ -3,10 +3,24 @@ use serde_json::json;
 use std::collections::HashMap;
 
 fn main() {
+    let mut duplicate_errors = Errors::new();
+    duplicate_errors.add("email", "invalid", "is invalid");
+    duplicate_errors.add("email", "invalid", "is invalid");
+    assert_eq!(duplicate_errors.deduplicate(), 1);
+    assert_eq!(duplicate_errors.len(), 1);
+
     let mut errors = Errors::new();
     errors.add("email", "invalid", "is invalid");
     errors.add_raw(Error::new("base", "blocked", "account is disabled"));
     assert_eq!(errors.iter().count(), 2);
+    assert_eq!(errors.size(), errors.len());
+    assert_eq!((&errors).into_iter().count(), 2);
+    assert_eq!(errors.clone().into_iter().count(), 2);
+    let mut mutable_errors = errors.clone();
+    for error in &mut mutable_errors {
+        error.message.push('!');
+    }
+    assert_eq!(mutable_errors.iter().next().unwrap().message, "is invalid!");
 
     println!("Field errors: {:?}", errors.on("email"));
     println!("Full messages: {:?}", errors.full_messages());
@@ -21,6 +35,7 @@ fn main() {
     assert_eq!(errors.as_json(true)["email"][0], "Email is invalid");
     println!("Problem fields: {:?}", errors.attribute_names());
     println!("Email is invalid? {}", errors.added("email", "invalid"));
+    assert!(errors.added_message("email", "is invalid"));
     println!("Removed email errors: {:?}", errors.delete("email"));
 
     errors.add("email", "invalid", "is invalid");

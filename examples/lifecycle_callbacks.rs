@@ -11,6 +11,14 @@ fn main() {
         record.trace.push("before");
         !record.abort
     });
+    callbacks.before_if(
+        "create",
+        |record: &Record| !record.abort,
+        |record: &mut Record| {
+            record.trace.push("before_if");
+            true
+        },
+    );
     callbacks.around("create", |record: &mut Record, next| {
         record.trace.push("around before");
         let continued = next(record);
@@ -20,6 +28,11 @@ fn main() {
     callbacks.after("create", |record: &mut Record| {
         record.trace.push("after");
     });
+    callbacks.after_if(
+        "create",
+        |record: &Record| record.trace.contains(&"action"),
+        |record: &mut Record| record.trace.push("after_if"),
+    );
 
     let mut record = Record {
         trace: Vec::new(),
@@ -31,7 +44,15 @@ fn main() {
     }));
     assert_eq!(
         record.trace,
-        ["before", "around before", "action", "around after", "after"]
+        [
+            "before",
+            "before_if",
+            "around before",
+            "action",
+            "around after",
+            "after_if",
+            "after"
+        ]
     );
 
     let mut blocked = Record {

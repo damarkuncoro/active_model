@@ -15,6 +15,8 @@
 
 - `Callbacks`: `before_validation`, `normalize_attributes`, dan `after_validation`.
 - `CallbackChain`: menyusun handler berurutan dan mendukung abort.
+- `before_if(event, condition, callback)`: menjalankan callback sebelum event hanya jika predicate cocok; kondisi false membiarkan chain berlanjut.
+- `after_if(event, condition, callback)`: menjalankan callback setelah action hanya jika predicate cocok.
 - `ValidateWithCallbacks`: menjalankan before hook, normalisasi, validasi context, lalu after hook.
 - `validate_with_callbacks(model, context, chain)`: membungkus lifecycle validasi di dalam `CallbackChain` bernama `VALIDATION_EVENT`; callback before/around dapat membatalkan event dan callback after berjalan setelah action selesai.
 

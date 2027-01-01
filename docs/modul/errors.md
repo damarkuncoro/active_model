@@ -19,6 +19,10 @@
 - `as_json(full_messages)` mengembalikan JSON object dengan pesan biasa atau pesan lengkap, sesuai opsi.
 - `to_a()` mengembalikan seluruh pesan lengkap, sama dengan `full_messages()` dan alias Rails `to_a`.
 - `iter()` menelusuri error satu per satu dalam urutan penambahan, seperti `Errors#each` Rails.
+- `size()` adalah alias `len()` untuk jumlah error tersimpan.
+- `added_message(attribute, message)` memeriksa teks pesan persis, melengkapi `added(attribute, kind)` yang mencari kind error.
+- `deduplicate()` membuang error identik berulang, mempertahankan urutan pertama, dan mengembalikan jumlah yang dihapus.
+- `&Errors`, `&mut Errors`, dan `Errors` mengimplementasikan `IntoIterator`: gunakan iterasi bersama untuk membaca, iterasi mutable untuk mengubah, atau iterasi owned untuk memindahkan setiap `Error` keluar dari koleksi.
 - `NestedError` menambahkan prefix path saat membawa error dari objek anak.
 - Full message dapat dirender dengan catalog locale atau nama atribut/model khusus.
 
