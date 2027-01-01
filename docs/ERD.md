@@ -7,90 +7,36 @@ Crate ini tidak menyediakan database, tabel, foreign key, atau persistence layer
 ## Diagram hubungan
 
 ```mermaid
-erDiagram
-    APPLICATION_MODEL ||--|| ATTRIBUTE_SET : "mengakses"
-    ATTRIBUTE_SET ||--o{ ATTRIBUTE_DEFINITION : "mendefinisikan key"
-    ATTRIBUTE_SET ||--o{ ATTRIBUTE_VALUE : "menyimpan nilai"
-    ATTRIBUTE_SET ||--o{ ATTRIBUTE_ORIGIN : "mencatat asal nilai"
-    ATTRIBUTE_SET ||--o{ ATTRIBUTE_NORMALIZER : "menormalkan per key"
-    ATTRIBUTE_SET ||--|| ATTRIBUTE_TYPE_REGISTRY : "memakai"
+flowchart LR
+    Model["APPLICATION_MODEL<br/>ActiveModel, AttributeAccess, Validate"]
+    Attributes["ATTRIBUTE_SET<br/>current and original values<br/>typed values, origins, changes"]
+    Definition["ATTRIBUTE_DEFINITION<br/>type, default, required, nullable"]
+    Value["ATTRIBUTE_VALUE<br/>JSON value and typed value"]
+    Origin["ATTRIBUTE_ORIGIN<br/>assignment source"]
+    Normalizer["ATTRIBUTE_NORMALIZER<br/>per-key normalization closure"]
+    Registry["ATTRIBUTE_TYPE_REGISTRY<br/>custom type casters"]
+    Parameters["ATTRIBUTE_PARAMETERS<br/>values and permitted flag"]
+    Builder["MODEL_BUILDER<br/>one-build assignments"]
+    Factory["MODEL_FACTORY<br/>reusable baseline attributes"]
+    ValidationSet["VALIDATION_SET<br/>ordered rules"]
+    Rule["VALIDATION_RULE<br/>attribute, context, options, validator"]
+    Errors["ERRORS<br/>validation error collection"]
+    Error["VALIDATION_ERROR<br/>attribute, kind, message, options"]
 
-    ATTRIBUTE_PARAMETERS }o--o{ ATTRIBUTE_VALUE : "membawa input bernama"
-    MODEL_BUILDER }o--o{ ATTRIBUTE_VALUE : "mengumpulkan assignment"
-    MODEL_FACTORY }o--o{ ATTRIBUTE_VALUE : "menyimpan baseline"
-    MODEL_BUILDER }o--|| APPLICATION_MODEL : "membangun instance"
-    MODEL_FACTORY }o--o{ APPLICATION_MODEL : "membangun instance baru"
-
-    APPLICATION_MODEL }o--o| VALIDATION_SET : "dapat memakai"
-    VALIDATION_SET ||--|{ VALIDATION_RULE : "mengelompokkan"
-    APPLICATION_MODEL ||--o{ ERRORS : "menghasilkan saat validasi"
-    ERRORS ||--o{ VALIDATION_ERROR : "berisi"
-
-    APPLICATION_MODEL {
-        trait ActiveModel
-        trait AttributeAccess
-        trait Validate
-    }
-    ATTRIBUTE_SET {
-        map attributes
-        map original_attributes
-        map typed_attributes
-        map definitions
-        map origins
-        map previous_changes
-    }
-    ATTRIBUTE_DEFINITION {
-        AttributeType type
-        JSON default
-        bool required
-        bool nullable
-    }
-    ATTRIBUTE_VALUE {
-        string key
-        JSON value
-        AttributeValue typed_value
-    }
-    ATTRIBUTE_ORIGIN {
-        enum origin
-    }
-    ATTRIBUTE_NORMALIZER {
-        string key
-        closure normalizer
-        bool apply_to_nil
-    }
-    ATTRIBUTE_TYPE_REGISTRY {
-        custom cast definitions
-    }
-    ATTRIBUTE_PARAMETERS {
-        map values
-        bool permitted
-    }
-    MODEL_BUILDER {
-        map attributes
-        type model
-    }
-    MODEL_FACTORY {
-        map baseline_attributes
-        type model
-    }
-    VALIDATION_SET {
-        ordered rules
-    }
-    VALIDATION_RULE {
-        string attribute
-        list contexts
-        ValidationOptions options
-        validator closure
-    }
-    ERRORS {
-        list errors
-    }
-    VALIDATION_ERROR {
-        string attribute
-        string kind
-        string message
-        map options
-    }
+    Model -->|accesses one| Attributes
+    Attributes -->|defines zero or more| Definition
+    Attributes -->|stores zero or more| Value
+    Attributes -->|tracks zero or more| Origin
+    Attributes -->|uses per key| Normalizer
+    Attributes -->|uses| Registry
+    Parameters -->|permitted input| Builder
+    Builder -->|collects values for| Model
+    Factory -->|baseline for fresh instances| Model
+    Factory -->|can start| Builder
+    Model -->|may use| ValidationSet
+    ValidationSet -->|contains one or more| Rule
+    Model -->|validation returns| Errors
+    Errors -->|contains zero or more| Error
 ```
 
 ## Cara membaca relasi
