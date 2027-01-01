@@ -1,6 +1,7 @@
 //! Reusable generic factories for constructing model instances from defaults.
 
 mod assign_attributes;
+mod assign_parameters;
 mod build;
 mod build_validated;
 mod build_validated_with;
