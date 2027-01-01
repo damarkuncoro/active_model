@@ -64,6 +64,8 @@ Factory mengulang konfigurasi atribut, bukan instance model; `assign_attributes`
 
 `ActiveModelApi::from_parameters` menerima `AttributeParameters` dan menolak parameter yang belum dipermit, termasuk saat model diinisialisasi.
 
+Error builder dibagi menurut tahapnya: `.assign_parameters` mengembalikan `AttributeAssignmentError::ForbiddenAttributes` jika belum dipermit; `.build()` mengembalikan `AttributeError` untuk key yang tidak dikenal atau nilai yang gagal dicast; `.build_validated()` mengembalikan `ModelBuildError::Validation` untuk model yang assignment-nya berhasil tetapi tidak lolos validasi. `email_contact` memeriksa tiap kasus tersebut.
+
 `slice_attributes` menghasilkan map owned yang hanya berisi key yang ada. `values_at` mempertahankan urutan permintaan dan memberi `None` untuk key yang tidak ada. Ini padanan eksplisit Rust untuk `ActiveModel::Access`; Rust tidak memanggil method field secara dinamis.
 
 `declare_model_attributes!` mendeklarasikan schema sekaligus getter/setter; `declare_attribute_accessors!` dapat dipakai saat schema dibuat terpisah. `declare_attribute_aliases!` dapat membuat alias getter/setter. Contohnya ada di `cargo run --example attribute_accessors` dan `cargo run --example attribute_aliases`.

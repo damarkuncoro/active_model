@@ -1,5 +1,5 @@
 use active_model_rs::{
-    ActiveModelApi, ActiveModelBuilder, AttributeAssignmentError, AttributeKind,
+    ActiveModelApi, ActiveModelBuilder, AttributeAssignmentError, AttributeError, AttributeKind,
     AttributeParameters, Errors, ModelBuildError, ModelFactory, Validate,
 };
 use serde_json::{json, Map};
@@ -69,6 +69,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     assert!(matches!(
         ModelFactory::<EmailContact>::default().assign_parameters(&unpermitted),
         Err(AttributeAssignmentError::ForbiddenAttributes)
+    ));
+
+    let unknown_attribute = ActiveModelBuilder::<EmailContact>::default()
+        .set_attribute("emial", "david@example.com")
+        .build();
+    assert!(matches!(
+        unknown_attribute,
+        Err(AttributeError::UnregisteredAttribute { .. })
+            | Err(AttributeError::UnknownAttribute { .. })
+    ));
+    let invalid_cast = ActiveModelBuilder::<EmailContact>::default()
+        .set_attribute("email", json!({ "invalid": "value" }))
+        .build();
+    assert!(matches!(
+        invalid_cast,
+        Err(AttributeError::InvalidValue { .. })
     ));
 
     let factory = ModelFactory::<EmailContact>::new()

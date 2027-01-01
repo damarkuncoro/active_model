@@ -118,6 +118,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 `declare_active_model!` creates the struct, schema, accessors, typed builder, and validation implementation in one declaration. The generated builder exposes only declared fields, so misspelled field names are compile errors. `ActiveModelBuilder` remains available for dynamic maps and runtime attribute names. Both it and `ModelFactory` work with any model implementing `ActiveModelApi`; validated build methods also require `Validate`. Assignment checks the registered schema and casts values before validation.
 
+Errors identify the stage that failed: unpermitted input returns `AttributeAssignmentError`, unknown keys or failed casts return `AttributeError`, and model rule failures return `ModelBuildError::Validation`.
+
 ## Main modules
 
 - `validations`: presence, absence, acceptance, length, numericality, format, inclusion, exclusion, confirmation, and comparison helpers.
