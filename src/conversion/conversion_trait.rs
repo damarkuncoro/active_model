@@ -7,9 +7,16 @@ pub trait Conversion {
     }
 
     fn to_param(&self) -> Option<String> {
-        self.to_key()
+        self.is_persisted()
+            .then(|| self.to_key())
+            .flatten()
             .filter(|key| !key.is_empty())
             .map(|key| key.join("-"))
+    }
+
+    /// Reports whether a key is eligible for URL parameters. Defaults to false.
+    fn is_persisted(&self) -> bool {
+        false
     }
 
     fn to_key(&self) -> Option<Vec<String>>;

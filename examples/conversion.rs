@@ -5,6 +5,10 @@ struct BlogPost {
 }
 
 impl Conversion for BlogPost {
+    fn is_persisted(&self) -> bool {
+        true
+    }
+
     fn to_key(&self) -> Option<Vec<String>> {
         Some(vec![self.id.to_string()])
     }
@@ -13,8 +17,20 @@ impl Conversion for BlogPost {
 struct EmptyKey;
 
 impl Conversion for EmptyKey {
+    fn is_persisted(&self) -> bool {
+        true
+    }
+
     fn to_key(&self) -> Option<Vec<String>> {
         Some(Vec::new())
+    }
+}
+
+struct NewBlogPost;
+
+impl Conversion for NewBlogPost {
+    fn to_key(&self) -> Option<Vec<String>> {
+        Some(vec![String::from("42")])
     }
 }
 
@@ -27,4 +43,5 @@ fn main() {
     println!("Partial path: {}", post.to_partial_path(&name));
     assert_eq!(post.to_param(), Some(String::from("42")));
     assert_eq!(EmptyKey.to_param(), None);
+    assert_eq!(NewBlogPost.to_param(), None);
 }

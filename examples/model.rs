@@ -51,6 +51,10 @@ impl Dirty for User {
 }
 
 impl Conversion for User {
+    fn is_persisted(&self) -> bool {
+        self.id.is_some()
+    }
+
     fn to_key(&self) -> Option<Vec<String>> {
         self.id.map(|id| vec![id.to_string()])
     }
