@@ -10,7 +10,10 @@
 
 ```bash
 cargo run --example validation_options
+cargo run --example validation_dsl
 ```
+
+`validation_dsl` menunjukkan shorthand `presence` dan `absence` pada `declare_model_validations!` untuk model yang memiliki `AttributeAccess`.
 
 ## API utama
 

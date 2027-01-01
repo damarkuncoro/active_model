@@ -71,6 +71,36 @@ pub use validation_set::ValidationSet;
 /// Rules can use `ValidationRule::on`, `when`, `unless`, and shared options.
 #[macro_export]
 macro_rules! declare_model_validations {
+    ($model:ty, {
+        presence: [$($present:literal),+ $(,)?],
+        absence: [$($absent:literal),+ $(,)?] $(,)?
+    }) => {
+        impl $crate::Validate for $model {
+            fn validate(&self, errors: &mut $crate::Errors) {
+                for attribute in [$($present),+] {
+                    let value = $crate::AttributeAccess::read_attribute(self, attribute)
+                        .unwrap_or(&$crate::serde_json::Value::Null);
+                    $crate::validate_presence(attribute, value, errors, None);
+                }
+                for attribute in [$($absent),+] {
+                    let value = $crate::AttributeAccess::read_attribute(self, attribute)
+                        .unwrap_or(&$crate::serde_json::Value::Null);
+                    $crate::validate_absence(attribute, value, errors, None);
+                }
+            }
+        }
+    };
+    ($model:ty, { absence: [$($attribute:literal),+ $(,)?] }) => {
+        impl $crate::Validate for $model {
+            fn validate(&self, errors: &mut $crate::Errors) {
+                for attribute in [$($attribute),+] {
+                    let value = $crate::AttributeAccess::read_attribute(self, attribute)
+                        .unwrap_or(&$crate::serde_json::Value::Null);
+                    $crate::validate_absence(attribute, value, errors, None);
+                }
+            }
+        }
+    };
     ($model:ty, { presence: [$($attribute:literal),+ $(,)?] }) => {
         impl $crate::Validate for $model {
             fn validate(&self, errors: &mut $crate::Errors) {
