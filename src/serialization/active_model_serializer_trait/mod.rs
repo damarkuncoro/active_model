@@ -63,6 +63,27 @@ pub trait ActiveModelSerializer: Serialize {
         self.as_json_with_nested_options(options)
     }
 
+    /// Wraps the serialized value in an object under the requested root key.
+    fn as_json_with_root(
+        &self,
+        root: &str,
+        options: SerializationOptions<'_>,
+    ) -> Result<Value, serde_json::Error> {
+        let value = self.as_json_with(options)?;
+        Ok(Value::Object(serde_json::Map::from_iter([(
+            root.to_owned(),
+            value,
+        )])))
+    }
+
+    fn to_json_string_with_root(
+        &self,
+        root: &str,
+        options: SerializationOptions<'_>,
+    ) -> Result<String, serde_json::Error> {
+        serde_json::to_string(&self.as_json_with_root(root, options)?)
+    }
+
     fn as_json(&self) -> Result<Value, serde_json::Error> {
         serde_json::to_value(self)
     }

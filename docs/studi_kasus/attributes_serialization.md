@@ -113,6 +113,7 @@ Jalankan demonstrasi lengkap dengan `cargo run --example attribute_schema`.
 - `restore_attribute` memulihkan satu key, `clear_attribute_change` menetapkan baseline satu key, `clear_attribute_changes(&[...])` melakukan hal yang sama untuk beberapa key, dan `clear_changes_information` menghapus current serta previous change history.
 - `as_json` menghasilkan `serde_json::Value` untuk semua tipe yang mengimplementasikan Serde `Serialize`.
 - `serializable_hash` dan varian `serializable_hash_with_*` menyediakan padanan nama API Rails untuk map terserialisasi, filter field, include nested, dan nilai method hasil hitung.
+- `as_json_with_root` dan `to_json_string_with_root` membungkus payload pada key root yang ditentukan caller.
 - `to_json_string` menghasilkan string JSON.
 - `as_json_with` dan `to_json_string_with` dapat memilih field memakai `only`/`except` di object teratas.
 - `ExtendedSerializationOptions` menambahkan filter nested `include` dan nilai field `methods` yang dihitung oleh model.
