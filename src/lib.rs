@@ -41,7 +41,7 @@ pub use attributes::{
     AttributeSet, AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue,
     MissingAttributeError, RangeError, SliceAttributes, ValuesAt,
 };
-pub use callbacks::{CallbackChain, Callbacks};
+pub use callbacks::{validate_with_callbacks, CallbackAborted, CallbackChain, Callbacks, VALIDATION_EVENT};
 pub use conversion::Conversion;
 pub use dirty::{AttributeTracker, Dirty};
 pub use error::{Error, ErrorDetail};

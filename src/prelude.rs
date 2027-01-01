@@ -4,7 +4,9 @@ pub use crate::attributes::{
     AttributeOrigin, AttributeSet, AttributeType, AttributeTypeRegistry, AttributeValue,
     DecimalValue, MissingAttributeError, RangeError, SliceAttributes, ValuesAt,
 };
-pub use crate::callbacks::{CallbackChain, Callbacks};
+pub use crate::callbacks::{
+    validate_with_callbacks, CallbackAborted, CallbackChain, Callbacks, VALIDATION_EVENT,
+};
 pub use crate::conversion::Conversion;
 pub use crate::dirty::{AttributeTracker, Dirty};
 pub use crate::error::{Error, ErrorDetail};
