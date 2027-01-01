@@ -149,6 +149,7 @@ cargo test
 - [Panduan penggunaan](docs/PANDUAN_PENGGUNAAN.md)
 - [Studi kasus per modul](docs/studi_kasus/README.md)
 - [Indeks dokumentasi](docs/README.md)
+- [ERD konseptual](docs/ERD.md)
 - [Dokumentasi API dengan 5W1H](DOCUMENTATION.md)
 - [Source Rails Active Model yang menjadi referensi](docs/referensi/activemodel)
 
