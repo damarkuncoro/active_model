@@ -9,12 +9,15 @@ fn main() {
 
     println!("Field errors: {:?}", errors.on("email"));
     println!("Full messages: {:?}", errors.full_messages());
+    assert_eq!(errors.to_a(), errors.full_messages());
     assert_eq!(errors.messages(), errors.to_hash());
     println!("Grouped errors: {:?}", errors.to_hash());
     assert_eq!(
         errors.to_hash_with_full_messages()["email"],
         vec!["Email is invalid"]
     );
+    assert_eq!(errors.as_json(false)["email"][0], "is invalid");
+    assert_eq!(errors.as_json(true)["email"][0], "Email is invalid");
     println!("Problem fields: {:?}", errors.attribute_names());
     println!("Email is invalid? {}", errors.added("email", "invalid"));
     println!("Removed email errors: {:?}", errors.delete("email"));

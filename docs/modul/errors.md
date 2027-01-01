@@ -16,6 +16,8 @@
 - `Errors` menyimpan daftar error, menyediakan `messages()`/`to_hash()` per atribut, `details()`, `len`, `is_empty`, query per atribut/kind, pencocokan opsi subset/ketat, dan clear/delete.
 - `where_error(attribute, kind, options)` menggabungkan filter atribut, kind opsional, dan subset detail options dalam satu pencarian; ini padanan Rust untuk `Errors#where`.
 - `to_hash_with_full_messages()` mengelompokkan pesan lengkap per atribut, melengkapi `to_hash()` yang hanya mengembalikan pesan tanpa nama atribut.
+- `as_json(full_messages)` mengembalikan JSON object dengan pesan biasa atau pesan lengkap, sesuai opsi.
+- `to_a()` mengembalikan seluruh pesan lengkap, sama dengan `full_messages()` dan alias Rails `to_a`.
 - `NestedError` menambahkan prefix path saat membawa error dari objek anak.
 - Full message dapat dirender dengan catalog locale atau nama atribut/model khusus.
 
