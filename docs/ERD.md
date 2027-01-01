@@ -7,37 +7,39 @@ Crate ini tidak menyediakan database, tabel, foreign key, atau persistence layer
 ## Diagram hubungan
 
 ```mermaid
-flowchart LR
-    Model["APPLICATION_MODEL<br/>ActiveModel, AttributeAccess, Validate"]
-    Attributes["ATTRIBUTE_SET<br/>current and original values<br/>typed values, origins, changes"]
-    Definition["ATTRIBUTE_DEFINITION<br/>type, default, required, nullable"]
-    Value["ATTRIBUTE_VALUE<br/>JSON value and typed value"]
-    Origin["ATTRIBUTE_ORIGIN<br/>assignment source"]
-    Normalizer["ATTRIBUTE_NORMALIZER<br/>per-key normalization closure"]
-    Registry["ATTRIBUTE_TYPE_REGISTRY<br/>custom type casters"]
-    Parameters["ATTRIBUTE_PARAMETERS<br/>values and permitted flag"]
-    Builder["MODEL_BUILDER<br/>one-build assignments"]
-    Factory["MODEL_FACTORY<br/>reusable baseline attributes"]
-    ValidationSet["VALIDATION_SET<br/>ordered rules"]
-    Rule["VALIDATION_RULE<br/>attribute, context, options, validator"]
-    Errors["ERRORS<br/>validation error collection"]
-    Error["VALIDATION_ERROR<br/>attribute, kind, message, options"]
-
-    Model -->|accesses one| Attributes
-    Attributes -->|defines zero or more| Definition
-    Attributes -->|stores zero or more| Value
-    Attributes -->|tracks zero or more| Origin
-    Attributes -->|uses per key| Normalizer
-    Attributes -->|uses| Registry
-    Parameters -->|permitted input| Builder
-    Builder -->|collects values for| Model
-    Factory -->|baseline for fresh instances| Model
-    Factory -->|can start| Builder
-    Model -->|may use| ValidationSet
-    ValidationSet -->|contains one or more| Rule
-    Model -->|validation returns| Errors
-    Errors -->|contains zero or more| Error
+flowchart TD
+    ApplicationModel --> AttributeSet
+    AttributeSet --> AttributeDefinition
+    AttributeSet --> AttributeValue
+    AttributeSet --> AttributeOrigin
+    AttributeSet --> AttributeNormalizer
+    AttributeSet --> AttributeTypeRegistry
+    AttributeParameters --> ModelBuilder
+    ModelBuilder --> ApplicationModel
+    ModelFactory --> ApplicationModel
+    ModelFactory --> ModelBuilder
+    ApplicationModel --> ValidationSet
+    ValidationSet --> ValidationRule
+    ApplicationModel --> Errors
+    Errors --> ValidationError
 ```
+
+Node pada diagram menunjukkan tipe atau kontrak. Panah berarti “menggunakan”, “menyimpan”, “membangun”, atau “menghasilkan”; rincian relasi ada pada tabel di bawah.
+
+| Entitas | Isi atau peran |
+|---|---|
+| `ApplicationModel` | Struct aplikasi yang dapat mengimplementasikan `ActiveModel`, `AttributeAccess`, dan `Validate`. |
+| `AttributeSet` | Menyimpan nilai saat ini/asli, nilai bertipe, definisi schema, asal nilai, dan perubahan. |
+| `AttributeDefinition` | Type atribut, default, status required, dan nullable. |
+| `AttributeValue` | Nilai hasil casting ke JSON, string, integer, float, boolean, date/time, decimal, atau binary. |
+| `AttributeOrigin` | Asal nilai: default schema, default aplikasi, assignment, atau direct set. |
+| `AttributeNormalizer` | Closure normalisasi yang terdaftar per key. |
+| `AttributeTypeRegistry` | Registry caster untuk tipe atribut kustom. |
+| `AttributeParameters` | Map input dengan status apakah key sudah dipermit. |
+| `ModelBuilder` | Assignment untuk satu instance yang akan dibangun. |
+| `ModelFactory` | Baseline atribut reusable untuk membangun instance baru. |
+| `ValidationSet` / `ValidationRule` | Kumpulan rule berurutan; rule dapat memakai context dan opsi. |
+| `Errors` / `ValidationError` | Hasil validasi model dan error per atribut. |
 
 ## Cara membaca relasi
 
