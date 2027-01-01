@@ -43,6 +43,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // Assignment casts the raw JSON input according to each registered type.
     attributes.assign("age", json!("21"))?;
+    assert_eq!(attributes.get("age"), Some(&json!(21)));
+    assert_eq!(
+        attributes.attribute_before_type_cast("age"),
+        Some(&json!("21"))
+    );
     attributes.assign("retries", json!("5"))?;
     attributes.assign("email", json!("  USER@EXAMPLE.COM  "))?;
 
@@ -51,8 +56,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         (String::from("email"), json!(" NEXT@EXAMPLE.COM ")),
     ]);
     attributes.assign_attributes(&batch)?;
+    attributes.assign("age", json!("23"))?;
 
-    assert_eq!(attributes.get("age"), Some(&json!(22)));
+    assert_eq!(attributes.get("age"), Some(&json!(23)));
+    assert_eq!(
+        attributes.attribute_before_type_cast("age"),
+        Some(&json!("23"))
+    );
     assert_eq!(
         attributes.origin_for("age"),
         Some(AttributeOrigin::UserAssigned)
@@ -80,11 +90,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Restore the values captured when the attributes were registered.
     attributes.restore_attributes();
     assert_eq!(attributes.get("age"), Some(&json!(18)));
+    assert_eq!(
+        attributes.attribute_before_type_cast("age"),
+        Some(&json!(18))
+    );
     assert_eq!(attributes.get("email"), Some(&Value::Null));
 
     // Assign another value and commit it as the new baseline.
     attributes.assign("age", json!(25))?;
     attributes.changes_applied();
+    assert_eq!(
+        attributes.attribute_before_type_cast("age"),
+        Some(&json!(25))
+    );
     assert!(!attributes.is_changed());
 
     println!("Committed attributes: {:?}", attributes.inner());

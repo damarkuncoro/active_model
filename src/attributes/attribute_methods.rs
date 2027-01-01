@@ -14,6 +14,14 @@ pub trait AttributeMethods: AttributeAccess {
     fn clear_attribute(&mut self, name: &str) -> Result<(), AttributeError> {
         self.write_attribute(name, Value::Null)
     }
+
+    fn attribute_before_type_cast(&self, name: &str) -> Option<&Value> {
+        self.attribute_set().attribute_before_type_cast(name)
+    }
+
+    fn attributes_before_type_cast(&self) -> &std::collections::HashMap<String, Value> {
+        self.attribute_set().attributes_before_type_cast()
+    }
 }
 
 impl<T: AttributeAccess> AttributeMethods for T {}

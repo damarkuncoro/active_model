@@ -18,9 +18,15 @@ impl AttributeSet {
                 self.normalizers.insert(key.clone(), normalizer.clone());
             }
             let attribute_type = definition.attribute_type().clone();
-            let value =
-                self.cast_and_normalize(&key, &attribute_type, definition.default_value().clone())?;
-            self.save_definition(key, attribute_type, value, AttributeOrigin::Default);
+            let before_type_cast = definition.default_value().clone();
+            let value = self.cast_and_normalize(&key, &attribute_type, before_type_cast.clone())?;
+            self.save_definition(
+                key,
+                attribute_type,
+                value,
+                before_type_cast,
+                AttributeOrigin::Default,
+            );
         }
         Ok(())
     }

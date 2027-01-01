@@ -19,5 +19,11 @@ impl AttributeSet {
         } else {
             self.original_origins.remove(attribute);
         }
+        if let Some(value) = self.before_type_cast.get(attribute).cloned() {
+            self.original_before_type_cast
+                .insert(attribute.to_owned(), value);
+        } else {
+            self.original_before_type_cast.remove(attribute);
+        }
     }
 }
