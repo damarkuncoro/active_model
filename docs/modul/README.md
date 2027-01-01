@@ -8,7 +8,7 @@ Untuk pemetaan seluruh module dan class publik Rails ke API crate ini, lihat [ma
 |---|---|---|
 | [associations](./associations.md) | Typed foreign-key references dan explicit in-memory lookup | `associations`, `active_model_relationships` |
 | [attributes](./attributes.md) | Schema, casting, assignment, generated attribute methods, normalisasi, dirty state per key | `attributes`, `attribute_schema`, `attribute_methods` |
-| [callbacks](./callbacks.md) | Hook lifecycle dan validasi dengan callback | `callbacks`, `lifecycle_callbacks` |
+| [callbacks](./callbacks.md) | Hook lifecycle dan validasi dengan callback | `callbacks`, `lifecycle_callbacks`, `validation_callback_chain` |
 | [conversion](./conversion.md) | Model key, parameter, dan partial path | `conversion` |
 | [dirty](./dirty.md) | Perubahan nilai model dan atribut | `dirty`, `errors_dirty_edge_cases` |
 | [error](./error.md) | Satu error atribut dan detailnya | `errors` |
@@ -17,7 +17,7 @@ Untuk pemetaan seluruh module dan class publik Rails ke API crate ini, lihat [ma
 | [naming](./naming.md) | ModelName, infleksi, dan nama route | `naming` |
 | [secure_password](./secure_password.md) | Digest BCrypt dan validasi password | `secure_password`, `secure_password_edge_cases` |
 | [serialization](./serialization.md) | Serialisasi JSON/XML, filtering, dan nested include | `serialization`, `nested_serialization`, `xml_serialization` |
-| [validations](./validations.md) | Validator, rule set, context, validator object, dan DSL deklaratif | `validations`, `validation_contexts`, `validation_options`, `validation_methods` |
+| [validations](./validations.md) | Validator, rule set, context, validator object, error, dan DSL deklaratif | `validations`, `validation_contexts`, `validation_options`, `validation_methods`, `validation_error` |
 | [lint](./lint.md) | Pemeriksaan runtime untuk kontrak dasar model | `model_lint` |
 | [version](./version.md) | Metadata versi crate saat compile time | `version` |
 

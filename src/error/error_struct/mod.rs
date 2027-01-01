@@ -12,4 +12,6 @@ pub struct Error {
 mod display;
 mod full_message;
 mod humanize;
+mod matches;
 mod new;
+mod strict_matches;

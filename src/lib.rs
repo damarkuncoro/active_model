@@ -41,7 +41,9 @@ pub use attributes::{
     AttributeSet, AttributeType, AttributeTypeRegistry, AttributeValue, DecimalValue,
     MissingAttributeError, RangeError, SliceAttributes, ValuesAt,
 };
-pub use callbacks::{validate_with_callbacks, CallbackAborted, CallbackChain, Callbacks, VALIDATION_EVENT};
+pub use callbacks::{
+    validate_with_callbacks, CallbackAborted, CallbackChain, Callbacks, VALIDATION_EVENT,
+};
 pub use conversion::Conversion;
 pub use dirty::{AttributeTracker, Dirty};
 pub use error::{Error, ErrorDetail};
@@ -49,7 +51,7 @@ pub use errors::{Errors, NestedError};
 pub use lint::{Lint, LintFailure};
 pub use model::{ActiveModel, ActiveModelApi, ActiveModelBuilder, ModelBuildError, ModelFactory};
 pub use naming::{ActiveModelName, ModelName};
-pub use secure_password::SecurePassword;
+pub use secure_password::{SecurePassword, SecurePasswordAccess};
 pub use serde_json;
 pub use serialization::{
     ActiveModelSerializer, ActiveModelXmlSerializer, ExtendedSerializationOptions,
@@ -141,6 +143,22 @@ macro_rules! declare_attribute_methods {
                     $crate::AttributeMethods::has_attribute(self, $has_attribute)
                 }
             )*
+        }
+    };
+}
+
+/// Connects a model field to the generic `SecurePasswordAccess` API.
+#[macro_export]
+macro_rules! declare_secure_password {
+    ($model:ty, $field:ident) => {
+        impl $crate::SecurePasswordAccess for $model {
+            fn secure_password_state(&self) -> &$crate::SecurePassword {
+                &self.$field
+            }
+
+            fn secure_password_state_mut(&mut self) -> &mut $crate::SecurePassword {
+                &mut self.$field
+            }
         }
     };
 }
@@ -276,11 +294,11 @@ pub use validations::{
     validate_length, validate_length_with_model, validate_length_with_options,
     validate_model_acceptance, validate_model_acceptance_with_values, validate_model_confirmation,
     validate_numeric_string, validate_numericality, validate_numericality_with_model,
-    validate_numericality_with_options, validate_presence, validate_string_confirmation,
-    validation_each, AcceptanceValue, ComparisonOptions, ConfirmationAccess, ConfirmationAttribute,
-    DynamicComparisonOptions, DynamicLengthOptions, DynamicNumericalityOptions, FormatOptions,
-    HasLength, IsPresent, LengthOptions, ModelValidator, NumericalValue, NumericalityOptions,
-    StrictValidationError, ToAcceptanceValue, Validate, ValidateWithCallbacks, ValidationCatalog,
-    ValidationOptions, ValidationRule, ValidationSet, ValidationValueState,
-    VirtualAcceptanceAccess, VirtualAcceptanceAttribute,
+    validate_numericality_with_options, validate_or_error, validate_presence,
+    validate_string_confirmation, validation_each, AcceptanceValue, ComparisonOptions,
+    ConfirmationAccess, ConfirmationAttribute, DynamicComparisonOptions, DynamicLengthOptions,
+    DynamicNumericalityOptions, FormatOptions, HasLength, IsPresent, LengthOptions, ModelValidator,
+    NumericalValue, NumericalityOptions, StrictValidationError, ToAcceptanceValue, Validate,
+    ValidateWithCallbacks, ValidationCatalog, ValidationError, ValidationOptions, ValidationRule,
+    ValidationSet, ValidationValueState, VirtualAcceptanceAccess, VirtualAcceptanceAttribute,
 };

@@ -16,11 +16,13 @@
 - `Callbacks`: `before_validation`, `normalize_attributes`, dan `after_validation`.
 - `CallbackChain`: menyusun handler berurutan dan mendukung abort.
 - `ValidateWithCallbacks`: menjalankan before hook, normalisasi, validasi context, lalu after hook.
+- `validate_with_callbacks(model, context, chain)`: membungkus lifecycle validasi di dalam `CallbackChain` bernama `VALIDATION_EVENT`; callback before/around dapat membatalkan event dan callback after berjalan setelah action selesai.
 
 ```bash
 cargo run --example callbacks
 cargo run --example lifecycle_callbacks
+cargo run --example validation_callback_chain
 cargo run --example attribute_schema
 ```
 
-Hook tidak dipanggil otomatis oleh crate; aplikasi menentukan kapan lifecycle berjalan. Detail ada di [studi kasus callbacks](../studi_kasus/callbacks.md).
+Pemanggil tetap menentukan kapan lifecycle dijalankan; helper tersebut menghubungkan seluruh callback event dengan hook validasi dalam satu pemanggilan. Detail ada di [studi kasus callbacks](../studi_kasus/callbacks.md).

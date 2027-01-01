@@ -20,8 +20,11 @@ pub mod numericality;
 pub mod numericality_options;
 /// Presence and absence checks.
 pub mod presence;
+mod validate_or_error;
 /// Callback-aware validation runner.
 pub mod validate_with_callbacks;
+/// Errors returned when validation does not pass.
+mod validation_error;
 /// Shared rule options and strict validation errors.
 pub mod validation_options;
 /// Reusable conditional validation rules.
@@ -65,7 +68,9 @@ pub use numericality_options::{
     NumericalityOptions,
 };
 pub use presence::{validate_absence, validate_presence, IsPresent};
+pub use validate_or_error::validate_or_error;
 pub use validate_with_callbacks::ValidateWithCallbacks;
+pub use validation_error::ValidationError;
 pub use validation_options::{StrictValidationError, ValidationOptions, ValidationValueState};
 pub use validation_rule::{validation_each, ValidationRule};
 pub use validation_set::ValidationSet;

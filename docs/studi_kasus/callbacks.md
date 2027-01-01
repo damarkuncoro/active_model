@@ -15,3 +15,5 @@ cargo run --example lifecycle_callbacks
 Untuk event yang berhasil, urutannya `before`, bagian awal `around`, action, bagian akhir `around`, lalu `after` (urut terbalik untuk beberapa callback `after`). Jika callback `before` mengembalikan `false`, action dan callback berikutnya dilewati. Callback `around` harus memanggil `next` agar chain berlanjut.
 
 Hook `Callbacks` untuk validasi tetap tersedia secara terpisah sebagai `before_validation`, `normalize_attributes`, dan `after_validation`.
+
+Gunakan `validate_with_callbacks(model, context, &chain)` untuk menjalankan hook validasi di dalam event `VALIDATION_EVENT`. Callback event before/around dapat menghentikan action; event after hanya dijalankan setelah action berhasil diteruskan.

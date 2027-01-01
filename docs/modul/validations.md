@@ -18,6 +18,7 @@
 - `ModelValidator<T>` dan `ValidationRule::with_validator` menyediakan reusable validator object; `ValidationSet::add_each` menjalankan logic per atribut.
 - `ValidationCatalog` menyimpan pesan/nama model/atribut berbasis locale. `add_fallback` mengatur urutan fallback locale untuk lookup pesan dan nama terjemahan.
 - `ValidateWithCallbacks` menggabungkan validasi dengan callback dan normalisasi.
+- `validate_or_error(&model)` mengikuti pola `validate!`: sukses untuk model valid, atau mengembalikan `ValidationError` yang membawa seluruh `Errors`.
 
 ```bash
 cargo run --example validations
@@ -25,6 +26,7 @@ cargo run --example validation_contexts
 cargo run --example validation_options
 cargo run --example validation_dsl
 cargo run --example validation_methods
+cargo run --example validation_error
 scripts/validation_parity.sh
 ```
 
